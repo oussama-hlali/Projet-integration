@@ -1,66 +1,68 @@
 package com.smartcampus.mobile.feature.auth
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.core.ui.components.GlassCard
+import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
 
 @Composable
 fun MfaVerifyScreen(viewModel: AuthViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var code by remember { mutableStateOf("") }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center
+            .padding(16.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Text("Vérification TOTP", style = MaterialTheme.typography.titleLarge)
+        GlassCard(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Vérification TOTP", style = MaterialTheme.typography.titleLarge)
 
-        Spacer(Modifier.height(16.dp))
+                if (state.setupRequired && state.setupSecret.isNotBlank()) {
+                    Text("Secret configuré : ${state.setupSecret}")
+                }
 
-        if (state.setupRequired && state.setupSecret.isNotBlank()) {
-            Text("Secret configuré : ${state.setupSecret}")
-            Spacer(Modifier.height(12.dp))
-        }
+                OutlinedTextField(
+                    value = code,
+                    onValueChange = { code = it },
+                    label = { Text("Code à 6 chiffres") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-        OutlinedTextField(
-            value = code,
-            onValueChange = { code = it },
-            label = { Text("Code à 6 chiffres") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
+                if (state.error != null) {
+                    Text(state.error ?: "", color = MaterialTheme.colorScheme.error)
+                }
 
-        if (state.error != null) {
-            Spacer(Modifier.height(12.dp))
-            Text(state.error ?: "", color = MaterialTheme.colorScheme.error)
-        }
-
-        Spacer(Modifier.height(20.dp))
-
-        Button(
-            onClick = { viewModel.verify(code) },
-            enabled = !state.loading && code.length >= 6,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(if (state.loading) "Vérification…" else "Vérifier")
+                Button(
+                    onClick = { viewModel.verify(code) },
+                    enabled = !state.loading && code.length >= 6,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(if (state.loading) "Vérification…" else "Vérifier")
+                }
+            }
         }
     }
 }
