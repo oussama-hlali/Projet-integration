@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
 import com.smartcampus.mobile.core.ui.components.LoadingBox
+import com.smartcampus.mobile.core.ui.components.MapLink
 
 @Composable
 fun LostFoundScreen(
@@ -256,6 +257,7 @@ fun LostFoundDetailScreen(
                 Text("Statut : ${item.status}")
                 if (item.description.isNotBlank()) Text(item.description)
                 if (item.location.isNotBlank()) Text("Lieu : ${item.location}")
+                MapLink(item.location, modifier = Modifier.fillMaxWidth())
                 if (item.category.isNotBlank()) Text("Catégorie : ${item.category}")
                 if (item.contactPhone.isNotBlank()) Text("Contact : ${item.contactPhone}")
                 Text("Réactions : ${item.reactions}")

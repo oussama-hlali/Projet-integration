@@ -55,7 +55,7 @@ import com.smartcampus.mobile.feature.splash.SplashScreen
 import com.smartcampus.mobile.feature.splash.SplashViewModel
 
 @Composable
-fun AppNavHost(container: AppContainer) {
+fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
     val navController = rememberNavController()
     val authViewModel: AuthViewModel = viewModel(
         factory = container.authViewModelFactory()
@@ -103,6 +103,15 @@ fun AppNavHost(container: AppContainer) {
                 navigate(destination)
             }
             homeViewModel.consumeNavigation()
+        }
+    }
+
+    // Paramètre reçu depuis l'Intent explicite de la notification.
+    LaunchedEffect(initialTarget) {
+        initialTarget?.let { destination ->
+            navController.navigate(destination) {
+                popUpTo("splash") { inclusive = true }
+            }
         }
     }
 
