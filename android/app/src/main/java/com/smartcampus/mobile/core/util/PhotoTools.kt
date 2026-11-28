@@ -43,7 +43,8 @@ class PhotoEncoder(private val context: Context) {
 class PhotoFiles(private val context: Context) {
 
     fun newCameraUri(): Uri {
-        val directory = File(context.externalFilesDir, "Pictures").apply { mkdirs() }
+        val parent = context.getExternalFilesDir(null) ?: context.cacheDir
+        val directory = File(parent, "Pictures").apply { mkdirs() }
         val file = File.createTempFile("campus_photo_", ".jpg", directory)
         return FileProvider.getUriForFile(
             context,

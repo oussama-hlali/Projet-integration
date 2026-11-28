@@ -146,7 +146,7 @@ class SmartCampusRepository(
         return try {
             block()
         } catch (e: HttpException) {
-            throw Exception(apiClient.parseError(e.response().errorBody()))
+            throw Exception(apiClient.parseError(e.response()?.errorBody()))
         } catch (e: IOException) {
             throw Exception("Service indisponible")
         }

@@ -69,7 +69,7 @@ class AuthRepository(
         return try {
             block()
         } catch (e: HttpException) {
-            val message = apiClient.parseError(e.response().errorBody())
+            val message = apiClient.parseError(e.response()?.errorBody())
             throw Exception(message)
         } catch (e: IOException) {
             throw Exception("Service indisponible")
