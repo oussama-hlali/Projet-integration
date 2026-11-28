@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dérivé de angular-front/public/icon-smart-campus-light.svg.
+ Premier plan de l'icône adaptive : signal + bâtiment, recentré dans la zone sûre.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Mise à l'échelle pour rester dans la zone de sécurité adaptive (66 % du diamètre). -->
+    <group
+        android:scaleX="0.82"
+        android:scaleY="0.82"
+        android:pivotX="100"
+        android:pivotY="100">
+
+        <!-- Signal : point et deux ondes. -->
+        <path
+            android:pathData="M100,36a6,6 0,0 1,0 12a6,6 0,0 1,0 -12z"
+            android:fillColor="#FFA5F3FC" />
+        <path
+            android:pathData="M84,34Q100,18 116,34"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFA5F3FC"
+            android:strokeWidth="7"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M70,26Q100,-4 130,26"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFA5F3FC"
+            android:strokeWidth="7"
+            android:strokeLineCap="round" />
+
+        <!-- Bâtiment : toit, poutre, colonnes, base. -->
+        <path android:pathData="M100,54L38,94L162,94z" android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M45,100L155,100Q158,100 158,103L158,106Q158,109 155,109L45,109Q42,109 42,106L42,103Q42,100 45,100z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M53,115L63,115Q65,115 65,117L65,151Q65,153 63,153L53,153Q51,153 51,151L51,117Q51,115 53,115z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M81,115L91,115Q93,115 93,117L93,151Q93,153 91,153L81,153Q79,153 79,151L79,117Q79,115 81,115z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M109,115L119,115Q121,115 121,117L121,151Q121,153 119,153L109,153Q107,153 107,151L107,117Q107,115 109,115z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M137,115L147,115Q149,115 149,117L149,151Q149,153 147,153L137,153Q135,153 135,151L135,117Q135,115 137,115z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M45,158L155,158Q158,158 158,161L158,164Q158,167 155,167L45,167Q42,167 42,164L42,161Q42,158 45,158z"
+            android:fillColor="#FFFFFFFF" />
+    </group>
+</vector>
