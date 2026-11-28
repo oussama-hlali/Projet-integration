@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dérivé de angular-front/public/icon-smart-campus-light.svg.
+  Couleur de fond de l'icône adaptive : dégradé + halo + reflet.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Fond dégradé teal -> bleu, identique au SVG web. -->
+    <path android:pathData="M0,0h200v200H0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="200"
+                android:endY="200">
+                <item android:offset="0" android:color="#FF0D9488" />
+                <item android:offset="1" android:color="#FF0E6BA8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Halo radial en haut à droite. -->
+    <path android:pathData="M68,34a76,76 0,1,0,152,0a76,76 0,1,0,-152,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="144"
+                android:centerY="34"
+                android:gradientRadius="76">
+                <item android:offset="0" android:color="#8CA5F3FC" />
+                <item android:offset="1" android:color="#00A5F3FC" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Reflet diagonal souplet, équivalent statique du .sheen du SVG. -->
+    <path android:pathData="M20,0h80L60,200H-20z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="-20"
+                android:startY="0"
+                android:endX="100"
+                android:endY="0">
+                <item android:offset="0" android:color="#00FFFFFF" />
+                <item android:offset="0.5" android:color="#61FFFFFF" />
+                <item android:offset="1" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
