@@ -110,7 +110,11 @@ class LostFoundFormViewModel(
 
                 repository.createLostFound(body)
                 if (prefs.notificationsEnabled()) {
-                    localNotifier.notify("Annonce publiée", current.title.take(100))
+                    localNotifier.notify(
+                        "Annonce publiée",
+                        current.title.take(100),
+                        "notifications",
+                    )
                 }
                 _state.value = _state.value.copy(
                     loading = false,

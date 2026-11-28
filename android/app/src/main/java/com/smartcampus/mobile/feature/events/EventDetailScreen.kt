@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.core.ui.components.ErrorBox
 import com.smartcampus.mobile.core.ui.components.LoadingBox
+import com.smartcampus.mobile.core.ui.components.MapLink
 
 @Composable
 fun EventDetailScreen(
@@ -57,6 +58,7 @@ fun EventDetailScreen(
                 Text("${event.category} — ${event.date}")
                 val location = event.location.ifBlank { "Non précisé" }
                 Text("Lieu : $location")
+                MapLink(event.location, modifier = Modifier.fillMaxWidth())
                 Text("Capacité : ${event.capacity}")
                 if (event.description.isNotBlank()) {
                     Text(event.description)
