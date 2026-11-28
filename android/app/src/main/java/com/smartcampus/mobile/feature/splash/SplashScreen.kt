@@ -1,10 +1,8 @@
-@file:OptIn(ExperimentalTextApi::class)
-
 package com.smartcampus.mobile.feature.splash
 
-import androidx.compose.animation.animateFloatAsState
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -14,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,7 +43,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -128,7 +126,7 @@ fun SplashScreen(
 }
 
 @Composable
-private fun GhostText() {
+private fun BoxScope.GhostText() {
     Text(
         text = "CAMPUS",
         color = GhostInk,
@@ -298,7 +296,7 @@ private fun Plumbob() {
 
 @Composable
 private fun Title() {
-    Row(verticalAlignment = Alignment.Baseline) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = "Smart",
             style = TextStyle(
