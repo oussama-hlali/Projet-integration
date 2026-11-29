@@ -56,6 +56,8 @@ fun MfaSetupScreen(viewModel: AuthViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
+                DemoTotpHelper(secret = state.setupSecret)
+
                 if (state.error != null) {
                     Text(state.error ?: "", color = MaterialTheme.colorScheme.error)
                 }

@@ -69,6 +69,36 @@ class AuthViewModel(
         }
     }
 
+    /**
+     * Helper démo : désinscrit le compte puis recharge un nouveau secret QR.
+     * Le backend refuse les comptes non démo, on filtre aussi côté UI.
+     */
+    fun resetDemoMfa() {
+        val current = _state.value
+        val challengeId = current.challengeId ?: return
+        if (!DemoAccounts.isDemo(current.email)) return
+
+        viewModelScope.launch {
+            _state.value = _state.value.copy(loading = true, error = null)
+            try {
+                repository.resetDemoMfa(challengeId)
+                val setup = repository.mfaSetup(challengeId)
+                _state.value = _state.value.copy(
+                    loading = false,
+                    setupRequired = true,
+                    setupSecret = setup.secret,
+                    setupUri = setup.otpauthUri,
+                    navigateTo = "mfa_setup"
+                )
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    loading = false,
+                    error = e.message ?: "Réinitialisation MFA impossible"
+                )
+            }
+        }
+    }
+
     fun goToVerify() {
         _state.value = _state.value.copy(navigateTo = "mfa_verify")
     }

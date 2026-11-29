@@ -34,6 +34,11 @@ class AuthRepository(
         return safeCall { api.mfaSetup(mapOf("challengeId" to challengeId)) }
     }
 
+    /** Réinitialise l'inscription des deux comptes démo (le backend filtre aussi). */
+    suspend fun resetDemoMfa(challengeId: String) {
+        safeCall { api.resetMfa(mapOf("challengeId" to challengeId)) }
+    }
+
     suspend fun verifyMfa(challengeId: String, code: String): SessionResponse {
         val session = safeCall {
             api.verifyMfa(MfaVerifyRequest(challengeId, code))

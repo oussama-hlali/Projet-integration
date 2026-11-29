@@ -38,6 +38,9 @@ object ApiServices {
         @POST("auth/mfa/setup")
         suspend fun mfaSetup(@Body body: Map<String, String>): MfaSetupResponse
 
+        @POST("auth/mfa/reset")
+        suspend fun resetMfa(@Body body: Map<String, String>)
+
         @POST("auth/mfa/verify")
         suspend fun verifyMfa(@Body request: MfaVerifyRequest): SessionResponse
 
