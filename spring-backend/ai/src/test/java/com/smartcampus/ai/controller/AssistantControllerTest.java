@@ -1,6 +1,7 @@
 package com.smartcampus.ai.controller;
 
 import com.smartcampus.ai.service.ChatService;
+import com.smartcampus.ai.service.FeatureContextService;
 import com.smartcampus.ai.service.KpiContextService;
 import com.smartcampus.ai.service.ModerationService;
 import com.smartcampus.ai.service.ProposalService;
@@ -30,14 +31,18 @@ class AssistantControllerTest {
     private final QualityService quality = mock(QualityService.class);
     private final ProposalService proposals = mock(ProposalService.class);
     private final KpiContextService kpiContext = mock(KpiContextService.class);
+    private final FeatureContextService featureContext = mock(FeatureContextService.class);
     private final AssistantController controller = new AssistantController(
-            chat, moderation, quality, proposals, kpiContext, Runnable::run);
+            chat, moderation, quality, proposals, kpiContext, featureContext, Runnable::run);
 
     @Test
     void messagesForwardsAuthorizationAndPassesLiveKpiContextToChat() {
-        String context = "LIVE CAMPUS KPI CONTEXT: campus: roomsAvailable=12";
+        String kpi = "LIVE CAMPUS KPI CONTEXT: campus: roomsAvailable=12";
+        String features = "LIVE CAMPUS FEATURE CONTEXT: upcoming events: sports gala";
+        String context = kpi + "\n\n" + features;
         when(moderation.isSafe("rooms?")).thenReturn(true);
-        when(kpiContext.describe("Bearer jwt")).thenReturn(context);
+        when(kpiContext.describe("Bearer jwt")).thenReturn(kpi);
+        when(featureContext.describe("Bearer jwt")).thenReturn(features);
         when(chat.chat(eq("u1"), eq("rooms?"), anyList(), eq(context))).thenReturn("12 rooms.");
 
         Map<String, Object> response = controller.messages(
@@ -45,6 +50,7 @@ class AssistantControllerTest {
 
         assertThat(response).containsEntry("reply", "12 rooms.");
         verify(kpiContext).describe("Bearer jwt");
+        verify(featureContext).describe("Bearer jwt");
         verify(chat).chat(eq("u1"), eq("rooms?"), anyList(), eq(context));
     }
 
@@ -52,6 +58,8 @@ class AssistantControllerTest {
     void messagesStillAnswersWhenKpiEnrichmentFails() {
         when(moderation.isSafe("rooms?")).thenReturn(true);
         when(kpiContext.describe("Bearer jwt")).thenThrow(new IllegalStateException("gateway down"));
+        when(featureContext.describe("Bearer jwt")).thenReturn(
+                "LIVE CAMPUS FEATURE CONTEXT: Today's menu: unavailable (timed out).");
         when(chat.chat(eq("u1"), eq("rooms?"), anyList(), anyString())).thenReturn("I have no live data.");
 
         Map<String, Object> response = controller.messages(
@@ -60,14 +68,18 @@ class AssistantControllerTest {
         assertThat(response).containsEntry("reply", "I have no live data.");
         ArgumentCaptor<String> context = ArgumentCaptor.forClass(String.class);
         verify(chat).chat(eq("u1"), eq("rooms?"), anyList(), context.capture());
-        assertThat(context.getValue()).contains("KPI data is temporarily unavailable");
+        assertThat(context.getValue()).contains(
+                "KPI data is temporarily unavailable", "Today's menu: unavailable");
     }
 
     @Test
     void streamForwardsAuthorizationAndPassesLiveKpiContext() {
-        String context = "LIVE CAMPUS KPI CONTEXT: notifications: notificationsUnread=9";
+        String kpi = "LIVE CAMPUS KPI CONTEXT: notifications: notificationsUnread=9";
+        String features = "LIVE CAMPUS FEATURE CONTEXT: Today's menu: Central / Lunch";
+        String context = kpi + "\n\n" + features;
         when(moderation.isSafe("alerts?")).thenReturn(true);
-        when(kpiContext.describe("Bearer jwt")).thenReturn(context);
+        when(kpiContext.describe("Bearer jwt")).thenReturn(kpi);
+        when(featureContext.describe("Bearer jwt")).thenReturn(features);
         doAnswer(invocation -> {
             Consumer<String> consumer = invocation.getArgument(4);
             consumer.accept("9 unread.");
@@ -78,6 +90,7 @@ class AssistantControllerTest {
 
         assertThat(response.getBody()).isInstanceOf(SseEmitter.class);
         verify(kpiContext).describe("Bearer jwt");
+        verify(featureContext).describe("Bearer jwt");
         verify(chat).stream(eq("u1"), eq("alerts?"), eq(List.of()), eq(context), any());
     }
 }
