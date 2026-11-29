@@ -203,6 +203,7 @@ fun WebOutlinedTextField(
     enabled: Boolean = true,
     readOnly: Boolean = false,
     label: (@Composable () -> Unit)? = null,
+    placeholder: (@Composable () -> Unit)? = null,
     singleLine: Boolean = false,
     visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
@@ -216,6 +217,7 @@ fun WebOutlinedTextField(
         enabled = enabled,
         readOnly = readOnly,
         label = label,
+        placeholder = placeholder,
         singleLine = singleLine,
         visualTransformation = visualTransformation,
         shape = RoundedCornerShape(12.dp),

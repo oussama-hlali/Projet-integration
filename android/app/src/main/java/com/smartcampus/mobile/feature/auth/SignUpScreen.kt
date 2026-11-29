@@ -1,5 +1,7 @@
 package com.smartcampus.mobile.feature.auth
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,9 +20,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.WebBackground
@@ -187,7 +197,7 @@ private fun CampusLogoSmall() {
 @Composable
 private fun BuildingIcon() {
     Box(modifier = Modifier.size(22.dp), contentAlignment = Alignment.Center) {
-        androidx.compose.ui.draw.Canvas(modifier = Modifier.fillMaxSize()) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
             val center = size.center
             val arcColor = Color.White.copy(alpha = 0.9f)
             drawArc(
@@ -195,8 +205,8 @@ private fun BuildingIcon() {
                 startAngle = 135f,
                 sweepAngle = 90f,
                 useCenter = false,
-                topLeft = androidx.compose.ui.Offset(center.x - 5f, center.y - 10f),
-                size = androidx.compose.ui.Size(10f, 10f),
+                topLeft = Offset(center.x - 5f, center.y - 10f),
+                size = Size(10f, 10f),
                 style = Stroke(width = 2f),
             )
             drawArc(
@@ -204,8 +214,8 @@ private fun BuildingIcon() {
                 startAngle = 135f,
                 sweepAngle = 90f,
                 useCenter = false,
-                topLeft = androidx.compose.ui.Offset(center.x - 7f, center.y - 8f),
-                size = androidx.compose.ui.Size(14f, 14f),
+                topLeft = Offset(center.x - 7f, center.y - 8f),
+                size = Size(14f, 14f),
                 style = Stroke(width = 2f),
             )
             val buildingTop = center.y + 1f
@@ -213,7 +223,7 @@ private fun BuildingIcon() {
             val left = center.x - 4f
             val right = center.x + 4f
             drawPath(
-                path = androidx.compose.ui.graphics.Path().apply {
+                path = Path().apply {
                     moveTo(left, buildingTop + 3f)
                     lineTo(center.x, buildingTop - 1f)
                     lineTo(right, buildingTop + 3f)
@@ -229,14 +239,14 @@ private fun BuildingIcon() {
                 val colX = startX + i * (colWidth + colGap)
                 drawRect(
                     color = Color.White.copy(alpha = 0.95f),
-                    topLeft = androidx.compose.ui.Offset(colX, buildingTop + 3f),
-                    size = androidx.compose.ui.Size(colWidth, buildingBottom - (buildingTop + 3f)),
+                    topLeft = Offset(colX, buildingTop + 3f),
+                    size = Size(colWidth, buildingBottom - (buildingTop + 3f)),
                 )
             }
             drawRect(
                 color = Color.White.copy(alpha = 0.95f),
-                topLeft = androidx.compose.ui.Offset(startX, buildingBottom - 2f),
-                size = androidx.compose.ui.Size(totalWidth, 2f),
+                topLeft = Offset(startX, buildingBottom - 2f),
+                size = Size(totalWidth, 2f),
             )
         }
     }
