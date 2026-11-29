@@ -47,25 +47,6 @@ val WebDangerSoft = Color(0x1FA52A24)
 val WebInfo = Color(0xFF1C4FA8)
 val WebInfoSoft = Color(0x1F1C4FA8)
 
-/* Liquid glass: mêmes valeurs que les tokens --glass-* / --wall-*. */
-val GlassBg = Color(0x6BFFFFFF)
-val GlassBgChrome = Color(0x57FFFFFF)
-val GlassBgStrong = Color(0xC7FFFFFF)
-val GlassBorder = Color(0xB8FFFFFF)
-val GlassHighlight = Color(0x8CFFFFFF)
-val GlassRimHi = Color(0xEBFFFFFF)
-val GlassRimMid = Color(0x8CFFFFFF)
-val GlassRimLo = Color(0x2EFFFFFF)
-val GlassWell = Color(0x12182428)
-
-val LensTop = Color(0xF5FFFFFF)
-val LensBottom = Color(0x9EFFFFFF)
-
-val WallBase = Color(0xFFDFE5EF)
-val WallGlow1 = Color(0x330C6F6B)
-val WallGlow2 = Color(0x293A78F6)
-val WallGlow3 = Color(0x247E5AF0)
-
 /* Thème sombre du web. */
 val DarkCanvas = Color(0xFF0D0F13)
 val DarkSurface = Color(0xFF16191F)
@@ -75,12 +56,5 @@ val DarkTextStrong = Color(0xFFF8FAFD)
 val DarkTextMuted = Color(0xFFA4B0C2)
 val DarkAccent = Color(0xFF6FE3D4)
 val DarkBorder = Color(0x1AFFFFFF)
-val DarkGlassBg = Color(0x701E2127)
-val DarkGlassBgStrong = Color(0xD1181B21)
-val DarkGlassHighlight = Color(0x1AFFFFFF)
-val DarkWallBase = Color(0xFF0B0D11)
-val DarkWallGlow1 = Color(0x2E2DD4BF)
-val DarkWallGlow2 = Color(0x293A78F6)
-val DarkWallGlow3 = Color(0x247E5AF0)
 
 val ErrorRed = Color(0xFFA52A24)
