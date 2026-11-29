@@ -103,6 +103,24 @@ public class AuthController {
                 "otpauthUri", Totp.otpauthUri(secret, u.getEmail())));
     }
 
+    /** Clear a demo account's TOTP enrolment so the next setup shows a fresh QR code. */
+    @PostMapping("/mfa/reset")
+    public ResponseEntity<Void> resetMfa(@RequestBody Map<String, String> body) {
+        String userId = pendingMfa.get(body.get("challengeId"));
+        if (userId == null) {
+            return ResponseEntity.status(401).build();
+        }
+        User u = userService.findById(userId);
+        boolean demo = "ahmed.wardi@campus.tn".equalsIgnoreCase(u.getEmail())
+                || "sami.benali@campus.tn".equalsIgnoreCase(u.getEmail());
+        if (!demo) {
+            return ResponseEntity.status(403).build();
+        }
+        userService.disableTotp(userId);
+        pendingMfaSecrets.remove(body.get("challengeId"));
+        return ResponseEntity.ok().build();
+    }
+
     @PostMapping("/mfa/verify")
     public ResponseEntity<SessionResponse> verifyMfa(@RequestBody MfaVerifyRequest req,
                                                      HttpServletResponse response) {

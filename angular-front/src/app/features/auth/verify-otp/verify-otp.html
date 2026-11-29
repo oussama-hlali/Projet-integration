@@ -27,6 +27,9 @@
           <p>Current valid code: <strong>{{ demoCode() }}</strong></p>
         } @else {
           <p>No demo code is available for this account.</p>
+          <button class="login__reset" type="button" [disabled]="resetting()" (click)="resetDemo()">
+            {{ resetting() ? 'Resetting…' : 'Reset & re-scan' }}
+          </button>
         }
         <ul>
           <li><strong>Student:</strong> ahmed.wardi@campus.tn / student123</li>

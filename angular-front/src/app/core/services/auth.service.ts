@@ -501,6 +501,42 @@ export class AuthService {
     return { ok: false, reason: 'setup-required' };
   }
 
+  /**
+   * Clear a demo account's TOTP enrolment and prepare a fresh QR code. The
+   * backend disables the account and drops the cached setup secret, so the
+   * following setup request generates a new one.
+   */
+  async resetDemoMfa(): Promise<boolean> {
+    const challengeId = this.pendingMfaChallenge;
+    const current = this.pendingUser();
+    if (!challengeId || !current) {
+      return false;
+    }
+
+    if (!environment.useMocks) {
+      try {
+        await firstValueFrom(this.httpAuth.resetMfa(challengeId));
+        const setup = await this.requestWithRetry(
+          () => this.httpAuth.mfaSetup(challengeId),
+          WRITE_TIMEOUT_MS,
+        );
+        this.pendingOtpauthUri = setup.otpauthUri;
+        this.pendingLiveUserState.set({
+          ...current,
+          totpSecret: setup.secret,
+          totpEnabled: false,
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    this.userService.setTotp(current.id, this.generateTotpSecret(), false);
+    this.pendingLiveUserState.set(null);
+    return true;
+  }
+
   private clearPendingMfa(): void {
     this.pendingMfaChallenge = null;
     this.pendingOtpauthUri = null;
