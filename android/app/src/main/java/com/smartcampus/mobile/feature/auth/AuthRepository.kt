@@ -11,6 +11,7 @@ import com.smartcampus.mobile.core.network.ApiClient
 import com.smartcampus.mobile.core.network.ApiServices.AuthApi
 import com.smartcampus.mobile.core.network.SessionCookieJar
 import com.smartcampus.mobile.core.network.TokenHolder
+import com.smartcampus.mobile.core.network.serviceUnavailableMessage
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -77,7 +78,7 @@ class AuthRepository(
             val message = apiClient.parseError(e.response()?.errorBody())
             throw Exception(message)
         } catch (e: IOException) {
-            throw Exception("Service indisponible")
+            throw Exception(serviceUnavailableMessage(e))
         } catch (e: Exception) {
             throw Exception(e.message?.takeIf { it.isNotBlank() } ?: "Erreur inconnue")
         }

@@ -16,6 +16,7 @@ import com.smartcampus.mobile.core.model.dto.ReservationDto
 import com.smartcampus.mobile.core.model.dto.RoomDto
 import com.smartcampus.mobile.core.network.ApiClient
 import com.smartcampus.mobile.core.network.ApiServices.SmartApi
+import com.smartcampus.mobile.core.network.serviceUnavailableMessage
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -148,7 +149,7 @@ class SmartCampusRepository(
         } catch (e: HttpException) {
             throw Exception(apiClient.parseError(e.response()?.errorBody()))
         } catch (e: IOException) {
-            throw Exception("Service indisponible")
+            throw Exception(serviceUnavailableMessage(e))
         } catch (e: Exception) {
             throw Exception(e.message?.takeIf { it.isNotBlank() } ?: "Erreur inconnue")
         }
