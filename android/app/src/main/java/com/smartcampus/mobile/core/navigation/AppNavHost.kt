@@ -23,6 +23,7 @@ import com.smartcampus.mobile.feature.cafeteria.OrdersScreen
 import com.smartcampus.mobile.feature.cafeteria.OrdersViewModel
 import com.smartcampus.mobile.feature.auth.MfaSetupScreen
 import com.smartcampus.mobile.feature.auth.MfaVerifyScreen
+import com.smartcampus.mobile.feature.auth.SignUpScreen
 import com.smartcampus.mobile.feature.events.EventDetailScreen
 import com.smartcampus.mobile.feature.events.EventDetailViewModel
 import com.smartcampus.mobile.feature.events.EventFormScreen
@@ -128,7 +129,17 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         }
 
         composable("login") {
-            LoginScreen(viewModel = authViewModel)
+            LoginScreen(
+                viewModel = authViewModel,
+                onSignUp = { navController.navigate("signup") },
+            )
+        }
+
+        composable("signup") {
+            SignUpScreen(
+                viewModel = authViewModel,
+                onBackToLogin = { navController.popBackStack() },
+            )
         }
 
         composable("mfa_setup") {
