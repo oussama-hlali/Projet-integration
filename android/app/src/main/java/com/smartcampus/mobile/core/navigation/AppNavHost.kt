@@ -1,13 +1,18 @@
 package com.smartcampus.mobile.core.navigation
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.smartcampus.mobile.core.ui.components.SmartBottomNav
 import com.smartcampus.mobile.di.AppContainer
 import com.smartcampus.mobile.feature.announcements.AnnouncementDetailScreen
 import com.smartcampus.mobile.feature.announcements.AnnouncementDetailViewModel
@@ -69,11 +74,27 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
     )
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val homeState by homeViewModel.state.collectAsStateWithLifecycle()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    // La bottom nav reste visible sur les écrans principaux, mais jamais sur
+    // splash / login / MFA : elle ne contient que trois destinations métier.
+    val showBottomNav = currentRoute?.let { route ->
+        val roots = setOf(
+            "home", "rooms", "reservations", "events", "announcements",
+            "cafeteria", "orders", "lost_found", "notifications", "profile"
+        )
+        val prefixes = listOf(
+            "room_detail", "reservation_", "event_", "announcement_", "lost_found_"
+        )
+        route in roots || prefixes.any { prefix -> route.startsWith(prefix) }
+    } ?: false
 
     fun navigate(destination: String) {
         if (destination == "reservations" ||
             destination == "events" ||
             destination == "announcements" ||
+            destination == "cafeteria" ||
             destination == "orders" ||
             destination == "lost_found"
         ) {
@@ -116,8 +137,22 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         }
     }
 
-    NavHost(navController = navController, startDestination = "splash") {
-        composable("splash") {
+    Scaffold(
+        bottomBar = {
+            if (showBottomNav) {
+                SmartBottomNav(
+                    currentRoute = currentRoute,
+                    onNavigate = { destination -> navigate(destination) },
+                )
+            }
+        },
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = "splash",
+            modifier = Modifier.padding(innerPadding),
+        ) {
+            composable("splash") {
             SplashScreen(
                 viewModel = splashViewModel,
                 onReady = { authenticated ->
@@ -345,6 +380,7 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
                 viewModel = profileViewModel,
                 onBack = { navController.popBackStack() },
             )
+        }
         }
     }
 }

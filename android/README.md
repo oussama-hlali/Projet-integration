@@ -116,6 +116,10 @@ sami.benali@campus.tn / admin123    (rôle ADMINISTRATOR)
 
 Tout login demande ensuite un code TOTP.
 
+### Navigation et accueil
+
+L’accueil est un tableau de bord avec des cartes d’accès rapide. Le menu en haut contient « Mes réservations » et « Mes commandes » ; la bottom nav ne garde que trois destinations : Cafétéria, Événements et Annonces. Le reste reste accessible depuis les cartes ou le menu, sans bouton « Menu » dans la barre du bas.
+
 ### Helper TOTP démo
 
 Lors de la première connexion, l’écran de configuration affiche le secret renvoyé par `/auth/mfa/setup`. `Totp.kt` calcule localement le code courant avec HMAC-SHA1 (RFC 6238), exactement comme le backend : aucun QR scanner, aucune application d’authentification et aucune dépendance supplémentaire. L’écran de vérification propose « Utiliser ce code » pour remplir le champ. Pour les deux comptes démo déjà inscrits, « Réinitialiser le QR démo » appelle `/auth/mfa/reset` puis affiche un nouveau secret.
