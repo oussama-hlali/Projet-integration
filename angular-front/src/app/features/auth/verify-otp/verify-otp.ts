@@ -24,10 +24,26 @@ export class VerifyOtp implements OnDestroy {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
   readonly pendingEmail = signal(this.auth.pendingUser()?.email ?? '');
+  readonly demoSecret = this.auth.pendingUser()?.totpSecret ?? '';
+  readonly demoCode = signal<string>('------');
+
+  private timer: ReturnType<typeof setInterval> | null = null;
 
   readonly form = this.formBuilder.nonNullable.group({
     code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
   });
+
+  constructor() {
+    void this.refreshDemoCode();
+    this.timer = setInterval(() => void this.refreshDemoCode(), 1000);
+  }
+
+  async refreshDemoCode(): Promise<void> {
+    if (!this.demoSecret) {
+      return;
+    }
+    this.demoCode.set(await this.auth.currentTotpCode(this.demoSecret));
+  }
 
   async submit(): Promise<void> {
     this.error.set(null);
@@ -68,5 +84,10 @@ export class VerifyOtp implements OnDestroy {
     });
   }
 
-  ngOnDestroy(): void {}
+  ngOnDestroy(): void {
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+  }
 }
