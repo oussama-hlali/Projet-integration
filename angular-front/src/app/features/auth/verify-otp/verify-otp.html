@@ -21,6 +21,19 @@
         <div class="login__error" role="alert">{{ error() }}</div>
       }
 
+      <details class="login__demo">
+        <summary>Demo helper</summary>
+        @if (demoSecret) {
+          <p>Current valid code: <strong>{{ demoCode() }}</strong></p>
+        } @else {
+          <p>No demo code is available for this account.</p>
+        }
+        <ul>
+          <li><strong>Student:</strong> ahmed.wardi@campus.tn / student123</li>
+          <li><strong>Admin:</strong> sami.benali@campus.tn / admin123</li>
+        </ul>
+      </details>
+
       <form class="login__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="login__field">
           <label for="otp-code">Authentication code</label>
