@@ -22,6 +22,7 @@ export class VerifyOtp implements OnDestroy {
   private readonly formBuilder = inject(FormBuilder);
 
   readonly loading = signal(false);
+  readonly resetting = signal(false);
   readonly error = signal<string | null>(null);
   readonly pendingEmail = signal(this.auth.pendingUser()?.email ?? '');
   readonly demoSecret = this.auth.pendingUser()?.totpSecret ?? '';
@@ -43,6 +44,22 @@ export class VerifyOtp implements OnDestroy {
       return;
     }
     this.demoCode.set(await this.auth.currentTotpCode(this.demoSecret));
+  }
+
+  async resetDemo(): Promise<void> {
+    this.resetting.set(true);
+    const ok = await this.auth.resetDemoMfa();
+    this.resetting.set(false);
+
+    if (!ok) {
+      this.error.set('Unable to reset the demo enrolment. Please sign in again.');
+      return;
+    }
+
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    await this.router.navigate(['/setup-2fa'], {
+      queryParams: returnUrl ? { returnUrl } : {},
+    });
   }
 
   async submit(): Promise<void> {

@@ -92,6 +92,14 @@ export class HttpAuthService {
     );
   }
 
+  resetMfa(challengeId: string): Observable<void> {
+    return this.http.post<void>(
+      `${this.base()}/auth/mfa/reset`,
+      { challengeId },
+      this.silentWrite,
+    );
+  }
+
   verifyMfa(challengeId: string, code: string): Observable<SessionResponse> {
     return this.http.post<SessionResponse>(
       `${this.base()}/auth/mfa/verify`,
