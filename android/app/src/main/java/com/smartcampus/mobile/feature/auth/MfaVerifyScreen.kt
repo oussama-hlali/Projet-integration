@@ -39,8 +39,24 @@ fun MfaVerifyScreen(viewModel: AuthViewModel) {
             ) {
                 Text("Vérification TOTP", style = MaterialTheme.typography.titleLarge)
 
-                if (state.setupRequired && state.setupSecret.isNotBlank()) {
-                    Text("Secret configuré : ${state.setupSecret}")
+                DemoTotpHelper(secret = state.setupSecret) { generated ->
+                    code = generated
+                }
+
+                if (state.setupSecret.isBlank() && DemoAccounts.isDemo(state.email)) {
+                    Button(
+                        onClick = viewModel::resetDemoMfa,
+                        enabled = !state.loading,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            if (state.loading) {
+                                "Réinitialisation…"
+                            } else {
+                                "Réinitialiser le QR démo"
+                            }
+                        )
+                    }
                 }
 
                 OutlinedTextField(
