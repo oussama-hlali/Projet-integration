@@ -57,7 +57,10 @@ fun CafeteriaScreen(
 
         state.menu?.let { menu ->
             Spacer(Modifier.height(12.dp))
-            Text("Menu du jour : ${menu.meal}", style = MaterialTheme.typography.titleMedium)
+            Text("Menu disponible : ${menu.meal}", style = MaterialTheme.typography.titleMedium)
+            if (menu.date.isNotBlank()) {
+                Text("Date : ${menu.date}")
+            }
             Text("Bâtiment : ${menu.building.ifBlank { "Non précisé" }}")
             Text("Horaires : ${menu.openingHours.ifBlank { "Non précisés" }}")
         }

@@ -175,6 +175,14 @@ object ApiServices {
         @GET("menus/today")
         suspend fun todayMenu(): CafeteriaMenuDto
 
+        /**
+         * Le endpoint /menus/today renvoie 200 avec un corps vide quand aucun
+         * menu n'est prévu pour aujourd'hui : Gson lève alors une EOFException.
+         * /menus renvoie toujours un tableau JSON exploitable.
+         */
+        @GET("menus")
+        suspend fun menus(): List<CafeteriaMenuDto>
+
         @GET("menus/{id}/items")
         suspend fun menuItems(@Path("id") id: String): List<com.smartcampus.mobile.core.model.dto.MenuItemDto>
 

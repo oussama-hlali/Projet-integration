@@ -80,12 +80,23 @@ class CafeteriaViewModel(
         viewModelScope.launch {
             _state.value = _state.value.copy(loading = true, error = null)
             try {
-                val menu = repository.todayMenu().toUi()
+                val menuDto = repository.latestMenu()
+                if (menuDto == null) {
+                    _state.value = _state.value.copy(
+                        loading = false,
+                        menu = null,
+                        items = emptyList(),
+                        error = null,
+                    )
+                    return@launch
+                }
+                val menu = menuDto.toUi()
                 val items = repository.menuItems(menu.id).map { it.toUi() }
                 _state.value = _state.value.copy(
                     loading = false,
                     menu = menu,
                     items = items,
+                    error = null,
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(

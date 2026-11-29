@@ -101,6 +101,16 @@ class SmartCampusRepository(
     suspend fun todayMenu(): CafeteriaMenuDto =
         safeCall { api.todayMenu() }
 
+    /**
+     * Dernier menu publié, ou null s'il n'y en a aucun.
+     * Évite le 200 vide de /menus/today quand aucun menu n'est prévu aujourd'hui.
+     */
+    suspend fun latestMenu(): CafeteriaMenuDto? = safeCall {
+        api.menus()
+            .filter { it.id.isNotBlank() }
+            .maxByOrNull { it.date }
+    }
+
     suspend fun menuItems(menuId: String): List<MenuItemDto> =
         safeCall { api.menuItems(menuId) }
 
