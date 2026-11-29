@@ -1,10 +1,12 @@
 package com.smartcampus.mobile.core.navigation
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -59,6 +61,7 @@ import com.smartcampus.mobile.feature.rooms.RoomsScreen
 import com.smartcampus.mobile.feature.rooms.RoomsViewModel
 import com.smartcampus.mobile.feature.splash.SplashScreen
 import com.smartcampus.mobile.feature.splash.SplashViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
@@ -74,6 +77,13 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
     )
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val homeState by homeViewModel.state.collectAsStateWithLifecycle()
+    val themeMode by container.themeController.mode.collectAsStateWithLifecycle()
+    val themeScope = rememberCoroutineScope()
+    val darkTheme = when (themeMode) {
+        "LIGHT" -> false
+        "DARK" -> true
+        else -> isSystemInDarkTheme()
+    }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
@@ -167,6 +177,12 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
             LoginScreen(
                 viewModel = authViewModel,
                 onSignUp = { navController.navigate("signup") },
+                isDarkTheme = darkTheme,
+                onToggleTheme = {
+                    themeScope.launch {
+                        container.themeController.setMode(if (darkTheme) "LIGHT" else "DARK")
+                    }
+                },
             )
         }
 

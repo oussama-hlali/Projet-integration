@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,7 +43,12 @@ import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as Outline
 import com.smartcampus.mobile.core.ui.theme.WebAccent
 
 @Composable
-fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
+fun LoginScreen(
+    viewModel: AuthViewModel,
+    onSignUp: () -> Unit,
+    isDarkTheme: Boolean,
+    onToggleTheme: () -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Box(
@@ -60,7 +66,10 @@ fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 // ---- En-tête Smart Campus (logo + titre, comme le web) ----
-                SmartCampusHeader()
+                SmartCampusHeader(
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
+                )
 
                 // ---- Carte de connexion ----
                 GlassCard(modifier = Modifier.fillMaxWidth(0.92f)) {
@@ -205,7 +214,10 @@ fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
 
 /** En-tête Smart Campus : icône bâtiment + titre, aligné sur la charte web. */
 @Composable
-private fun SmartCampusHeader() {
+private fun SmartCampusHeader(
+    isDarkTheme: Boolean,
+    onToggleTheme: () -> Unit,
+) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -228,11 +240,11 @@ private fun SmartCampusHeader() {
                 )
             }
 
-            // Bascule clair/sombre (lune)
-            IconButton(onClick = {}) {
+            // Bascule clair/sombre : lune en clair, soleil en sombre.
+            IconButton(onClick = onToggleTheme) {
                 Icon(
-                    imageVector = Icons.Default.DarkMode,
-                    contentDescription = "Theme",
+                    imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                    contentDescription = if (isDarkTheme) "Activer le thème clair" else "Activer le thème sombre",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
