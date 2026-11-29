@@ -1,6 +1,7 @@
 package com.smartcampus.ai.controller;
 
 import com.smartcampus.ai.service.ChatService;
+import com.smartcampus.ai.service.FeatureContextService;
 import com.smartcampus.ai.service.KpiContextService;
 import com.smartcampus.ai.service.ModerationService;
 import com.smartcampus.ai.service.ProposalService;
@@ -34,22 +35,28 @@ public class AssistantController {
     private static final String KPI_UNAVAILABLE =
             "LIVE CAMPUS KPI CONTEXT: KPI data is temporarily unavailable. "
                     + "Do not state campus counts as measured facts; say live data is unavailable if asked.";
+    private static final String FEATURE_UNAVAILABLE =
+            "LIVE CAMPUS FEATURE CONTEXT: menu and event details are temporarily unavailable. "
+                    + "Do not invent dishes or events; say live data is unavailable if asked.";
 
     private final ChatService chat;
     private final ModerationService moderation;
     private final QualityService quality;
     private final ProposalService proposals;
     private final KpiContextService kpiContext;
+    private final FeatureContextService featureContext;
     private final Executor streamExecutor;
 
     public AssistantController(ChatService chat, ModerationService moderation, QualityService quality,
                                ProposalService proposals, KpiContextService kpiContext,
+                               FeatureContextService featureContext,
                                @Qualifier("aiStreamExecutor") Executor streamExecutor) {
         this.chat = chat;
         this.moderation = moderation;
         this.quality = quality;
         this.proposals = proposals;
         this.kpiContext = kpiContext;
+        this.featureContext = featureContext;
         this.streamExecutor = streamExecutor;
     }
 
@@ -66,7 +73,7 @@ public class AssistantController {
         }
         String reply;
         try {
-            reply = chat.chat(userId, message, castTools(body.get("tools")), liveKpiContext(authorization));
+            reply = chat.chat(userId, message, castTools(body.get("tools")), liveContext(authorization));
         } catch (Exception e) {
             log.error("AI provider call failed for user {}", userId, e);
             reply = UNAVAILABLE;
@@ -91,7 +98,7 @@ public class AssistantController {
                     quality.recordBlocked();
                     emitter.send(SseEmitter.event().name("token").data(BLOCKED));
                 } else {
-                    chat.stream(userId, message, List.of(), liveKpiContext(authorization),
+                    chat.stream(userId, message, List.of(), liveContext(authorization),
                             token -> sendSafely(emitter, "token", token));
                 }
                 emitter.send(SseEmitter.event().name("done").data("[DONE]"));
@@ -121,6 +128,21 @@ public class AssistantController {
         } catch (Exception e) {
             log.warn("Live KPI context unavailable: {}", e.getMessage());
             return KPI_UNAVAILABLE;
+        }
+    }
+
+    /** Combines measured counts with concrete menu and event details for the prompt. */
+    private String liveContext(String authorization) {
+        return liveKpiContext(authorization) + "\n\n" + liveFeatureContext(authorization);
+    }
+
+    /** Feature enrichment is additive; an outage must never fail the assistant. */
+    private String liveFeatureContext(String authorization) {
+        try {
+            return featureContext.describe(authorization);
+        } catch (Exception e) {
+            log.warn("Live feature context unavailable: {}", e.getMessage());
+            return FEATURE_UNAVAILABLE;
         }
     }
 
