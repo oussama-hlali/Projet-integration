@@ -1,7 +1,5 @@
 package com.smartcampus.mobile.feature.auth
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,16 +18,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.WebBackground
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
@@ -176,7 +168,7 @@ private fun CampusHeaderSmall() {
     }
 }
 
-/** Icône bâtiment simplifiée pour l'en-tête d'inscription. */
+/** Icône bâtiment simplifiée pour l'en-tête d'inscription : utilise le drawable de l'icône d'app. */
 @Composable
 private fun CampusLogoSmall() {
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
@@ -189,65 +181,10 @@ private fun CampusLogoSmall() {
             .background(fill),
         contentAlignment = Alignment.Center,
     ) {
-        BuildingIcon()
-    }
-}
-
-/** Petit icône bâtiment + Wi-Fi. */
-@Composable
-private fun BuildingIcon() {
-    Box(modifier = Modifier.size(22.dp), contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val center = size.center
-            val arcColor = Color.White.copy(alpha = 0.9f)
-            drawArc(
-                color = arcColor,
-                startAngle = 135f,
-                sweepAngle = 90f,
-                useCenter = false,
-                topLeft = Offset(center.x - 5f, center.y - 10f),
-                size = Size(10f, 10f),
-                style = Stroke(width = 2f),
-            )
-            drawArc(
-                color = arcColor,
-                startAngle = 135f,
-                sweepAngle = 90f,
-                useCenter = false,
-                topLeft = Offset(center.x - 7f, center.y - 8f),
-                size = Size(14f, 14f),
-                style = Stroke(width = 2f),
-            )
-            val buildingTop = center.y + 1f
-            val buildingBottom = center.y + 9f
-            val left = center.x - 4f
-            val right = center.x + 4f
-            drawPath(
-                path = Path().apply {
-                    moveTo(left, buildingTop + 3f)
-                    lineTo(center.x, buildingTop - 1f)
-                    lineTo(right, buildingTop + 3f)
-                    close()
-                },
-                color = Color.White.copy(alpha = 0.95f),
-            )
-            val colWidth = 1.5f
-            val colGap = 1.5f
-            val totalWidth = 3f * colWidth + 2f * colGap
-            val startX = center.x - totalWidth / 2f
-            repeat(3) { i ->
-                val colX = startX + i * (colWidth + colGap)
-                drawRect(
-                    color = Color.White.copy(alpha = 0.95f),
-                    topLeft = Offset(colX, buildingTop + 3f),
-                    size = Size(colWidth, buildingBottom - (buildingTop + 3f)),
-                )
-            }
-            drawRect(
-                color = Color.White.copy(alpha = 0.95f),
-                topLeft = Offset(startX, buildingBottom - 2f),
-                size = Size(totalWidth, 2f),
-            )
-        }
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(id = R.drawable.ic_launcher_foreground),
+            contentDescription = "Smart Campus",
+            modifier = Modifier.size(24.dp),
+        )
     }
 }
