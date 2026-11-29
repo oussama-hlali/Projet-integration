@@ -5,8 +5,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -17,6 +17,7 @@ import androidx.compose.material3.OutlinedTextField as M3OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -125,22 +126,22 @@ fun GlassCard(
                 1.25.dp,
                 Brush.sweepGradient(listOf(rimHi, rimLo, rimMid, rimLo, rimHi)),
                 shape,
-            ),
+            )
+            .drawBehind {
+                drawLine(
+                    color = rimHi,
+                    start = Offset(0f, 1f),
+                    end = Offset(size.width, 1f),
+                    strokeWidth = 2f,
+                )
+                drawLine(
+                    color = rimMid,
+                    start = Offset(0f, size.height - 2f),
+                    end = Offset(size.width, size.height - 2f),
+                    strokeWidth = 2f,
+                )
+            },
     ) {
-        Canvas(modifier = Modifier.matchParentSize()) {
-            drawLine(
-                color = rimHi,
-                start = Offset(0f, 1f),
-                end = Offset(size.width, 1f),
-                strokeWidth = 2f,
-            )
-            drawLine(
-                color = rimMid,
-                start = Offset(0f, size.height - 2f),
-                end = Offset(size.width, size.height - 2f),
-                strokeWidth = 2f,
-            )
-        }
         content()
     }
 }
@@ -151,7 +152,7 @@ fun WebButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    content: @Composable () -> Unit,
+    content: @Composable RowScope.() -> Unit,
 ) {
     M3Button(
         onClick = onClick,
@@ -174,7 +175,7 @@ fun WebOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    content: @Composable () -> Unit,
+    content: @Composable RowScope.() -> Unit,
 ) {
     val dark = isDarkSurface()
     M3OutlinedButton(
