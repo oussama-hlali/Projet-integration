@@ -28,9 +28,9 @@ android {
             buildConfigField(
                 "String",
                 "API_BASE_URL",
-                "\"http://10.0.2.2:8080/api/v1/\""
+                "\"https://smart-campus-gateway.onrender.com/api/v1/\""
             )
-            manifestPlaceholders["usesCleartextTraffic"] = "true"
+            manifestPlaceholders["usesCleartextTraffic"] = "false"
             isMinifyEnabled = false
         }
         release {
@@ -87,3 +87,5 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
 }
+
+

@@ -9,8 +9,10 @@ spring:
             allowed-origins:
               - "http://localhost:4200"
               - "https://smart-campus-2026.vercel.app"
+              - "https://smart-campus-gateway.onrender.com"
             allowed-origin-patterns:
               - "https://*.vercel.app"
+              - "https://*.onrender.com"
             allowed-methods: "*"
             allowed-headers: "*"
             allow-credentials: true
