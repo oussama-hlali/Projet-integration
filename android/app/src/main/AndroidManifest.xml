@@ -27,6 +27,17 @@
             </intent-filter>
         </activity>
 
+        <!-- 2e Activity : caméra intégrée (intent explicite et implicite interne). -->
+        <activity
+            android:name=".feature.camera.CameraCaptureActivity"
+            android:exported="false"
+            android:label="Caméra Smart Campus">
+            <intent-filter>
+                <action android:name="com.smartcampus.mobile.action.CAPTURE_PHOTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

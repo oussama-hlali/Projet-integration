@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.ui.theme.ThemeController
+import com.smartcampus.mobile.core.util.LocalNotifier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,12 +18,14 @@ data class ProfileUiState(
     val language: String = "FR",
     val notificationsEnabled: Boolean = true,
     val loading: Boolean = true,
+    val infoMessage: String? = null,
 )
 
 /** Profil et préférences : toute écriture DataStore passe par ce ViewModel. */
 class ProfileViewModel(
     private val prefs: UserPreferences,
     private val themeController: ThemeController,
+    private val localNotifier: LocalNotifier,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfileUiState())
@@ -70,5 +73,29 @@ class ProfileViewModel(
             prefs.saveNotificationsEnabled(value)
             _state.value = _state.value.copy(notificationsEnabled = value)
         }
+    }
+
+    /** Envoie une notification locale de démonstration. */
+    fun sendTestNotification() {
+        viewModelScope.launch {
+            if (!prefs.notificationsEnabled()) {
+                _state.value = _state.value.copy(
+                    infoMessage = "Activez d'abord les notifications locales."
+                )
+                return@launch
+            }
+            localNotifier.notify(
+                "Smart Campus",
+                "Les notifications locales fonctionnent ✅",
+                "home",
+            )
+            _state.value = _state.value.copy(
+                infoMessage = "Notification envoyée. Ouvrez le panneau de notifications pour la voir."
+            )
+        }
+    }
+
+    fun consumeInfo() {
+        _state.value = _state.value.copy(infoMessage = null)
     }
 }

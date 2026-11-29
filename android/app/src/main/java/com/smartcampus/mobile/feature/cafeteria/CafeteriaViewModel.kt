@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.LocalNotifier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,6 +14,7 @@ import java.util.UUID
 class CafeteriaViewModel(
     private val repository: SmartCampusRepository,
     private val prefs: UserPreferences,
+    private val localNotifier: LocalNotifier,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(CafeteriaUiState(loading = true))
@@ -50,7 +52,7 @@ class CafeteriaViewModel(
             _state.value = _state.value.copy(loading = true, error = null)
             try {
                 val key = UUID.randomUUID().toString()
-                repository.reserveOrder(
+                val order = repository.reserveOrder(
                     key,
                     mapOf(
                         "menuId" to menu.id,
@@ -58,9 +60,16 @@ class CafeteriaViewModel(
                         "userId" to userId,
                     )
                 )
+                if (prefs.notificationsEnabled()) {
+                    localNotifier.notify(
+                        "Commande confirmée",
+                        "${order.reference} — ${order.itemName}",
+                        "orders",
+                    )
+                }
                 _state.value = _state.value.copy(
                     loading = false,
-                    message = "Commande confirmée",
+                    message = "Commande confirmée : ${order.reference}",
                     navigateTo = "orders",
                 )
             } catch (e: Exception) {
@@ -74,6 +83,10 @@ class CafeteriaViewModel(
 
     fun consumeNavigation() {
         _state.value = _state.value.copy(navigateTo = null)
+    }
+
+    fun consumeMessage() {
+        _state.value = _state.value.copy(message = null)
     }
 
     private fun load() {

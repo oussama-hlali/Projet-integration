@@ -38,6 +38,10 @@ class OrdersViewModel(
         load()
     }
 
+    fun consumeMessage() {
+        _state.value = _state.value.copy(message = null)
+    }
+
     fun cancel(id: String) {
         if (userId.isBlank()) return
         viewModelScope.launch {

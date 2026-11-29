@@ -1,7 +1,7 @@
 package com.smartcampus.mobile.feature.lostfound
 
+import android.app.Activity
 import android.graphics.BitmapFactory
-import android.net.Uri
 import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,6 +35,8 @@ import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
 import com.smartcampus.mobile.core.ui.components.LoadingBox
 import com.smartcampus.mobile.core.ui.components.MapLink
+import com.smartcampus.mobile.feature.camera.CameraCaptureActivity
+import com.smartcampus.mobile.feature.camera.CameraIntents
 
 @Composable
 fun LostFoundScreen(
@@ -117,18 +120,21 @@ fun LostFoundFormScreen(
     onNavigate: (String) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
-    val takePicture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        viewModel.onCameraResult(ok)
+    // Caméra intégrée : Intent explicite ou implicite, tous deux internes à l'app.
+    val inAppCamera = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            viewModel.onInAppCameraResult(
+                result.data?.getStringExtra(CameraCaptureActivity.EXTRA_PHOTO_URI),
+                result.data?.getStringExtra(CameraCaptureActivity.EXTRA_REQUEST_ID),
+            )
+        }
     }
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         viewModel.onPhotoPicked(uri)
-    }
-
-    LaunchedEffect(state.cameraUri) {
-        state.cameraUri?.let { uri ->
-            takePicture.launch(Uri.parse(uri))
-        }
     }
 
     LaunchedEffect(state.navigateTo) {
@@ -191,12 +197,23 @@ fun LostFoundFormScreen(
 
         Text("Photo de l’objet", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = viewModel::prepareCameraPhoto) {
-                Text("Appareil photo")
+            Button(onClick = {
+                inAppCamera.launch(
+                    CameraIntents.explicit(context, "Objet perdu", state.title.trim())
+                )
+            }) {
+                Text("Caméra in-app")
             }
-            Button(onClick = { pickImage.launch("image/*") }) {
-                Text("Galerie")
+            OutlinedButton(onClick = {
+                inAppCamera.launch(
+                    CameraIntents.implicit("Objet perdu", state.title.trim())
+                )
+            }) {
+                Text("Intent implicite")
             }
+        }
+        OutlinedButton(onClick = { pickImage.launch("image/*") }) {
+            Text("Choisir dans la galerie")
         }
 
         state.photoData?.let { photo ->

@@ -1,0 +1,265 @@
+package com.smartcampus.mobile.feature.camera
+
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.SmartCampusApp
+import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
+import com.smartcampus.mobile.core.ui.theme.SmartCampusTheme
+import com.smartcampus.mobile.core.util.PhotoFiles
+import kotlinx.coroutines.guava.await
+import java.io.File
+
+/**
+ * Deuxième Activity de l'application : aperçu caméra CameraX intégré,
+ * sans lancement de l'application caméra du téléphone.
+ *
+ * Elle reçoit des paramètres via Intent (source + identifiant de requête),
+ * les exploite dans son interface, puis les renvoie dans le résultat avec
+ * l'URI de la photo.
+ */
+class CameraCaptureActivity : ComponentActivity() {
+
+    companion object {
+        const val ACTION_CAPTURE = "com.smartcampus.mobile.action.CAPTURE_PHOTO"
+        const val EXTRA_SOURCE = "smart_camera_source"
+        const val EXTRA_REQUEST_ID = "smart_camera_request_id"
+        const val EXTRA_PHOTO_URI = "smart_camera_photo_uri"
+    }
+
+    private var source: String = "photo"
+    private var requestId: String = ""
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // Paramètres transmis par l'Intent explicite ou implicite.
+        source = intent.getStringExtra(EXTRA_SOURCE) ?: "photo"
+        requestId = intent.getStringExtra(EXTRA_REQUEST_ID).orEmpty()
+
+        val container = (application as SmartCampusApp).container
+        val photoFiles = PhotoFiles(this)
+        val photoFile = photoFiles.newCameraFile()
+        val photoUri = photoFiles.uriFor(photoFile)
+
+        setContent {
+            val themeMode by container.themeController.mode.collectAsStateWithLifecycle()
+            LaunchedEffect(Unit) { container.themeController.load() }
+            val darkTheme = when (themeMode) {
+                "LIGHT" -> false
+                "DARK" -> true
+                else -> isSystemInDarkTheme()
+            }
+
+            SmartCampusTheme(darkTheme = darkTheme) {
+                CameraScreen(
+                    source = source,
+                    requestId = requestId,
+                    photoFile = photoFile,
+                    onClose = { finish() },
+                    onCaptured = { finishWithPhoto(photoUri) },
+                )
+            }
+        }
+    }
+
+    private fun finishWithPhoto(uri: Uri) {
+        setResult(Activity.RESULT_OK, Intent().apply {
+            putExtra(EXTRA_PHOTO_URI, uri.toString())
+            putExtra(EXTRA_REQUEST_ID, requestId)
+        })
+        finish()
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CameraScreen(
+    source: String,
+    requestId: String,
+    photoFile: File,
+    onClose: () -> Unit,
+    onCaptured: () -> Unit,
+) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val previewView = remember { PreviewView(context) }
+
+    var granted by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                PackageManager.PERMISSION_GRANTED
+        )
+    }
+    var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+
+    val askPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { result -> granted = result }
+
+    LaunchedEffect(Unit) {
+        if (!granted) askPermission.launch(Manifest.permission.CAMERA)
+    }
+
+    LaunchedEffect(granted) {
+        if (!granted) return@LaunchedEffect
+        try {
+            val provider = ProcessCameraProvider.getInstance(context).await()
+            val preview = Preview.Builder().build().also {
+                it.setSurfaceProvider(previewView.surfaceProvider)
+            }
+            val capture = ImageCapture.Builder()
+                .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                .build()
+            provider.unbindAll()
+            provider.bindToLifecycle(
+                lifecycleOwner,
+                CameraSelector.DEFAULT_BACK_CAMERA,
+                preview,
+                capture,
+            )
+            imageCapture = capture
+            error = null
+        } catch (e: Exception) {
+            error = e.message ?: "Caméra indisponible sur cet appareil"
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Caméra — $source") },
+                navigationIcon = {
+                    IconButton(onClick = onClose) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
+                    }
+                },
+            )
+        },
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Text(
+                text = if (requestId.isBlank()) {
+                    "Aucun identifiant de requête reçu."
+                } else {
+                    "Paramètre reçu de l'activité appelante : $requestId"
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(360.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                if (granted) {
+                    AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
+                } else {
+                    Column(
+                        modifier = Modifier.align(Alignment.Center),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text("Autorisation caméra nécessaire", style = MaterialTheme.typography.bodyMedium)
+                        Button(onClick = { askPermission.launch(Manifest.permission.CAMERA) }) {
+                            Text("Autoriser la caméra")
+                        }
+                    }
+                }
+            }
+
+            error?.let {
+                Text(text = it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
+
+            Button(
+                onClick = {
+                    val capture = imageCapture ?: return@Button
+                    busy = true
+                    val options = ImageCapture.OutputFileOptions.Builder(photoFile).build()
+                    capture.takePicture(
+                        options,
+                        ContextCompat.getMainExecutor(context),
+                        object : ImageCapture.OnImageSavedCallback {
+                            override fun onImageSaved(output: ImageCapture.OutputFileResults) {
+                                onCaptured()
+                            }
+
+                            override fun onError(exception: ImageCaptureException) {
+                                busy = false
+                                error = exception.message ?: "Capture impossible"
+                            }
+                        },
+                    )
+                },
+                enabled = granted && imageCapture != null && !busy,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(if (busy) "Capture en cours…" else "Prendre la photo")
+            }
+
+            OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
+                Text("Retour sans photo")
+            }
+        }
+    }
+}

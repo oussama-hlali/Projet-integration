@@ -68,6 +68,18 @@ class LostFoundFormViewModel(
         attachPhoto(Uri.parse(uri))
     }
 
+    /** Résultat de la 2e Activity caméra : on relit l'URI et l'identifiant reçus. */
+    fun onInAppCameraResult(uriString: String?, requestId: String?) {
+        if (uriString.isNullOrBlank()) {
+            _state.value = _state.value.copy(error = "Photo annulée")
+            return
+        }
+        attachPhoto(Uri.parse(uriString))
+        if (!requestId.isNullOrBlank()) {
+            _state.value = _state.value.copy(message = "Photo ajoutée pour : $requestId")
+        }
+    }
+
     fun onPhotoPicked(uri: Uri?) {
         if (uri != null) attachPhoto(uri)
     }

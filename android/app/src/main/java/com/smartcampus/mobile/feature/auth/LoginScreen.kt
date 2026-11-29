@@ -21,14 +21,17 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.luminance
@@ -66,10 +69,28 @@ fun LoginScreen(
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 // ---- En-tête Smart Campus (logo + titre, comme le web) ----
-                SmartCampusHeader(
-                    isDarkTheme = isDarkTheme,
-                    onToggleTheme = onToggleTheme,
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(
+                                    MaterialTheme.colorScheme.primary,
+                                    MaterialTheme.colorScheme.tertiary,
+                                )
+                            )
+                        ),
+                ) {
+                    CompositionLocalProvider(
+                        LocalContentColor provides MaterialTheme.colorScheme.onPrimary
+                    ) {
+                        SmartCampusHeader(
+                            isDarkTheme = isDarkTheme,
+                            onToggleTheme = onToggleTheme,
+                        )
+                    }
+                }
 
                 // ---- Carte de connexion ----
                 GlassCard(modifier = Modifier.fillMaxWidth(0.92f)) {
@@ -236,7 +257,7 @@ private fun SmartCampusHeader(
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
                     ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = LocalContentColor.current,
                 )
             }
 
@@ -245,7 +266,7 @@ private fun SmartCampusHeader(
                 Icon(
                     imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
                     contentDescription = if (isDarkTheme) "Activer le thème clair" else "Activer le thème sombre",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = LocalContentColor.current,
                 )
             }
         }
@@ -259,7 +280,7 @@ private fun SmartCampusHeader(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 letterSpacing = 2.sp,
             ),
-            color = MaterialTheme.colorScheme.onSurface,
+            color = LocalContentColor.current,
         )
 
         Text(
@@ -267,7 +288,7 @@ private fun SmartCampusHeader(
             style = MaterialTheme.typography.labelSmall.copy(
                 letterSpacing = 3.sp,
             ),
-            color = MaterialTheme.colorScheme.primary,
+            color = LocalContentColor.current,
         )
     }
 }

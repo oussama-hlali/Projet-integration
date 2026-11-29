@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.core.ui.components.InfoDialog
 import com.smartcampus.mobile.core.ui.components.LoadingBox
 
 @Composable
@@ -99,9 +100,26 @@ fun ProfileScreen(
 
             Spacer(Modifier.height(8.dp))
 
+            Button(
+                onClick = viewModel::sendTestNotification,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Envoyer une notification de test")
+            }
+
+            Spacer(Modifier.height(8.dp))
+
             Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
                 Text("Retour")
             }
         }
+    }
+
+    state.infoMessage?.let { message ->
+        InfoDialog(
+            title = "Notification locale",
+            message = message,
+            onDismiss = viewModel::consumeInfo,
+        )
     }
 }

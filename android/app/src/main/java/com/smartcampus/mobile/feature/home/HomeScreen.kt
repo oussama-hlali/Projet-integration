@@ -1,10 +1,17 @@
 package com.smartcampus.mobile.feature.home
 
+import android.app.Activity
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -13,6 +20,7 @@ import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.MeetingRoom
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
@@ -22,17 +30,36 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.HomeTopBar
+import com.smartcampus.mobile.core.ui.components.PremiumHeader
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.feature.camera.CameraCaptureActivity
+import com.smartcampus.mobile.feature.camera.CameraIntents
 
 @Composable
 fun HomeScreen(viewModel: HomeViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    // Intent implicite interne : la caméra s'ouvre dans notre propre Activity.
+    val inAppCamera = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val uri = result.data?.getStringExtra(CameraCaptureActivity.EXTRA_PHOTO_URI)
+            val requestId = result.data?.getStringExtra(CameraCaptureActivity.EXTRA_REQUEST_ID)
+            if (uri != null) {
+                Toast.makeText(context, "Photo enregistrée ($requestId)", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         HomeTopBar(
@@ -50,43 +77,19 @@ fun HomeScreen(viewModel: HomeViewModel) {
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            GlassCard(modifier = Modifier.fillMaxWidth(), thick = true) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = "Bonjour 👋",
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        text = "Bienvenue sur Smart Campus.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (state.loading) {
-                        Text(
-                            text = "Chargement du profil…",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    } else {
-                        Text(
-                            text = state.email.ifBlank { "Étudiant Smart Campus" },
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = if (state.role.equals("ADMINISTRATOR", ignoreCase = true)) {
-                                "Administrateur"
-                            } else {
-                                "Étudiant"
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
-            }
+            PremiumHeader(
+                eyebrow = if (state.role.equals("ADMINISTRATOR", ignoreCase = true)) {
+                    "Espace administrateur"
+                } else {
+                    "Espace étudiant"
+                },
+                title = "Bonjour 👋",
+                subtitle = if (state.loading) {
+                    "Chargement du profil…"
+                } else {
+                    state.email.ifBlank { "Bienvenue sur Smart Campus." }
+                },
+            )
 
             Text(
                 text = "Accès rapides",
@@ -150,6 +153,16 @@ fun HomeScreen(viewModel: HomeViewModel) {
                         onClick = viewModel::openProfile,
                     )
                 }
+                item {
+                    HomeActionCard(
+                        icon = Icons.Filled.PhotoCamera,
+                        title = "Caméra",
+                        subtitle = "Photo dans l'app",
+                        onClick = {
+                            inAppCamera.launch(CameraIntents.implicit("Accueil", "home-camera"))
+                        },
+                    )
+                }
             }
 
             if (state.error != null) {
@@ -190,11 +203,19 @@ private fun HomeActionCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
             Text(text = title, style = MaterialTheme.typography.titleMedium)
             Text(
                 text = subtitle,
