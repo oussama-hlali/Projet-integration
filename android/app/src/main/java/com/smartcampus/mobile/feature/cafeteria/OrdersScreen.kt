@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -22,9 +23,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.ConfirmDialog
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
@@ -33,7 +36,7 @@ import com.smartcampus.mobile.core.ui.components.LoadingBox
 import com.smartcampus.mobile.core.ui.components.PremiumBadge
 import com.smartcampus.mobile.core.ui.components.PremiumHeader
 import com.smartcampus.mobile.core.ui.components.SectionTitle
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.SwipeToDeleteItem
 import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
 
 @Composable
@@ -48,9 +51,9 @@ fun OrdersScreen(viewModel: OrdersViewModel) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         PremiumHeader(
-            eyebrow = "Cafétéria",
-            title = "Mes commandes",
-            subtitle = "Suivez vos réservations actives et leur code QR.",
+            eyebrow = stringResource(R.string.uimain_cafeteria),
+            title = stringResource(R.string.orders_title),
+            subtitle = stringResource(R.string.orders_subtitle),
         )
 
         Row(
@@ -58,76 +61,99 @@ fun OrdersScreen(viewModel: OrdersViewModel) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            SectionTitle("Réservations actives", modifier = Modifier.weight(1f))
+            SectionTitle(stringResource(R.string.orders_active_section), modifier = Modifier.weight(1f))
             OutlinedButton(onClick = viewModel::retry, enabled = !state.loading) {
-                Text(if (state.loading) "…" else "Rafraîchir")
+                Text(
+                    if (state.loading) {
+                        stringResource(R.string.uimain_ellipsis)
+                    } else {
+                        stringResource(R.string.refresh)
+                    },
+                )
             }
         }
 
         Box(modifier = Modifier.weight(1f)) {
             when {
-                state.loading -> LoadingBox("Chargement des commandes…")
+                state.loading -> LoadingBox(stringResource(R.string.orders_loading))
 
                 state.error != null -> ErrorBox(
-                    message = state.error ?: "Erreur",
+                    message = state.error ?: stringResource(R.string.error),
                     onRetry = viewModel::retry,
                 )
 
-                state.items.isEmpty() -> EmptyBox("Aucune commande active.")
+                state.items.isEmpty() -> EmptyBox(stringResource(R.string.orders_empty))
 
                 else -> LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     items(state.items, key = { it.id }) { order ->
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(20.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface,
-                            ),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                        SwipeToDeleteItem(
+                            onDelete = { pendingCancelId = order.id },
+                            deleteLabel = stringResource(R.string.cancel),
                         ) {
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(20.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surface,
+                                ),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                             ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
                                 ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
+                                        Text(
+                                            text = order.itemName,
+                                            style = MaterialTheme.typography.titleMedium.copy(
+                                                fontWeight = FontWeight.Bold,
+                                            ),
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        PremiumBadge(text = order.status)
+                                    }
+                                    PremiumBadge(text = stringResource(R.string.orders_price, order.price))
                                     Text(
-                                        text = order.itemName,
-                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                                        modifier = Modifier.weight(1f),
+                                        stringResource(R.string.orders_reference, order.reference),
+                                        style = MaterialTheme.typography.bodyMedium,
                                     )
-                                    PremiumBadge(text = order.status)
-                                }
-                                Text("Référence : ${order.reference}")
-                                Text("Menu : ${order.menuLabel.ifBlank { "Non précisé" }}")
-                                Text("Prix : ${String.format("%.2f €", order.price)}")
-                                if (order.pickupTime.isNotBlank()) {
-                                    Text("Retrait : ${order.pickupTime}")
-                                }
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                ) {
                                     Text(
-                                        text = "QR : ${order.qrPayload}",
+                                        stringResource(
+                                            R.string.orders_menu,
+                                            order.menuLabel.ifBlank { stringResource(R.string.uimain_not_specified) },
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.weight(1f),
                                     )
-                                    OutlinedButton(onClick = { pendingCancelId = order.id }) {
-                                        Text("Annuler")
+                                    if (order.pickupTime.isNotBlank()) {
+                                        Text(
+                                            stringResource(R.string.orders_pickup, order.pickupTime),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
                                     }
+                                    Text(
+                                        stringResource(R.string.orders_qr, order.qrPayload),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Text(
+                                        stringResource(R.string.orders_swipe_hint),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
                                 }
                             }
                         }
                     }
+                    item { Spacer(Modifier.height(8.dp)) }
                 }
             }
         }
@@ -136,9 +162,9 @@ fun OrdersScreen(viewModel: OrdersViewModel) {
     pendingCancelId?.let { id ->
         val order = state.items.firstOrNull { it.id == id }
         ConfirmDialog(
-            title = "Annuler la commande ?",
-            message = "La réservation « ${order?.itemName ?: id} » sera annulée. Cette action est définitive.",
-            confirmLabel = "Annuler la commande",
+            title = stringResource(R.string.orders_cancel_title),
+            message = stringResource(R.string.orders_cancel_message, order?.itemName ?: id),
+            confirmLabel = stringResource(R.string.orders_cancel_confirm),
             destructive = true,
             onConfirm = {
                 viewModel.cancel(id)
@@ -150,7 +176,7 @@ fun OrdersScreen(viewModel: OrdersViewModel) {
 
     state.message?.let { message ->
         InfoDialog(
-            title = "Commande",
+            title = stringResource(R.string.orders_info_title),
             message = message,
             onDismiss = viewModel::consumeMessage,
         )

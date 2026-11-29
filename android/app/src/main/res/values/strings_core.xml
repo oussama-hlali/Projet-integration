@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Erreurs réseau / serveur -->
+    <string name="error_service_unavailable">Service indisponible</string>
+    <string name="error_service_slow">Service indisponible (serveur trop lent à répondre, réessayez)</string>
+    <string name="error_service_connect">Service indisponible (connexion impossible)</string>
+    <string name="error_service_interrupted">Service indisponible (connexion interrompue)</string>
+    <string name="error_server">Erreur serveur</string>
+    <string name="error_unknown">Erreur inconnue</string>
+    <string name="error_session_missing">Session introuvable</string>
+
+    <!-- Photos -->
+    <string name="error_photo_missing">Photo introuvable</string>
+    <string name="error_photo_too_large">Photo trop volumineuse</string>
+
+    <!-- Notifications locales -->
+    <string name="notification_channel_name">Smart Campus</string>
+    <string name="notification_channel_description">Notifications locales</string>
+
+    <!-- Helper de démonstration TOTP -->
+    <string name="demo_code">Code démo : %1$s</string>
+    <string name="demo_renewed">Renouvelé toutes les 30 secondes, comme Google Authenticator.</string>
+    <string name="demo_accounts">Comptes démo : %1$s / student123 • %2$s / admin123</string>
+    <string name="demo_use_code">Utiliser ce code</string>
+</resources>

@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.announcements
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -41,7 +43,9 @@ class AnnouncementDetailViewModel(
     fun delete() {
         val title = _state.value.item?.title.orEmpty()
         if (_state.value.confirmText.trim() != "delete $title") {
-            _state.value = _state.value.copy(error = "Tapez « delete $title » pour confirmer")
+            _state.value = _state.value.copy(
+                error = AppStrings.get(R.string.announcement_error_confirm, title),
+            )
             return
         }
 
@@ -49,11 +53,11 @@ class AnnouncementDetailViewModel(
             try {
                 repository.deleteAnnouncement(announcementId)
                 _state.value = _state.value.copy(
-                    message = "Annonce supprimée",
+                    message = AppStrings.get(R.string.announcement_deleted),
                     navigateTo = "announcements",
                 )
             } catch (e: Exception) {
-                _state.value = _state.value.copy(error = e.message ?: "Suppression impossible")
+                _state.value = _state.value.copy(error = e.message ?: AppStrings.get(R.string.announcement_delete_failed))
             }
         }
     }
@@ -71,7 +75,7 @@ class AnnouncementDetailViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger l’annonce",
+                    error = e.message ?: AppStrings.get(R.string.announcement_error_load_one),
                 )
             }
         }

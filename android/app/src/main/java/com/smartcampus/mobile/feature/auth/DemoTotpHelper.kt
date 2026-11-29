@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import com.smartcampus.mobile.core.util.Totp
 import kotlinx.coroutines.delay
@@ -41,18 +43,22 @@ fun DemoTotpHelper(
     if (secret.isBlank()) return
 
     Text(
-        text = "Code démo : $code",
+        text = stringResource(R.string.demo_code, code),
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier,
     )
     Text(
-        text = "Renouvelé toutes les 30 secondes, comme Google Authenticator.",
+        text = stringResource(R.string.demo_renewed),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Text(
-        text = "Comptes démo : ${DemoAccounts.STUDENT_EMAIL} / student123 • ${DemoAccounts.ADMIN_EMAIL} / admin123",
+        text = stringResource(
+            R.string.demo_accounts,
+            DemoAccounts.STUDENT_EMAIL,
+            DemoAccounts.ADMIN_EMAIL,
+        ),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -63,7 +69,7 @@ fun DemoTotpHelper(
             enabled = code.length == 6,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Utiliser ce code")
+            Text(stringResource(R.string.demo_use_code))
         }
     }
 }

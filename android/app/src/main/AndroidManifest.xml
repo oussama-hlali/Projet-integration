@@ -10,7 +10,7 @@
         android:name=".SmartCampusApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="Smart Campus"
+        android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SmartCampusMobile"
@@ -19,7 +19,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="Smart Campus"
+            android:label="@string/app_name"
             android:theme="@style/Theme.SmartCampusMobile">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -31,7 +31,7 @@
         <activity
             android:name=".feature.camera.CameraCaptureActivity"
             android:exported="false"
-            android:label="Caméra Smart Campus">
+            android:label="@string/label_camera">
             <intent-filter>
                 <action android:name="com.smartcampus.mobile.action.CAPTURE_PHOTO" />
                 <category android:name="android.intent.category.DEFAULT" />

@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.announcements
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +39,22 @@ class AnnouncementsViewModel(
         _state.value = _state.value.copy(navigateTo = "announcement_form/new")
     }
 
+    /** Suppression demandée depuis la liste (glissement vers la gauche). */
+    fun delete(id: String) {
+        viewModelScope.launch {
+            _state.value = _state.value.copy(error = null)
+            try {
+                repository.deleteAnnouncement(id)
+                loadAnnouncements()
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    loading = false,
+                    error = e.message ?: AppStrings.get(R.string.announcement_delete_failed),
+                )
+            }
+        }
+    }
+
     fun consumeNavigation() {
         _state.value = _state.value.copy(navigateTo = null)
     }
@@ -52,7 +70,7 @@ class AnnouncementsViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger les annonces",
+                    error = e.message ?: AppStrings.get(R.string.announcement_error_load),
                 )
             }
         }

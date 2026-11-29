@@ -6,6 +6,7 @@ import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import androidx.compose.material3.MaterialTheme
 import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
@@ -25,16 +28,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
+import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.LoadingBox
 import com.smartcampus.mobile.core.ui.components.MapLink
+import com.smartcampus.mobile.core.ui.components.PremiumBadge
+import com.smartcampus.mobile.core.ui.components.SectionTitle
 import com.smartcampus.mobile.feature.camera.CameraCaptureActivity
 import com.smartcampus.mobile.feature.camera.CameraIntents
 
@@ -53,58 +62,103 @@ fun LostFoundScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Objets perdus et trouvés", style = MaterialTheme.typography.titleLarge)
+        SectionTitle(text = stringResource(R.string.lostfound_title))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { viewModel.setStatus(null) }) { Text("Tous") }
-            OutlinedButton(onClick = { viewModel.setStatus("LOST") }) { Text("Perdus") }
-            OutlinedButton(onClick = { viewModel.setStatus("FOUND") }) { Text("Trouvés") }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+        ) {
+            OutlinedButton(onClick = { viewModel.setStatus(null) }) {
+                Text(stringResource(R.string.lostfound_filter_all))
+            }
+            OutlinedButton(onClick = { viewModel.setStatus("LOST") }) {
+                Text(stringResource(R.string.lostfound_filter_lost))
+            }
+            OutlinedButton(onClick = { viewModel.setStatus("FOUND") }) {
+                Text(stringResource(R.string.lostfound_filter_found))
+            }
         }
 
         OutlinedTextField(
             value = state.query,
             onValueChange = viewModel::onQueryChange,
-            label = { Text("Rechercher un objet") },
+            label = { Text(stringResource(R.string.lostfound_search_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Button(onClick = viewModel::applyFilters, modifier = Modifier.fillMaxWidth()) {
-            Text("Appliquer le filtre")
+        OutlinedButton(onClick = viewModel::applyFilters, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.lostfound_apply_filter))
         }
 
         Button(onClick = viewModel::openForm, modifier = Modifier.fillMaxWidth()) {
-            Text("Publier une annonce")
+            Text(stringResource(R.string.lostfound_publish_announcement))
         }
 
-        state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        state.error?.let { error ->
+            Text(error, color = MaterialTheme.colorScheme.error)
+        }
 
         when {
-            state.loading -> LoadingBox("Chargement des annonces…")
+            state.loading -> LoadingBox(stringResource(R.string.lostfound_loading))
 
             state.error != null -> ErrorBox(
-                message = state.error ?: "Erreur",
+                message = state.error ?: stringResource(R.string.error),
                 onRetry = viewModel::retry,
             )
 
-            state.items.isEmpty() -> EmptyBox("Aucune annonce pour ce filtre.")
+            state.items.isEmpty() -> EmptyBox(stringResource(R.string.lostfound_empty))
 
             else -> LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
             ) {
                 items(state.items, key = { it.id }) { item ->
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(item.title, style = MaterialTheme.typography.titleMedium)
-                        Text("${item.status} — ${item.location.ifBlank { "Lieu non précisé" }}")
-                        if (item.photoData != null) {
-                            Text("Photo jointe")
-                        }
-                        OutlinedButton(onClick = { viewModel.openDetail(item.id) }) {
-                            Text("Voir le détail")
+                    val location = item.location.ifBlank {
+                        stringResource(R.string.lostfound_location_unknown)
+                    }
+                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = item.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                PremiumBadge(text = item.status)
+                            }
+                            Text(
+                                text = stringResource(R.string.lostfound_meta, location, item.createdAt),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (item.photoData != null) {
+                                PremiumBadge(text = stringResource(R.string.lostfound_photo_attached))
+                            }
+                            OutlinedButton(
+                                onClick = { viewModel.openDetail(item.id) },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(R.string.lostfound_view_detail))
+                            }
                         }
                     }
                 }
@@ -121,6 +175,7 @@ fun LostFoundFormScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val cameraSource = stringResource(R.string.lostfound_camera_source)
 
     // Caméra intégrée : Intent explicite ou implicite, tous deux internes à l'app.
     val inAppCamera = rememberLauncherForActivityResult(
@@ -145,36 +200,53 @@ fun LostFoundFormScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Publier une annonce", style = MaterialTheme.typography.titleLarge)
+        SectionTitle(text = stringResource(R.string.lostfound_publish_announcement))
 
         OutlinedTextField(
             value = state.title,
             onValueChange = viewModel::onTitleChange,
-            label = { Text("Titre de l’objet") },
+            label = { Text(stringResource(R.string.lostfound_item_title_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { viewModel.onStatusChange("LOST") }) { Text("Perdu") }
-            OutlinedButton(onClick = { viewModel.onStatusChange("FOUND") }) { Text("Trouvé") }
+            OutlinedButton(
+                onClick = { viewModel.onStatusChange("LOST") },
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(stringResource(R.string.lostfound_status_lost))
+            }
+            OutlinedButton(
+                onClick = { viewModel.onStatusChange("FOUND") },
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(stringResource(R.string.lostfound_status_found))
+            }
         }
-        Text("Statut sélectionné : ${state.status}")
+        Text(
+            text = stringResource(R.string.lostfound_selected_status, state.status),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         OutlinedTextField(
             value = state.description,
             onValueChange = viewModel::onDescriptionChange,
-            label = { Text("Description") },
+            label = { Text(stringResource(R.string.lostfound_description)) },
             modifier = Modifier.fillMaxWidth(),
         )
 
         OutlinedTextField(
             value = state.location,
             onValueChange = viewModel::onLocationChange,
-            label = { Text("Lieu") },
+            label = { Text(stringResource(R.string.lostfound_location)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -182,7 +254,7 @@ fun LostFoundFormScreen(
         OutlinedTextField(
             value = state.category,
             onValueChange = viewModel::onCategoryChange,
-            label = { Text("Catégorie") },
+            label = { Text(stringResource(R.string.lostfound_category)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -190,48 +262,70 @@ fun LostFoundFormScreen(
         OutlinedTextField(
             value = state.contactPhone,
             onValueChange = viewModel::onContactChange,
-            label = { Text("Téléphone de contact") },
+            label = { Text(stringResource(R.string.lostfound_contact_phone)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Text("Photo de l’objet", style = MaterialTheme.typography.titleMedium)
+        SectionTitle(text = stringResource(R.string.lostfound_photo_section))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {
-                inAppCamera.launch(
-                    CameraIntents.explicit(context, "Objet perdu", state.title.trim())
-                )
-            }) {
-                Text("Caméra in-app")
+            Button(
+                onClick = {
+                    inAppCamera.launch(
+                        CameraIntents.explicit(context, cameraSource, state.title.trim())
+                    )
+                },
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(stringResource(R.string.lostfound_camera_in_app))
             }
-            OutlinedButton(onClick = {
-                inAppCamera.launch(
-                    CameraIntents.implicit("Objet perdu", state.title.trim())
-                )
-            }) {
-                Text("Intent implicite")
+            OutlinedButton(
+                onClick = {
+                    inAppCamera.launch(
+                        CameraIntents.implicit(cameraSource, state.title.trim())
+                    )
+                },
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(stringResource(R.string.lostfound_camera_implicit))
             }
         }
-        OutlinedButton(onClick = { pickImage.launch("image/*") }) {
-            Text("Choisir dans la galerie")
+        OutlinedButton(
+            onClick = { pickImage.launch("image/*") },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.lostfound_gallery))
         }
 
         state.photoData?.let { photo ->
             PhotoPreview(photo)
-            OutlinedButton(onClick = viewModel::removePhoto) {
-                Text("Retirer la photo")
+            OutlinedButton(
+                onClick = viewModel::removePhoto,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.lostfound_remove_photo))
             }
         }
 
-        state.message?.let { Text(it) }
-        state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        state.message?.let { message ->
+            Text(message, color = MaterialTheme.colorScheme.primary)
+        }
+        state.error?.let { error ->
+            Text(error, color = MaterialTheme.colorScheme.error)
+        }
 
         Button(
             onClick = viewModel::publish,
             enabled = !state.loading,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(if (state.loading) "Publication…" else "Publier l’annonce")
+            Text(
+                if (state.loading) {
+                    stringResource(R.string.lostfound_publishing)
+                } else {
+                    stringResource(R.string.lostfound_publish_action)
+                }
+            )
         }
 
         OutlinedButton(
@@ -241,7 +335,7 @@ fun LostFoundFormScreen(
             },
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Retour")
+            Text(stringResource(R.string.back))
         }
     }
 }
@@ -254,36 +348,66 @@ fun LostFoundDetailScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Détail de l’annonce", style = MaterialTheme.typography.titleLarge)
+        SectionTitle(text = stringResource(R.string.lostfound_detail_title))
 
         when {
-            state.loading -> LoadingBox("Chargement de l’annonce…")
+            state.loading -> LoadingBox(stringResource(R.string.lostfound_detail_loading))
 
             state.error != null -> ErrorBox(
-                message = state.error ?: "Erreur",
+                message = state.error ?: stringResource(R.string.error),
                 onRetry = viewModel::retry,
             )
 
-            state.item == null -> EmptyBox("Annonce introuvable.")
+            state.item == null -> EmptyBox(stringResource(R.string.lostfound_detail_empty))
 
             else -> state.item?.let { item ->
-                Text(item.title, style = MaterialTheme.typography.titleMedium)
-                Text("Statut : ${item.status}")
-                if (item.description.isNotBlank()) Text(item.description)
-                if (item.location.isNotBlank()) Text("Lieu : ${item.location}")
-                MapLink(item.location, modifier = Modifier.fillMaxWidth())
-                if (item.category.isNotBlank()) Text("Catégorie : ${item.category}")
-                if (item.contactPhone.isNotBlank()) Text("Contact : ${item.contactPhone}")
-                Text("Réactions : ${item.reactions}")
-                item.photoData?.let { PhotoPreview(it) }
-                state.message?.let { Text(it) }
+                // Seul le contenu chargé défile : photo, actions et message restent accessibles.
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                        ) {
+                            Text(item.title, style = MaterialTheme.typography.titleMedium)
+                            PremiumBadge(
+                                text = stringResource(R.string.lostfound_status_label, item.status),
+                            )
+                            if (item.description.isNotBlank()) Text(item.description)
+                            if (item.location.isNotBlank()) {
+                                Text(stringResource(R.string.lostfound_location_label, item.location))
+                            }
+                            MapLink(item.location, modifier = Modifier.fillMaxWidth())
+                            if (item.category.isNotBlank()) {
+                                Text(stringResource(R.string.lostfound_category_label, item.category))
+                            }
+                            if (item.contactPhone.isNotBlank()) {
+                                Text(stringResource(R.string.lostfound_contact_label, item.contactPhone))
+                            }
+                            Text(stringResource(R.string.lostfound_reactions, item.reactions))
+                        }
+                    }
+                    item.photoData?.let { PhotoPreview(it) }
+                    state.message?.let { message ->
+                        Text(message, color = MaterialTheme.colorScheme.primary)
+                    }
 
-                if (item.status != "CLAIMED") {
-                    Button(onClick = viewModel::claim, modifier = Modifier.fillMaxWidth()) {
-                        Text("Marquer comme réclamé")
+                    if (item.status != "CLAIMED") {
+                        Button(onClick = viewModel::claim, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.lostfound_claim))
+                        }
                     }
                 }
             }
@@ -292,7 +416,7 @@ fun LostFoundDetailScreen(
         Spacer(Modifier.height(8.dp))
 
         OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-            Text("Retour")
+            Text(stringResource(R.string.back))
         }
     }
 }
@@ -311,9 +435,11 @@ private fun PhotoPreview(base64: String) {
     if (bitmap != null) {
         Image(
             bitmap = bitmap.asImageBitmap(),
-            contentDescription = "Photo de l’objet",
+            contentDescription = stringResource(R.string.lostfound_photo_section),
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxWidth().height(180.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(180.dp),
         )
     }
 }

@@ -101,18 +101,20 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
     } ?: false
 
     fun navigate(destination: String) {
-        if (destination == "reservations" ||
-            destination == "events" ||
-            destination == "announcements" ||
-            destination == "cafeteria" ||
-            destination == "orders" ||
-            destination == "lost_found"
-        ) {
-            navController.navigate(destination) {
-                popUpTo(destination) { inclusive = true }
+        if (destination == currentRoute) return
+        when (destination) {
+            // Bouton Accueil : on vide la pile jusqu'à l'accueil pour un vrai retour "home".
+            "home" -> navController.navigate("home") {
+                popUpTo("home") { inclusive = true }
+                launchSingleTop = true
             }
-        } else {
-            navController.navigate(destination)
+
+            "reservations", "events", "announcements", "cafeteria", "orders", "lost_found" ->
+                navController.navigate(destination) {
+                    popUpTo(destination) { inclusive = true }
+                }
+
+            else -> navController.navigate(destination)
         }
     }
 

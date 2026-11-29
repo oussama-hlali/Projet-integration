@@ -1,5 +1,6 @@
 package com.smartcampus.mobile.core.repository
 
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.model.dto.AnnouncementDto
 import com.smartcampus.mobile.core.model.dto.AvailabilityDto
 import com.smartcampus.mobile.core.model.dto.CafeteriaMenuDto
@@ -17,6 +18,7 @@ import com.smartcampus.mobile.core.model.dto.RoomDto
 import com.smartcampus.mobile.core.network.ApiClient
 import com.smartcampus.mobile.core.network.ApiServices.SmartApi
 import com.smartcampus.mobile.core.network.serviceUnavailableMessage
+import com.smartcampus.mobile.core.util.AppStrings
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -161,7 +163,7 @@ class SmartCampusRepository(
         } catch (e: IOException) {
             throw Exception(serviceUnavailableMessage(e))
         } catch (e: Exception) {
-            throw Exception(e.message?.takeIf { it.isNotBlank() } ?: "Erreur inconnue")
+            throw Exception(e.message?.takeIf { it.isNotBlank() } ?: AppStrings.get(R.string.error_unknown))
         }
     }
 }

@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.events
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,11 +42,13 @@ class EventDetailViewModel(
                 val result = repository.toggleInterest(eventId, userId)
                 _state.value = _state.value.copy(
                     interested = result.interested,
-                    message = if (result.interested) "Ajouté aux intérêts" else "Retiré des intérêts",
+                    message = AppStrings.get(
+                        if (result.interested) R.string.event_interest_added else R.string.event_interest_removed,
+                    ),
                     error = null,
                 )
             } catch (e: Exception) {
-                _state.value = _state.value.copy(error = e.message ?: "Action impossible")
+                _state.value = _state.value.copy(error = e.message ?: AppStrings.get(R.string.event_error_action))
             }
         }
     }
@@ -57,11 +61,11 @@ class EventDetailViewModel(
                 _state.value = _state.value.copy(
                     registered = true,
                     qrCode = result.qrCode,
-                    message = "Inscription confirmée",
+                    message = AppStrings.get(R.string.event_registered),
                     error = null,
                 )
             } catch (e: Exception) {
-                _state.value = _state.value.copy(error = e.message ?: "Inscription impossible")
+                _state.value = _state.value.copy(error = e.message ?: AppStrings.get(R.string.event_error_register))
             }
         }
     }
@@ -74,11 +78,11 @@ class EventDetailViewModel(
                 _state.value = _state.value.copy(
                     registered = false,
                     qrCode = null,
-                    message = "Inscription annulée",
+                    message = AppStrings.get(R.string.event_unregistered),
                     error = null,
                 )
             } catch (e: Exception) {
-                _state.value = _state.value.copy(error = e.message ?: "Annulation impossible")
+                _state.value = _state.value.copy(error = e.message ?: AppStrings.get(R.string.event_error_cancel))
             }
         }
     }
@@ -94,7 +98,9 @@ class EventDetailViewModel(
     fun delete() {
         val title = _state.value.item?.title.orEmpty()
         if (_state.value.confirmText.trim() != "delete $title") {
-            _state.value = _state.value.copy(error = "Tapez « delete $title » pour confirmer")
+            _state.value = _state.value.copy(
+                error = AppStrings.get(R.string.event_error_confirm, title),
+            )
             return
         }
 
@@ -102,11 +108,11 @@ class EventDetailViewModel(
             try {
                 repository.deleteEvent(eventId)
                 _state.value = _state.value.copy(
-                    message = "Événement supprimé",
+                    message = AppStrings.get(R.string.event_deleted),
                     navigateTo = "events",
                 )
             } catch (e: Exception) {
-                _state.value = _state.value.copy(error = e.message ?: "Suppression impossible")
+                _state.value = _state.value.copy(error = e.message ?: AppStrings.get(R.string.event_delete_failed))
             }
         }
     }
@@ -135,7 +141,7 @@ class EventDetailViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger l’événement",
+                    error = e.message ?: AppStrings.get(R.string.event_error_load_one),
                 )
             }
         }

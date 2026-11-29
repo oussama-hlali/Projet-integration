@@ -2,7 +2,9 @@ package com.smartcampus.mobile.feature.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.LoginUiState
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,7 +47,7 @@ class AuthViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Connexion impossible"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_login)
                 )
             }
         }
@@ -63,7 +65,7 @@ class AuthViewModel(
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Configuration MFA impossible"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_setup)
                 )
             }
         }
@@ -93,7 +95,7 @@ class AuthViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Réinitialisation MFA impossible"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_reset)
                 )
             }
         }
@@ -118,7 +120,7 @@ class AuthViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Code TOTP invalide"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_invalid_code)
                 )
             }
         }

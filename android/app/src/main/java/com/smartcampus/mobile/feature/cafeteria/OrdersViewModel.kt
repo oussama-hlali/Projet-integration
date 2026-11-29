@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.cafeteria
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +27,7 @@ class OrdersViewModel(
             if (userId.isBlank()) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = "Session introuvable",
+                    error = AppStrings.get(R.string.cafeteria_error_session),
                 )
             } else {
                 load()
@@ -48,13 +50,17 @@ class OrdersViewModel(
             try {
                 val result = repository.cancelOrder(id, userId)
                 _state.value = _state.value.copy(
-                    message = if (result.cancelled) "Commande annulée" else "Annulation impossible",
+                    message = if (result.cancelled) {
+                        AppStrings.get(R.string.orders_cancelled)
+                    } else {
+                        AppStrings.get(R.string.orders_cancel_impossible)
+                    },
                     error = null,
                 )
                 load()
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Annulation impossible",
+                    error = e.message ?: AppStrings.get(R.string.orders_cancel_impossible),
                 )
             }
         }
@@ -71,7 +77,7 @@ class OrdersViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger les commandes",
+                    error = e.message ?: AppStrings.get(R.string.orders_error_load),
                 )
             }
         }

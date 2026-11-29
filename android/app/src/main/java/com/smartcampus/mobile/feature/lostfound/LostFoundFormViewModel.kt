@@ -3,11 +3,13 @@ package com.smartcampus.mobile.feature.lostfound
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
+import com.smartcampus.mobile.core.util.LocalNotifier
 import com.smartcampus.mobile.core.util.PhotoEncoder
 import com.smartcampus.mobile.core.util.PhotoFiles
-import com.smartcampus.mobile.core.util.LocalNotifier
 import com.smartcampus.mobile.core.util.photoError
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -62,7 +64,9 @@ class LostFoundFormViewModel(
         val uri = _state.value.cameraUri
         consumeCameraUri()
         if (!success || uri == null) {
-            _state.value = _state.value.copy(error = "Photo annulée")
+            _state.value = _state.value.copy(
+                error = AppStrings.get(R.string.lostfound_photo_cancelled),
+            )
             return
         }
         attachPhoto(Uri.parse(uri))
@@ -71,12 +75,16 @@ class LostFoundFormViewModel(
     /** Résultat de la 2e Activity caméra : on relit l'URI et l'identifiant reçus. */
     fun onInAppCameraResult(uriString: String?, requestId: String?) {
         if (uriString.isNullOrBlank()) {
-            _state.value = _state.value.copy(error = "Photo annulée")
+            _state.value = _state.value.copy(
+                error = AppStrings.get(R.string.lostfound_photo_cancelled),
+            )
             return
         }
         attachPhoto(Uri.parse(uriString))
         if (!requestId.isNullOrBlank()) {
-            _state.value = _state.value.copy(message = "Photo ajoutée pour : $requestId")
+            _state.value = _state.value.copy(
+                message = AppStrings.get(R.string.lostfound_photo_added_for, requestId),
+            )
         }
     }
 
@@ -96,14 +104,14 @@ class LostFoundFormViewModel(
         viewModelScope.launch {
             val current = _state.value
             val userId = prefs.userId().orEmpty()
-            val error = lostFoundInputError(
+            val errorRes = lostFoundInputError(
                 title = current.title,
                 reporterId = userId,
                 status = current.status,
                 photoData = current.photoData,
             )
-            if (error != null) {
-                _state.value = current.copy(error = error)
+            if (errorRes != null) {
+                _state.value = current.copy(error = AppStrings.get(errorRes))
                 return@launch
             }
 
@@ -123,20 +131,20 @@ class LostFoundFormViewModel(
                 repository.createLostFound(body)
                 if (prefs.notificationsEnabled()) {
                     localNotifier.notify(
-                        "Annonce publiée",
+                        AppStrings.get(R.string.lostfound_published),
                         current.title.take(100),
                         "notifications",
                     )
                 }
                 _state.value = _state.value.copy(
                     loading = false,
-                    message = "Annonce publiée",
+                    message = AppStrings.get(R.string.lostfound_published),
                     navigateTo = "lost_found",
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Publication impossible",
+                    error = e.message ?: AppStrings.get(R.string.lostfound_publish_failed),
                 )
             }
         }
@@ -145,14 +153,14 @@ class LostFoundFormViewModel(
     private fun attachPhoto(uri: Uri) {
         viewModelScope.launch {
             val encoded = photoEncoder.encode(uri)
-            val error = photoError(encoded)
-            _state.value = if (error != null) {
-                _state.value.copy(error = error)
+            val errorRes = photoError(encoded)
+            _state.value = if (errorRes != null) {
+                _state.value.copy(error = AppStrings.get(errorRes))
             } else {
                 _state.value.copy(
                     photoData = encoded,
                     error = null,
-                    message = "Photo ajoutée",
+                    message = AppStrings.get(R.string.lostfound_photo_added),
                 )
             }
         }

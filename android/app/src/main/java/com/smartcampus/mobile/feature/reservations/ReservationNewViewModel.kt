@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.reservations
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,7 +29,7 @@ class ReservationNewViewModel(
             try {
                 userId = prefs.userId().orEmpty()
                 if (userId.isBlank()) {
-                    throw Exception("Session introuvable")
+                    throw Exception(AppStrings.get(R.string.reservation_session_missing))
                 }
                 val room = repository.room(roomId)
                 _state.value = _state.value.copy(roomName = room.name)
@@ -35,7 +37,7 @@ class ReservationNewViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de préparer la réservation",
+                    error = e.message ?: AppStrings.get(R.string.reservation_error_prepare),
                 )
             }
         }
@@ -58,7 +60,7 @@ class ReservationNewViewModel(
                 _state.value = _state.value.copy(available = result.available)
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Disponibilité indisponible",
+                    error = e.message ?: AppStrings.get(R.string.reservation_error_availability),
                 )
             }
         }
@@ -72,7 +74,7 @@ class ReservationNewViewModel(
         val current = _state.value
 
         if (current.available != true) {
-            _state.value = current.copy(error = "Choisissez un créneau disponible")
+            _state.value = current.copy(error = AppStrings.get(R.string.reservation_error_slot))
             return
         }
 
@@ -90,13 +92,13 @@ class ReservationNewViewModel(
                 )
                 _state.value = _state.value.copy(
                     loading = false,
-                    message = "Réservation créée",
+                    message = AppStrings.get(R.string.reservation_created),
                     navigateTo = "reservations",
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Réservation impossible",
+                    error = e.message ?: AppStrings.get(R.string.reservation_error_create),
                 )
             }
         }

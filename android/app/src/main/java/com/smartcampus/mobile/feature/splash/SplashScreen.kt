@@ -46,12 +46,14 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.theme.Accent
 import com.smartcampus.mobile.core.ui.theme.AccentBright
 import com.smartcampus.mobile.core.ui.theme.GhostInk
@@ -188,7 +190,7 @@ fun SplashScreen(
 @Composable
 private fun BoxScope.GhostText() {
     Text(
-        text = "CAMPUS",
+        text = stringResource(R.string.splash_ghost),
         color = GhostInk,
         fontFamily = FontFamily.SansSerif,
         fontSize = 84.sp,
@@ -228,18 +230,18 @@ private fun Particles() {
         Ink,
     )
     val glyphs = listOf(
-        Triple(0.14f, 0.63f, "§"),
-        Triple(0.24f, 0.71f, "✦"),
-        Triple(0.38f, 0.66f, "§"),
-        Triple(0.63f, 0.69f, "✦"),
-        Triple(0.76f, 0.62f, "§"),
-        Triple(0.87f, 0.74f, "✦"),
+        Triple(0.14f, 0.63f, R.string.splash_particle_section),
+        Triple(0.24f, 0.71f, R.string.splash_particle_star),
+        Triple(0.38f, 0.66f, R.string.splash_particle_section),
+        Triple(0.63f, 0.69f, R.string.splash_particle_star),
+        Triple(0.76f, 0.62f, R.string.splash_particle_section),
+        Triple(0.87f, 0.74f, R.string.splash_particle_star),
     )
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        glyphs.forEachIndexed { index, (x, y, glyph) ->
+        glyphs.forEachIndexed { index, (x, y, glyphRes) ->
             Text(
-                text = glyph,
+                text = stringResource(glyphRes),
                 color = colors[index % colors.size],
                 fontFamily = FontFamily.Monospace,
                 fontSize = (12 + (index % 3) * 2).sp,
@@ -419,7 +421,7 @@ private fun Title() {
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = "Smart",
+            text = stringResource(R.string.splash_title_smart),
             style = TextStyle(
                 brush = shimmerBrush,
                 fontFamily = FontFamily.SansSerif,
@@ -430,7 +432,7 @@ private fun Title() {
         )
         Spacer(Modifier.width(6.dp))
         Text(
-            text = "Campus",
+            text = stringResource(R.string.splash_title_campus),
             style = TextStyle(
                 color = Ink,
                 fontFamily = FontFamily.SansSerif,
@@ -454,7 +456,7 @@ private fun YearLine() {
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = "◆",
+            text = stringResource(R.string.splash_diamond),
             color = Accent,
             fontFamily = FontFamily.Monospace,
             fontSize = 12.sp,
@@ -466,7 +468,7 @@ private fun YearLine() {
         )
         Spacer(Modifier.width(2.dp))
         Text(
-            text = "2026",
+            text = stringResource(R.string.splash_year),
             color = Ink.copy(alpha = 0.5f),
             fontFamily = FontFamily.Monospace,
             fontSize = 12.sp,
@@ -507,7 +509,7 @@ private fun EnterButton(onClick: () -> Unit) {
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "ENTER",
+            text = stringResource(R.string.splash_enter),
             fontFamily = FontFamily.Monospace,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,

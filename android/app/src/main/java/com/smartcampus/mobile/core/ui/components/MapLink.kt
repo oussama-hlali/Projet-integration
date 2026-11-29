@@ -6,6 +6,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.smartcampus.mobile.R
 
 /**
  * Ouvre l'application cartes installée sur l'appareil avec une geo URI.
@@ -23,6 +25,6 @@ fun MapLink(location: String, modifier: Modifier = Modifier) {
         },
         modifier = modifier,
     ) {
-        Text("Voir sur la carte")
+        Text(stringResource(R.string.uimain_view_on_map))
     }
 }

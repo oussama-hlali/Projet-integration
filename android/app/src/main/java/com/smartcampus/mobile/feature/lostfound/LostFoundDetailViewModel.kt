@@ -2,7 +2,9 @@ package com.smartcampus.mobile.feature.lostfound
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,10 +30,15 @@ class LostFoundDetailViewModel(
         viewModelScope.launch {
             try {
                 repository.claimLostFound(id)
-                _state.value = _state.value.copy(message = "Annonce marquée comme réclamée", error = null)
+                _state.value = _state.value.copy(
+                    message = AppStrings.get(R.string.lostfound_claimed),
+                    error = null,
+                )
                 load()
             } catch (e: Exception) {
-                _state.value = _state.value.copy(error = e.message ?: "Action impossible")
+                _state.value = _state.value.copy(
+                    error = e.message ?: AppStrings.get(R.string.lostfound_action_failed),
+                )
             }
         }
     }
@@ -47,7 +54,7 @@ class LostFoundDetailViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger l’annonce",
+                    error = e.message ?: AppStrings.get(R.string.lostfound_detail_load_failed),
                 )
             }
         }

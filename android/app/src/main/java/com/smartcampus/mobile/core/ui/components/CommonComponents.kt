@@ -11,10 +11,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.util.AppStrings
 
 @Composable
-fun LoadingBox(text: String = "Chargement…") {
+fun LoadingBox(text: String = AppStrings.get(R.string.loading)) {
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -66,7 +69,7 @@ fun ErrorBox(message: String, onRetry: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium
                 )
                 WebButton(onClick = onRetry) {
-                    Text("Réessayer")
+                    Text(stringResource(R.string.retry))
                 }
             }
         }

@@ -1,5 +1,7 @@
 package com.smartcampus.mobile.feature.lostfound
 
+import androidx.annotation.StringRes
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.model.dto.LostFoundItemDto
 import com.smartcampus.mobile.core.ui.formatIsoTime
 import com.smartcampus.mobile.core.util.photoError
@@ -32,16 +34,17 @@ fun LostFoundItemDto.toUi(): LostFoundUiItem = LostFoundUiItem(
 )
 
 /** Pure : validation partagée avec les tests, sans Android ni coroutine. */
+@StringRes
 fun lostFoundInputError(
     title: String,
     reporterId: String,
     status: String,
     photoData: String?,
-): String? = when {
-    title.isBlank() -> "Titre requis"
-    title.length > 160 -> "Titre trop long"
-    reporterId.isBlank() -> "Session introuvable"
-    status !in listOf("LOST", "FOUND") -> "Statut invalide"
+): Int? = when {
+    title.isBlank() -> R.string.lostfound_title_required
+    title.length > 160 -> R.string.lostfound_title_too_long
+    reporterId.isBlank() -> R.string.error_session_missing
+    status !in listOf("LOST", "FOUND") -> R.string.lostfound_status_invalid
     else -> photoData?.let { photoError(it) }
 }
 

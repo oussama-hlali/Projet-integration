@@ -15,8 +15,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
@@ -37,7 +39,7 @@ fun MfaVerifyScreen(viewModel: AuthViewModel) {
                 modifier = Modifier.padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Vérification TOTP", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.mfa_verify_title), style = MaterialTheme.typography.titleLarge)
 
                 DemoTotpHelper(secret = state.setupSecret) { generated ->
                     code = generated
@@ -50,11 +52,9 @@ fun MfaVerifyScreen(viewModel: AuthViewModel) {
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
-                            if (state.loading) {
-                                "Réinitialisation…"
-                            } else {
-                                "Réinitialiser le QR démo"
-                            }
+                            stringResource(
+                                if (state.loading) R.string.mfa_resetting else R.string.mfa_reset_demo_qr,
+                            ),
                         )
                     }
                 }
@@ -62,7 +62,7 @@ fun MfaVerifyScreen(viewModel: AuthViewModel) {
                 OutlinedTextField(
                     value = code,
                     onValueChange = { code = it },
-                    label = { Text("Code à 6 chiffres") },
+                    label = { Text(stringResource(R.string.mfa_code_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -76,7 +76,11 @@ fun MfaVerifyScreen(viewModel: AuthViewModel) {
                     enabled = !state.loading && code.length >= 6,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (state.loading) "Vérification…" else "Vérifier")
+                    Text(
+                        stringResource(
+                            if (state.loading) R.string.mfa_verifying else R.string.mfa_verify,
+                        ),
+                    )
                 }
             }
         }

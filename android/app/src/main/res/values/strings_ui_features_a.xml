@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         Salles (rooms_)
+         ============================================================ -->
+    <string name="rooms_title">Salles</string>
+    <string name="rooms_search_hint">Rechercher une salle</string>
+    <string name="rooms_searching">Recherche…</string>
+    <string name="rooms_loading">Chargement des salles…</string>
+    <string name="rooms_empty">Aucune salle trouvée.</string>
+    <string name="rooms_open_action">Voir la salle</string>
+    <string name="rooms_building">Bâtiment : %1$s</string>
+    <string name="rooms_capacity">Capacité : %1$d</string>
+    <string name="rooms_capacity_status">Capacité : %1$d — %2$s</string>
+    <string name="rooms_type">Type : %1$s</string>
+    <string name="rooms_status">Statut : %1$s</string>
+    <string name="rooms_not_specified">Non précisé</string>
+    <string name="rooms_available">Disponible pour le prochain créneau</string>
+    <string name="rooms_unavailable">Indisponible pour le prochain créneau</string>
+    <string name="rooms_availability_unknown">Disponibilité inconnue</string>
+    <string name="rooms_reserve">Réserver cette salle</string>
+    <string name="rooms_error_load">Impossible de charger les salles</string>
+    <string name="rooms_detail_loading">Chargement de la salle…</string>
+    <string name="rooms_detail_error_load">Impossible de charger cette salle</string>
+
+    <!-- ============================================================
+         Réservations (reservation_)
+         ============================================================ -->
+    <string name="reservation_title">Mes réservations</string>
+    <string name="reservation_refreshing">Actualisation…</string>
+    <string name="reservation_loading">Chargement des réservations…</string>
+    <string name="reservation_empty">Aucune réservation active.</string>
+    <string name="reservation_period">Du %1$s au %2$s</string>
+    <string name="reservation_purpose">Motif : %1$s</string>
+    <string name="reservation_status">Statut : %1$s</string>
+    <string name="reservation_detail_action">Détail</string>
+    <string name="reservation_swipe_hint">Glissez une réservation vers la gauche pour l’annuler</string>
+    <string name="reservation_cancel_title">Annuler cette réservation ?</string>
+    <string name="reservation_cancel_message">La réservation sera annulée. Cette action est irréversible.</string>
+    <string name="reservation_cancel_confirm">Confirmer l’annulation</string>
+    <string name="reservation_new_title">Nouvelle réservation</string>
+    <string name="reservation_room">Salle : %1$s</string>
+    <string name="reservation_placeholder">…</string>
+    <string name="reservation_slot_section">Créneau</string>
+    <string name="reservation_slot_soon">Dans 1 heure</string>
+    <string name="reservation_slot_tomorrow">Demain</string>
+    <string name="reservation_start">Début : %1$s</string>
+    <string name="reservation_end">Fin : %1$s</string>
+    <string name="reservation_slot_available">Créneau disponible</string>
+    <string name="reservation_slot_unavailable">Créneau indisponible</string>
+    <string name="reservation_slot_checking">Vérification du créneau…</string>
+    <string name="reservation_purpose_hint">Motif (facultatif)</string>
+    <string name="reservation_submitting">Envoi…</string>
+    <string name="reservation_submit">Réserver</string>
+    <string name="reservation_detail_loading">Chargement de la réservation…</string>
+    <string name="reservation_cancel_action">Annuler la réservation</string>
+    <string name="reservation_session_missing">Session introuvable</string>
+    <string name="reservation_cancelled">Réservation annulée</string>
+    <string name="reservation_cancel_failed">Annulation impossible</string>
+    <string name="reservation_error_load">Impossible de charger les réservations</string>
+    <string name="reservation_error_prepare">Impossible de préparer la réservation</string>
+    <string name="reservation_error_availability">Disponibilité indisponible</string>
+    <string name="reservation_error_slot">Choisissez un créneau disponible</string>
+    <string name="reservation_created">Réservation créée</string>
+    <string name="reservation_error_create">Réservation impossible</string>
+    <string name="reservation_detail_error_load">Impossible de charger la réservation</string>
+
+    <!-- ============================================================
+         Événements (event_)
+         ============================================================ -->
+    <string name="event_title">Événements</string>
+    <string name="event_category_hint">Catégorie (facultatif)</string>
+    <string name="event_searching">Recherche…</string>
+    <string name="event_new">Nouvel événement</string>
+    <string name="event_loading">Chargement des événements…</string>
+    <string name="event_empty">Aucun événement trouvé.</string>
+    <string name="event_subtitle">%1$s • %2$s</string>
+    <string name="event_location_unspecified">Lieu non précisé</string>
+    <string name="event_swipe_hint">Glissez un événement vers la gauche pour le supprimer</string>
+    <string name="event_delete_title">Supprimer l’événement ?</string>
+    <string name="event_delete_message">L’événement sera définitivement supprimé. Cette action est irréversible.</string>
+    <string name="event_detail_action">Voir l’événement</string>
+    <string name="event_edit_title">Modifier l’événement</string>
+    <string name="event_field_title">Titre</string>
+    <string name="event_field_description">Description</string>
+    <string name="event_field_category">Catégorie</string>
+    <string name="event_field_location">Lieu</string>
+    <string name="event_field_capacity">Capacité</string>
+    <string name="event_field_date_start">Date ISO (début)</string>
+    <string name="event_field_date_end">Date ISO (fin, facultatif)</string>
+    <string name="event_field_room_id">ID salle (facultatif)</string>
+    <string name="event_saving">Enregistrement…</string>
+    <string name="event_detail_loading">Chargement de l’événement…</string>
+    <string name="event_not_specified">Non précisé</string>
+    <string name="event_location">Lieu : %1$s</string>
+    <string name="event_capacity">Capacité : %1$d</string>
+    <string name="event_add_interest">Ajouter aux intérêts</string>
+    <string name="event_remove_interest">Retirer des intérêts</string>
+    <string name="event_register">S’inscrire</string>
+    <string name="event_unregister">Annuler mon inscription</string>
+    <string name="event_qr">QR : %1$s</string>
+    <string name="event_delete_confirm_hint">Tapez delete %1$s</string>
+    <string name="event_delete_action">Supprimer l’événement</string>
+    <string name="event_interest_added">Ajouté aux intérêts</string>
+    <string name="event_interest_removed">Retiré des intérêts</string>
+    <string name="event_error_action">Action impossible</string>
+    <string name="event_registered">Inscription confirmée</string>
+    <string name="event_error_register">Inscription impossible</string>
+    <string name="event_unregistered">Inscription annulée</string>
+    <string name="event_error_cancel">Annulation impossible</string>
+    <string name="event_error_confirm">Tapez « delete %1$s » pour confirmer</string>
+    <string name="event_deleted">Événement supprimé</string>
+    <string name="event_delete_failed">Suppression impossible</string>
+    <string name="event_error_load">Impossible de charger les événements</string>
+    <string name="event_error_load_one">Impossible de charger l’événement</string>
+    <string name="event_error_title_required">Le titre est obligatoire</string>
+    <string name="event_error_capacity">La capacité doit être un nombre positif</string>
+    <string name="event_error_date_required">La date est obligatoire</string>
+    <string name="event_error_save">Enregistrement impossible</string>
+    <string name="event_created">Événement créé</string>
+    <string name="event_updated">Événement modifié</string>
+
+    <!-- ============================================================
+         Annonces (announcement_)
+         ============================================================ -->
+    <string name="announcement_title">Annonces</string>
+    <string name="announcement_refreshing">Actualisation…</string>
+    <string name="announcement_new">Nouvelle annonce</string>
+    <string name="announcement_loading">Chargement des annonces…</string>
+    <string name="announcement_empty">Aucune annonce disponible.</string>
+    <string name="announcement_subtitle">%1$s • %2$s</string>
+    <string name="announcement_pinned_title">★ %1$s</string>
+    <string name="announcement_swipe_hint">Glissez une annonce vers la gauche pour la supprimer</string>
+    <string name="announcement_delete_title">Supprimer l’annonce ?</string>
+    <string name="announcement_delete_message">L’annonce sera définitivement supprimée. Cette action est irréversible.</string>
+    <string name="announcement_detail_action">Voir l’annonce</string>
+    <string name="announcement_edit_title">Modifier l’annonce</string>
+    <string name="announcement_field_title">Titre</string>
+    <string name="announcement_field_body">Contenu</string>
+    <string name="announcement_field_category">Catégorie</string>
+    <string name="announcement_yes">oui</string>
+    <string name="announcement_no">non</string>
+    <string name="announcement_pinned_label">Épinglée : %1$s</string>
+    <string name="announcement_saving">Enregistrement…</string>
+    <string name="announcement_detail_loading">Chargement de l’annonce…</string>
+    <string name="announcement_pinned_badge">Annonce épinglée</string>
+    <string name="announcement_delete_confirm_hint">Tapez delete %1$s</string>
+    <string name="announcement_delete_action">Supprimer l’annonce</string>
+    <string name="announcement_error_confirm">Tapez « delete %1$s » pour confirmer</string>
+    <string name="announcement_deleted">Annonce supprimée</string>
+    <string name="announcement_delete_failed">Suppression impossible</string>
+    <string name="announcement_error_load">Impossible de charger les annonces</string>
+    <string name="announcement_error_load_one">Impossible de charger l’annonce</string>
+    <string name="announcement_error_title_required">Le titre est obligatoire</string>
+    <string name="announcement_error_body_required">Le contenu est obligatoire</string>
+    <string name="announcement_error_save">Enregistrement impossible</string>
+    <string name="announcement_created">Annonce créée</string>
+    <string name="announcement_updated">Annonce modifiée</string>
+</resources>

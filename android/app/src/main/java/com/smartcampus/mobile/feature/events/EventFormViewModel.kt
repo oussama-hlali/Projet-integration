@@ -2,7 +2,9 @@ package com.smartcampus.mobile.feature.events
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -50,15 +52,15 @@ class EventFormViewModel(
         val current = _state.value
         val capacity = current.capacity.trim().toIntOrNull()
         if (current.title.isBlank()) {
-            _state.value = current.copy(error = "Le titre est obligatoire")
+            _state.value = current.copy(error = AppStrings.get(R.string.event_error_title_required))
             return
         }
         if (capacity == null || capacity < 0) {
-            _state.value = current.copy(error = "La capacité doit être un nombre positif")
+            _state.value = current.copy(error = AppStrings.get(R.string.event_error_capacity))
             return
         }
         if (current.date.isBlank()) {
-            _state.value = current.copy(error = "La date est obligatoire")
+            _state.value = current.copy(error = AppStrings.get(R.string.event_error_date_required))
             return
         }
 
@@ -87,13 +89,15 @@ class EventFormViewModel(
                 }
                 _state.value = _state.value.copy(
                     loading = false,
-                    message = if (current.isEdit) "Événement modifié" else "Événement créé",
+                    message = AppStrings.get(
+                        if (current.isEdit) R.string.event_updated else R.string.event_created,
+                    ),
                     navigateTo = "events",
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Enregistrement impossible",
+                    error = e.message ?: AppStrings.get(R.string.event_error_save),
                 )
             }
         }
@@ -126,7 +130,7 @@ class EventFormViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger l’événement",
+                    error = e.message ?: AppStrings.get(R.string.event_error_load_one),
                 )
             }
         }

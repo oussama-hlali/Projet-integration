@@ -2,10 +2,12 @@ package com.smartcampus.mobile.core.network
 
 import android.util.Log
 import com.google.gson.Gson
+import com.smartcampus.mobile.R
 import com.google.gson.GsonBuilder
 import com.smartcampus.mobile.BuildConfig
 import com.smartcampus.mobile.core.network.ApiServices.AuthApi
 import com.smartcampus.mobile.core.network.ApiServices.SmartApi
+import com.smartcampus.mobile.core.util.AppStrings
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -117,24 +119,24 @@ class ApiClient(
     }
 
     fun parseError(body: ResponseBody?): String {
-        if (body == null) return "Erreur serveur"
+        if (body == null) return AppStrings.get(R.string.error_server)
         return try {
             val raw = body.string().trim()
-            if (raw.isBlank()) return "Erreur serveur"
+            if (raw.isBlank()) return AppStrings.get(R.string.error_server)
             if (!raw.startsWith("{")) {
-                return if (raw.length < 200) raw else "Erreur serveur"
+                return if (raw.length < 200) raw else AppStrings.get(R.string.error_server)
             }
             val problem = gson.fromJson(raw, ProblemDetails::class.java)
             val msg = problem?.readable()
-            if (msg != null && msg != "Erreur serveur") {
+            if (msg != null && msg != AppStrings.get(R.string.error_server)) {
                 msg
             } else if (raw.length < 200) {
                 raw
             } else {
-                "Erreur serveur"
+                AppStrings.get(R.string.error_server)
             }
         } catch (_: Exception) {
-            "Erreur serveur"
+            AppStrings.get(R.string.error_server)
         }
     }
 }

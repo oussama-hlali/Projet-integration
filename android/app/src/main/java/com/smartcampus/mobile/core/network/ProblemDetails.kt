@@ -1,6 +1,8 @@
 package com.smartcampus.mobile.core.network
 
 import com.google.gson.annotations.SerializedName
+import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.util.AppStrings
 
 /**
  * Format d’erreur renvoyé par le gateway Spring Boot et services backend.
@@ -21,6 +23,6 @@ data class ProblemDetails(
             ?: message?.takeIf { it.isNotBlank() }
             ?: title?.takeIf { it.isNotBlank() }
             ?: error?.takeIf { it.isNotBlank() }
-            ?: "Erreur serveur"
+            ?: AppStrings.get(R.string.error_server)
     }
 }

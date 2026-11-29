@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Campus</string>
+    <string name="label_camera">Caméra Smart Campus</string>
+
+    <!-- Libellés partagés -->
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm">Confirmer</string>
+    <string name="ok">OK</string>
+    <string name="retry">Réessayer</string>
+    <string name="loading">Chargement…</string>
+    <string name="refresh">Rafraîchir</string>
+    <string name="error">Erreur</string>
+    <string name="back">Retour</string>
+    <string name="save">Enregistrer</string>
+    <string name="search">Rechercher</string>
+</resources>

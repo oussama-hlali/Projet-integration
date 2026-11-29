@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.cafeteria
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import com.smartcampus.mobile.core.util.LocalNotifier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +30,7 @@ class CafeteriaViewModel(
             if (userId.isBlank()) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = "Session introuvable",
+                    error = AppStrings.get(R.string.cafeteria_error_session),
                 )
             } else {
                 load()
@@ -44,7 +46,7 @@ class CafeteriaViewModel(
     fun reserve(itemId: String) {
         val menu = _state.value.menu
         if (menu == null || userId.isBlank()) {
-            _state.value = _state.value.copy(error = "Session ou menu introuvable")
+            _state.value = _state.value.copy(error = AppStrings.get(R.string.cafeteria_error_session_menu))
             return
         }
 
@@ -62,20 +64,24 @@ class CafeteriaViewModel(
                 )
                 if (prefs.notificationsEnabled()) {
                     localNotifier.notify(
-                        "Commande confirmée",
-                        "${order.reference} — ${order.itemName}",
+                        AppStrings.get(R.string.cafeteria_order_confirmed),
+                        AppStrings.get(
+                            R.string.cafeteria_notification_message,
+                            order.reference,
+                            order.itemName,
+                        ),
                         "orders",
                     )
                 }
                 _state.value = _state.value.copy(
                     loading = false,
-                    message = "Commande confirmée : ${order.reference}",
+                    message = AppStrings.get(R.string.cafeteria_message_confirmed, order.reference),
                     navigateTo = "orders",
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Commande impossible",
+                    error = e.message ?: AppStrings.get(R.string.cafeteria_error_reserve),
                 )
             }
         }
@@ -114,7 +120,7 @@ class CafeteriaViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger le menu",
+                    error = e.message ?: AppStrings.get(R.string.cafeteria_error_load),
                 )
             }
         }

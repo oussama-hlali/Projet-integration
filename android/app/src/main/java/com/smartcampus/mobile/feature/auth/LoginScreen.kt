@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -84,7 +85,7 @@ fun LoginScreen(
                             CampusLogo()
                             Spacer(Modifier.width(12.dp))
                             Text(
-                                text = "Smart Campus",
+                                text = stringResource(R.string.app_name),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
@@ -92,7 +93,9 @@ fun LoginScreen(
                             IconButton(onClick = onToggleTheme) {
                                 Icon(
                                     imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                                    contentDescription = if (isDarkTheme) "Activer le thème clair" else "Activer le thème sombre",
+                                    contentDescription = stringResource(
+                                        if (isDarkTheme) R.string.login_theme_light else R.string.login_theme_dark,
+                                    ),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -101,7 +104,7 @@ fun LoginScreen(
                         // Hero conservé, mais sans conteneur dégradé séparé.
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                text = "SMART CAMPUS",
+                                text = stringResource(R.string.login_hero_title),
                                 style = MaterialTheme.typography.displaySmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 2.sp,
@@ -109,7 +112,7 @@ fun LoginScreen(
                                 color = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                text = "DIGITAL CAMPUS ECOSYSTEM",
+                                text = stringResource(R.string.login_hero_subtitle),
                                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 3.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -118,13 +121,13 @@ fun LoginScreen(
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                         Text(
-                            text = "Sign in",
+                            text = stringResource(R.string.login_sign_in),
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
 
                         Text(
-                            text = "Use your campus account to access the platform.",
+                            text = stringResource(R.string.login_sign_in_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -132,7 +135,7 @@ fun LoginScreen(
                         OutlinedTextField(
                             value = state.email,
                             onValueChange = viewModel::onEmailChange,
-                            label = { Text("Email") },
+                            label = { Text(stringResource(R.string.login_email)) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -140,7 +143,7 @@ fun LoginScreen(
                         OutlinedTextField(
                             value = state.password,
                             onValueChange = viewModel::onPasswordChange,
-                            label = { Text("Password") },
+                            label = { Text(stringResource(R.string.login_password)) },
                             singleLine = true,
                             visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth(),
@@ -164,7 +167,11 @@ fun LoginScreen(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(if (state.loading) "Signing in…" else "Sign in")
+                                Text(
+                                    stringResource(
+                                        if (state.loading) R.string.login_signing_in else R.string.login_sign_in,
+                                    ),
+                                )
                                 Spacer(Modifier.width(8.dp))
                                 Box(
                                     modifier = Modifier
@@ -189,7 +196,7 @@ fun LoginScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "New to Smart Campus? ",
+                                text = stringResource(R.string.login_new_here),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -198,7 +205,7 @@ fun LoginScreen(
                                 modifier = Modifier.padding(horizontal = 4.dp),
                             ) {
                                 Text(
-                                    text = "Create an account",
+                                    text = stringResource(R.string.login_create_account),
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.SemiBold,
@@ -227,7 +234,7 @@ fun LoginScreen(
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text = "Demo accounts",
+                                    text = stringResource(R.string.login_demo_accounts),
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Medium,
@@ -240,7 +247,7 @@ fun LoginScreen(
             }
 
             Text(
-                text = "Smart Campus 2026",
+                text = stringResource(R.string.login_footer),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -264,7 +271,7 @@ private fun CampusLogo() {
     ) {
         androidx.compose.foundation.Image(
             painter = androidx.compose.ui.res.painterResource(id = R.drawable.ic_launcher_foreground),
-            contentDescription = "Smart Campus",
+            contentDescription = stringResource(R.string.app_name),
             modifier = Modifier.size(26.dp),
         )
     }

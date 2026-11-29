@@ -45,15 +45,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.SmartCampusApp
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
 import com.smartcampus.mobile.core.ui.theme.SmartCampusTheme
+import com.smartcampus.mobile.core.util.AppStrings
 import com.smartcampus.mobile.core.util.PhotoFiles
 import kotlinx.coroutines.guava.await
 import java.io.File
@@ -171,17 +174,20 @@ private fun CameraScreen(
             imageCapture = capture
             error = null
         } catch (e: Exception) {
-            error = e.message ?: "Caméra indisponible sur cet appareil"
+            error = e.message ?: AppStrings.get(R.string.camera_unavailable)
         }
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Caméra — $source") },
+                title = { Text(stringResource(R.string.camera_title, source)) },
                 navigationIcon = {
                     IconButton(onClick = onClose) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back),
+                        )
                     }
                 },
             )
@@ -196,9 +202,9 @@ private fun CameraScreen(
         ) {
             Text(
                 text = if (requestId.isBlank()) {
-                    "Aucun identifiant de requête reçu."
+                    stringResource(R.string.camera_no_request)
                 } else {
-                    "Paramètre reçu de l'activité appelante : $requestId"
+                    stringResource(R.string.camera_request, requestId)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -219,9 +225,12 @@ private fun CameraScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Text("Autorisation caméra nécessaire", style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            stringResource(R.string.camera_permission_needed),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                         Button(onClick = { askPermission.launch(Manifest.permission.CAMERA) }) {
-                            Text("Autoriser la caméra")
+                            Text(stringResource(R.string.camera_allow))
                         }
                     }
                 }
@@ -246,7 +255,7 @@ private fun CameraScreen(
 
                             override fun onError(exception: ImageCaptureException) {
                                 busy = false
-                                error = exception.message ?: "Capture impossible"
+                                error = exception.message ?: AppStrings.get(R.string.camera_capture_failed)
                             }
                         },
                     )
@@ -254,11 +263,15 @@ private fun CameraScreen(
                 enabled = granted && imageCapture != null && !busy,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(if (busy) "Capture en cours…" else "Prendre la photo")
+                Text(
+                    stringResource(
+                        if (busy) R.string.camera_capturing else R.string.camera_take_photo,
+                    ),
+                )
             }
 
             OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
-                Text("Retour sans photo")
+                Text(stringResource(R.string.camera_back_without))
             }
         }
     }

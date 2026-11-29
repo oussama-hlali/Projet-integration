@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===================== Auth / login ===================== -->
+    <string name="login_hero_title">SMART CAMPUS</string>
+    <string name="login_hero_subtitle">DIGITAL CAMPUS ECOSYSTEM</string>
+    <string name="login_theme_light">Activer le thème clair</string>
+    <string name="login_theme_dark">Activer le thème sombre</string>
+    <string name="login_sign_in">Sign in</string>
+    <string name="login_sign_in_subtitle">Use your campus account to access the platform.</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_signing_in">Signing in…</string>
+    <string name="login_new_here">"New to Smart Campus? "</string>
+    <string name="login_create_account">Create an account</string>
+    <string name="login_demo_accounts">Demo accounts</string>
+    <string name="login_footer">Smart Campus 2026</string>
+
+    <!-- ===================== Sign up ===================== -->
+    <string name="signup_subtitle">Join the Smart Campus digital ecosystem.</string>
+    <string name="signup_email_placeholder">you@campus.tn</string>
+    <string name="signup_creating">Creating…</string>
+    <string name="signup_create_account">Create account</string>
+    <string name="signup_have_account">"Already have an account? "</string>
+    <string name="signup_footer">SMART CAMPUS 2026</string>
+
+    <!-- ===================== MFA ===================== -->
+    <string name="mfa_setup_title">Configuration TOTP</string>
+    <string name="mfa_setup_secret_hint">Secret à ajouter dans ton application d\'authentification :</string>
+    <string name="mfa_continue">Continuer</string>
+    <string name="mfa_verify_title">Vérification TOTP</string>
+    <string name="mfa_resetting">Réinitialisation…</string>
+    <string name="mfa_reset_demo_qr">Réinitialiser le QR démo</string>
+    <string name="mfa_code_label">Code à 6 chiffres</string>
+    <string name="mfa_verifying">Vérification…</string>
+    <string name="mfa_verify">Vérifier</string>
+    <string name="auth_error_login">Connexion impossible</string>
+    <string name="auth_error_setup">Configuration MFA impossible</string>
+    <string name="auth_error_reset">Réinitialisation MFA impossible</string>
+    <string name="auth_error_invalid_code">Code TOTP invalide</string>
+
+    <!-- ===================== Splash ===================== -->
+    <string name="splash_ghost">CAMPUS</string>
+    <string name="splash_title_smart">Smart</string>
+    <string name="splash_title_campus">Campus</string>
+    <string name="splash_year">2026</string>
+    <string name="splash_enter">ENTER</string>
+    <string name="splash_particle_section">§</string>
+    <string name="splash_particle_star">✦</string>
+    <string name="splash_diamond">◆</string>
+
+    <!-- ===================== Home ===================== -->
+    <string name="home_photo_saved">Photo enregistrée (%1$s)</string>
+    <string name="home_admin_area">Espace administrateur</string>
+    <string name="home_student_area">Espace étudiant</string>
+    <string name="home_greeting">Bonjour 👋</string>
+    <string name="home_welcome">Bienvenue sur Smart Campus.</string>
+    <string name="home_quick_access">Accès rapides</string>
+    <string name="home_rooms_title">Salles</string>
+    <string name="home_rooms_subtitle">Trouver un espace</string>
+    <string name="home_events_title">Événements</string>
+    <string name="home_events_subtitle">Agenda du campus</string>
+    <string name="home_announcements_title">Annonces</string>
+    <string name="home_announcements_subtitle">Actualités</string>
+    <string name="home_cafeteria_title">Cafétéria</string>
+    <string name="home_cafeteria_subtitle">Menu du jour</string>
+    <string name="home_lostfound_title">Objets perdus</string>
+    <string name="home_lostfound_subtitle">Déclarer / retrouver</string>
+    <string name="home_profile_title">Profil</string>
+    <string name="home_profile_subtitle">Préférences</string>
+    <string name="home_camera_title">Caméra</string>
+    <string name="home_camera_subtitle">Photo dans l\'app</string>
+
+    <!-- ===================== Cafeteria ===================== -->
+    <string name="cafeteria_subtitle">Découvrez le menu et réservez votre plat en un geste.</string>
+    <string name="cafeteria_available_menu">Menu disponible</string>
+    <string name="cafeteria_default_meal">Menu</string>
+    <string name="cafeteria_available">Disponible</string>
+    <string name="cafeteria_building">Bâtiment : %1$s</string>
+    <string name="cafeteria_hours">Horaires : %1$s</string>
+    <string name="cafeteria_date">Date : %1$s</string>
+    <string name="cafeteria_loading_menu">Chargement du menu…</string>
+    <string name="cafeteria_empty">Aucun plat disponible pour le moment.</string>
+    <string name="cafeteria_price">%1$.2f €</string>
+    <string name="cafeteria_order">Commander</string>
+    <string name="cafeteria_confirm_order_title">Confirmer la commande</string>
+    <string name="cafeteria_confirm_order_message">Vous allez réserver « %1$s » pour %2$.2f €. Une notification locale vous confirmera la réservation.</string>
+    <string name="cafeteria_reserve">Réserver</string>
+    <string name="cafeteria_order_confirmed">Commande confirmée</string>
+    <string name="cafeteria_notification_message">%1$s — %2$s</string>
+    <string name="cafeteria_message_confirmed">Commande confirmée : %1$s</string>
+    <string name="cafeteria_error_session">Session introuvable</string>
+    <string name="cafeteria_error_session_menu">Session ou menu introuvable</string>
+    <string name="cafeteria_error_reserve">Commande impossible</string>
+    <string name="cafeteria_error_load">Impossible de charger le menu</string>
+
+    <!-- ===================== Orders ===================== -->
+    <string name="orders_title">Mes commandes</string>
+    <string name="orders_subtitle">Suivez vos réservations actives et leur code QR.</string>
+    <string name="orders_active_section">Réservations actives</string>
+    <string name="orders_loading">Chargement des commandes…</string>
+    <string name="orders_empty">Aucune commande active.</string>
+    <string name="orders_reference">Référence : %1$s</string>
+    <string name="orders_menu">Menu : %1$s</string>
+    <string name="orders_price">Prix : %1$.2f €</string>
+    <string name="orders_pickup">Retrait : %1$s</string>
+    <string name="orders_qr">QR : %1$s</string>
+    <string name="orders_swipe_hint">Glissez vers la gauche pour annuler.</string>
+    <string name="orders_cancel_title">Annuler la commande ?</string>
+    <string name="orders_cancel_message">La réservation « %1$s » sera annulée. Cette action est définitive.</string>
+    <string name="orders_cancel_confirm">Annuler la commande</string>
+    <string name="orders_info_title">Commande</string>
+    <string name="orders_cancelled">Commande annulée</string>
+    <string name="orders_cancel_impossible">Annulation impossible</string>
+    <string name="orders_error_load">Impossible de charger les commandes</string>
+
+    <!-- ===================== Profile ===================== -->
+    <string name="profile_title">Profil et préférences</string>
+    <string name="profile_default_user">Utilisateur</string>
+    <string name="profile_role">Rôle : %1$s</string>
+    <string name="profile_theme">Thème</string>
+    <string name="profile_theme_system">Système</string>
+    <string name="profile_theme_light">Clair</string>
+    <string name="profile_theme_dark">Sombre</string>
+    <string name="profile_theme_selected">Sélection : %1$s</string>
+    <string name="profile_language">Langue</string>
+    <string name="profile_language_fr">Français</string>
+    <string name="profile_language_en">English</string>
+    <string name="profile_language_saved">Langue enregistrée : %1$s (textes encore en français)</string>
+    <string name="profile_notifications_on">Notifications locales : activées</string>
+    <string name="profile_notifications_off">Notifications locales : désactivées</string>
+    <string name="profile_send_test">Envoyer une notification de test</string>
+    <string name="profile_dialog_title">Notification locale</string>
+    <string name="profile_enable_first">Activez d\'abord les notifications locales.</string>
+    <string name="profile_test_notification">Les notifications locales fonctionnent ✅</string>
+    <string name="profile_sent">Notification envoyée. Ouvrez le panneau de notifications pour la voir.</string>
+
+    <!-- ===================== Camera ===================== -->
+    <string name="camera_title">Caméra — %1$s</string>
+    <string name="camera_unavailable">Caméra indisponible sur cet appareil</string>
+    <string name="camera_no_request">Aucun identifiant de requête reçu.</string>
+    <string name="camera_request">Paramètre reçu de l\'activité appelante : %1$s</string>
+    <string name="camera_permission_needed">Autorisation caméra nécessaire</string>
+    <string name="camera_allow">Autoriser la caméra</string>
+    <string name="camera_capture_failed">Capture impossible</string>
+    <string name="camera_capturing">Capture en cours…</string>
+    <string name="camera_take_photo">Prendre la photo</string>
+    <string name="camera_back_without">Retour sans photo</string>
+
+    <!-- ===================== Shared labels used by several screens ===================== -->
+    <string name="nav_home">Accueil</string>
+    <string name="uimain_open_menu">Ouvrir le menu</string>
+    <string name="uimain_my_reservations">Mes réservations</string>
+    <string name="uimain_my_orders">Mes commandes</string>
+    <string name="uimain_profile">Profil</string>
+    <string name="uimain_notifications">Notifications</string>
+    <string name="uimain_sign_out">Se déconnecter</string>
+    <string name="uimain_signing_out">Déconnexion…</string>
+    <string name="uimain_home">Accueil</string>
+    <string name="uimain_cafeteria">Cafétéria</string>
+    <string name="uimain_events">Événements</string>
+    <string name="uimain_announcements">Annonces</string>
+    <string name="uimain_loading_profile">Chargement du profil…</string>
+    <string name="uimain_not_specified">Non précisé</string>
+    <string name="uimain_not_specified_plural">Non précisés</string>
+    <string name="uimain_ellipsis">…</string>
+    <string name="uimain_view_on_map">Voir sur la carte</string>
+</resources>

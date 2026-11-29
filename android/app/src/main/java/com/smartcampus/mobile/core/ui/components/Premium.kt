@@ -36,6 +36,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.util.AppStrings
 
 /**
  * En-tête "hero" réutilisable : dégradé primaire → tertiaire, halos discrets,
@@ -137,8 +139,8 @@ fun PremiumBadge(
 fun ConfirmDialog(
     title: String,
     message: String,
-    confirmLabel: String = "Confirmer",
-    dismissLabel: String = "Annuler",
+    confirmLabel: String = AppStrings.get(R.string.confirm),
+    dismissLabel: String = AppStrings.get(R.string.cancel),
     destructive: Boolean = false,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
@@ -180,7 +182,7 @@ fun ConfirmDialog(
 fun InfoDialog(
     title: String,
     message: String,
-    confirmLabel: String = "OK",
+    confirmLabel: String = AppStrings.get(R.string.ok),
     onDismiss: () -> Unit,
 ) {
     AlertDialog(

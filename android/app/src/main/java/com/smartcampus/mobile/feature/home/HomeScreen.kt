@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -31,13 +32,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.HomeTopBar
+import com.smartcampus.mobile.core.util.AppStrings
 import com.smartcampus.mobile.core.ui.components.PremiumHeader
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import com.smartcampus.mobile.feature.camera.CameraCaptureActivity
@@ -47,6 +52,7 @@ import com.smartcampus.mobile.feature.camera.CameraIntents
 fun HomeScreen(viewModel: HomeViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val cameraSource = stringResource(R.string.uimain_home)
 
     // Intent implicite interne : la caméra s'ouvre dans notre propre Activity.
     val inAppCamera = rememberLauncherForActivityResult(
@@ -56,13 +62,18 @@ fun HomeScreen(viewModel: HomeViewModel) {
             val uri = result.data?.getStringExtra(CameraCaptureActivity.EXTRA_PHOTO_URI)
             val requestId = result.data?.getStringExtra(CameraCaptureActivity.EXTRA_REQUEST_ID)
             if (uri != null) {
-                Toast.makeText(context, "Photo enregistrée ($requestId)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    AppStrings.get(R.string.home_photo_saved, requestId.orEmpty()),
+                    Toast.LENGTH_SHORT,
+                ).show()
             }
         }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
         HomeTopBar(
+            onHome = viewModel::openHome,
             onReservations = viewModel::openReservations,
             onOrders = viewModel::openOrders,
             onProfile = viewModel::openProfile,
@@ -79,26 +90,26 @@ fun HomeScreen(viewModel: HomeViewModel) {
         ) {
             PremiumHeader(
                 eyebrow = if (state.role.equals("ADMINISTRATOR", ignoreCase = true)) {
-                    "Espace administrateur"
+                    stringResource(R.string.home_admin_area)
                 } else {
-                    "Espace étudiant"
+                    stringResource(R.string.home_student_area)
                 },
-                title = "Bonjour 👋",
+                title = stringResource(R.string.home_greeting),
                 subtitle = if (state.loading) {
-                    "Chargement du profil…"
+                    stringResource(R.string.uimain_loading_profile)
                 } else {
-                    state.email.ifBlank { "Bienvenue sur Smart Campus." }
+                    state.email.ifBlank { stringResource(R.string.home_welcome) }
                 },
             )
 
             Text(
-                text = "Accès rapides",
+                text = stringResource(R.string.home_quick_access),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
 
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 150.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
@@ -108,58 +119,60 @@ fun HomeScreen(viewModel: HomeViewModel) {
                 item {
                     HomeActionCard(
                         icon = Icons.Filled.MeetingRoom,
-                        title = "Salles",
-                        subtitle = "Trouver un espace",
+                        title = stringResource(R.string.home_rooms_title),
+                        subtitle = stringResource(R.string.home_rooms_subtitle),
                         onClick = viewModel::openRooms,
                     )
                 }
                 item {
                     HomeActionCard(
                         icon = Icons.Filled.Event,
-                        title = "Événements",
-                        subtitle = "Agenda du campus",
+                        title = stringResource(R.string.home_events_title),
+                        subtitle = stringResource(R.string.home_events_subtitle),
                         onClick = viewModel::openEvents,
                     )
                 }
                 item {
                     HomeActionCard(
                         icon = Icons.Filled.Campaign,
-                        title = "Annonces",
-                        subtitle = "Actualités",
+                        title = stringResource(R.string.home_announcements_title),
+                        subtitle = stringResource(R.string.home_announcements_subtitle),
                         onClick = viewModel::openAnnouncements,
                     )
                 }
                 item {
                     HomeActionCard(
                         icon = Icons.Filled.Restaurant,
-                        title = "Cafétéria",
-                        subtitle = "Menu du jour",
+                        title = stringResource(R.string.home_cafeteria_title),
+                        subtitle = stringResource(R.string.home_cafeteria_subtitle),
                         onClick = viewModel::openCafeteria,
                     )
                 }
                 item {
                     HomeActionCard(
                         icon = Icons.Filled.Search,
-                        title = "Objets perdus",
-                        subtitle = "Déclarer / retrouver",
+                        title = stringResource(R.string.home_lostfound_title),
+                        subtitle = stringResource(R.string.home_lostfound_subtitle),
                         onClick = viewModel::openLostFound,
                     )
                 }
                 item {
                     HomeActionCard(
                         icon = Icons.Filled.Person,
-                        title = "Profil",
-                        subtitle = "Préférences",
+                        title = stringResource(R.string.home_profile_title),
+                        subtitle = stringResource(R.string.home_profile_subtitle),
                         onClick = viewModel::openProfile,
                     )
                 }
                 item {
                     HomeActionCard(
                         icon = Icons.Filled.PhotoCamera,
-                        title = "Caméra",
-                        subtitle = "Photo dans l'app",
+                        title = stringResource(R.string.home_camera_title),
+                        subtitle = stringResource(R.string.home_camera_subtitle),
                         onClick = {
-                            inAppCamera.launch(CameraIntents.implicit("Accueil", "home-camera"))
+                            inAppCamera.launch(
+                                CameraIntents.implicit(cameraSource, "home-camera"),
+                            )
                         },
                     )
                 }
@@ -178,7 +191,9 @@ fun HomeScreen(viewModel: HomeViewModel) {
                 enabled = !state.loading,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(if (state.loading) "Déconnexion…" else "Se déconnecter")
+                Text(
+                    stringResource(if (state.loading) R.string.uimain_signing_out else R.string.uimain_sign_out),
+                )
             }
         }
     }
@@ -193,30 +208,37 @@ private fun HomeActionCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 132.dp),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
         ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Box(
                 modifier = Modifier
-                    .size(44.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(16.dp))
                     .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
+                    modifier = Modifier.size(26.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,

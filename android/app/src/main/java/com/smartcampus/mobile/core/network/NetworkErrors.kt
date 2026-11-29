@@ -1,5 +1,7 @@
 package com.smartcampus.mobile.core.network
 
+import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.util.AppStrings
 import java.io.EOFException
 import java.io.IOException
 import java.net.ConnectException
@@ -12,12 +14,12 @@ import java.net.SocketTimeoutException
  */
 fun serviceUnavailableMessage(e: IOException): String = when {
     e is SocketTimeoutException ->
-        "Service indisponible (serveur trop lent à répondre, réessayez)"
+        AppStrings.get(R.string.error_service_slow)
     e is ConnectException ->
-        "Service indisponible (connexion impossible)"
+        AppStrings.get(R.string.error_service_connect)
     e is EOFException ->
-        "Service indisponible (connexion interrompue)"
+        AppStrings.get(R.string.error_service_interrupted)
     e.message?.contains("reset", ignoreCase = true) == true ->
-        "Service indisponible (connexion interrompue)"
-    else -> "Service indisponible"
+        AppStrings.get(R.string.error_service_interrupted)
+    else -> AppStrings.get(R.string.error_service_unavailable)
 }

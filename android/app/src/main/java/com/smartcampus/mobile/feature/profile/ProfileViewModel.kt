@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.ui.theme.ThemeController
+import com.smartcampus.mobile.core.util.AppStrings
 import com.smartcampus.mobile.core.util.LocalNotifier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -80,17 +82,17 @@ class ProfileViewModel(
         viewModelScope.launch {
             if (!prefs.notificationsEnabled()) {
                 _state.value = _state.value.copy(
-                    infoMessage = "Activez d'abord les notifications locales."
+                    infoMessage = AppStrings.get(R.string.profile_enable_first)
                 )
                 return@launch
             }
             localNotifier.notify(
-                "Smart Campus",
-                "Les notifications locales fonctionnent ✅",
+                AppStrings.get(R.string.app_name),
+                AppStrings.get(R.string.profile_test_notification),
                 "home",
             )
             _state.value = _state.value.copy(
-                infoMessage = "Notification envoyée. Ouvrez le panneau de notifications pour la voir."
+                infoMessage = AppStrings.get(R.string.profile_sent),
             )
         }
     }

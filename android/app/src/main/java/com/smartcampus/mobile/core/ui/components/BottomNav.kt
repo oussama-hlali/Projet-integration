@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -13,22 +14,25 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.smartcampus.mobile.R
 
 private data class BottomDestination(
     val route: String,
-    val label: String,
+    val labelRes: Int,
     val icon: ImageVector,
 )
 
 private val destinations = listOf(
-    BottomDestination("cafeteria", "Cafétéria", Icons.Filled.Restaurant),
-    BottomDestination("events", "Événements", Icons.Filled.Event),
-    BottomDestination("announcements", "Annonces", Icons.Filled.Campaign),
+    BottomDestination("home", R.string.nav_home, Icons.Filled.Home),
+    BottomDestination("cafeteria", R.string.uimain_cafeteria, Icons.Filled.Restaurant),
+    BottomDestination("events", R.string.uimain_events, Icons.Filled.Event),
+    BottomDestination("announcements", R.string.uimain_announcements, Icons.Filled.Campaign),
 )
 
 /**
- * Bottom nav volontairement courte : seulement trois destinations métier.
+ * Bottom nav avec retour permanent à l'accueil, puis trois destinations métier.
  * Le reste (réservations, commandes, profil, déconnexion) reste dans le menu.
  */
 @Composable
@@ -51,7 +55,7 @@ fun SmartBottomNav(
                         modifier = Modifier.size(22.dp),
                     )
                 },
-                label = { Text(destination.label) },
+                label = { Text(stringResource(destination.labelRes)) },
             )
         }
     }

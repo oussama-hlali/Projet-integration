@@ -2,20 +2,25 @@ package com.smartcampus.mobile.feature.announcements
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import androidx.compose.material3.MaterialTheme
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
-import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
+import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
 
 @Composable
 fun AnnouncementFormScreen(
@@ -39,18 +44,20 @@ fun AnnouncementFormScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-            Text("Retour")
+            Text(stringResource(R.string.back))
         }
 
         Text(
-            text = if (state.isEdit) "Modifier l’annonce" else "Nouvelle annonce",
-            style = MaterialTheme.typography.titleLarge,
+            text = stringResource(
+                if (state.isEdit) R.string.announcement_edit_title else R.string.announcement_new,
+            ),
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
         )
 
         OutlinedTextField(
             value = state.title,
             onValueChange = viewModel::onTitleChange,
-            label = { Text("Titre") },
+            label = { Text(stringResource(R.string.announcement_field_title)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -58,24 +65,26 @@ fun AnnouncementFormScreen(
         OutlinedTextField(
             value = state.body,
             onValueChange = viewModel::onBodyChange,
-            label = { Text("Contenu") },
+            label = { Text(stringResource(R.string.announcement_field_body)) },
             modifier = Modifier.fillMaxWidth(),
         )
 
         OutlinedTextField(
             value = state.category,
             onValueChange = viewModel::onCategoryChange,
-            label = { Text("Catégorie") },
+            label = { Text(stringResource(R.string.announcement_field_category)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
 
-        val pinnedLabel = if (state.pinned) "oui" else "non"
+        val pinnedLabel = stringResource(
+            if (state.pinned) R.string.announcement_yes else R.string.announcement_no,
+        )
         OutlinedButton(
             onClick = viewModel::togglePinned,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Épinglée : $pinnedLabel")
+            Text(stringResource(R.string.announcement_pinned_label, pinnedLabel))
         }
 
         if (state.error != null) {
@@ -90,7 +99,15 @@ fun AnnouncementFormScreen(
             enabled = !state.loading,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(if (state.loading) "Enregistrement…" else "Enregistrer")
+            Text(
+                if (state.loading) {
+                    stringResource(R.string.announcement_saving)
+                } else {
+                    stringResource(R.string.save)
+                },
+            )
         }
+
+        Spacer(Modifier.height(4.dp))
     }
 }

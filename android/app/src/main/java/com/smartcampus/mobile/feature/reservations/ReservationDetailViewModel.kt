@@ -2,7 +2,9 @@ package com.smartcampus.mobile.feature.reservations
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,12 +31,12 @@ class ReservationDetailViewModel(
             try {
                 repository.cancelReservation(reservationId)
                 _state.value = _state.value.copy(
-                    message = "Réservation annulée",
+                    message = AppStrings.get(R.string.reservation_cancelled),
                     navigateTo = "reservations",
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Annulation impossible",
+                    error = e.message ?: AppStrings.get(R.string.reservation_cancel_failed),
                 )
             }
         }
@@ -53,7 +55,7 @@ class ReservationDetailViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger la réservation",
+                    error = e.message ?: AppStrings.get(R.string.reservation_detail_error_load),
                 )
             }
         }
