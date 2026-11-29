@@ -50,8 +50,20 @@ class ApiClient(
     fun parseError(body: ResponseBody?): String {
         if (body == null) return "Erreur serveur"
         return try {
-            val problem = gson.fromJson(body.string(), ProblemDetails::class.java)
-            problem?.readable() ?: "Erreur serveur"
+            val raw = body.string().trim()
+            if (raw.isBlank()) return "Erreur serveur"
+            if (!raw.startsWith("{")) {
+                return if (raw.length < 200) raw else "Erreur serveur"
+            }
+            val problem = gson.fromJson(raw, ProblemDetails::class.java)
+            val msg = problem?.readable()
+            if (msg != null && msg != "Erreur serveur") {
+                msg
+            } else if (raw.length < 200) {
+                raw
+            } else {
+                "Erreur serveur"
+            }
         } catch (_: Exception) {
             "Erreur serveur"
         }

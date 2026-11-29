@@ -78,6 +78,8 @@ class AuthRepository(
             throw Exception(message)
         } catch (e: IOException) {
             throw Exception("Service indisponible")
+        } catch (e: Exception) {
+            throw Exception(e.message?.takeIf { it.isNotBlank() } ?: "Erreur inconnue")
         }
     }
 }

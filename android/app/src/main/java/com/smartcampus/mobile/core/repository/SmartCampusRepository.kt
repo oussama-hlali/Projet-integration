@@ -149,6 +149,8 @@ class SmartCampusRepository(
             throw Exception(apiClient.parseError(e.response()?.errorBody()))
         } catch (e: IOException) {
             throw Exception("Service indisponible")
+        } catch (e: Exception) {
+            throw Exception(e.message?.takeIf { it.isNotBlank() } ?: "Erreur inconnue")
         }
     }
 }
