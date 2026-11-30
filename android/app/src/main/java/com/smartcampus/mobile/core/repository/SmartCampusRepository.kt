@@ -119,6 +119,10 @@ class SmartCampusRepository(
     suspend fun orders(userId: String): List<CafeteriaOrderDto> =
         safeCall { api.orders(userId) }
 
+    /** Vrai si une commande existe déjà pour ce triplet (le backend refuse un doublon). */
+    suspend fun hasReserved(menuId: String, itemId: String, userId: String): Boolean =
+        safeCall { api.hasReserved(menuId, itemId, userId)["reserved"] == true }
+
     suspend fun reserveOrder(key: String, body: Map<String, Any>): CafeteriaOrderDto =
         safeCall { api.reserveOrder(key, body) }
 

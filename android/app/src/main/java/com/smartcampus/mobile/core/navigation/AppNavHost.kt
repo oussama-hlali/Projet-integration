@@ -120,8 +120,15 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
 
     LaunchedEffect(authState.navigateTo) {
         authState.navigateTo?.let { destination ->
-            navController.navigate(destination) {
-                popUpTo("splash") { inclusive = true }
+            if (destination == "login") {
+                // Retour après inscription : on retire l'écran d'inscription de la pile.
+                navController.navigate("login") {
+                    popUpTo("signup") { inclusive = true }
+                }
+            } else {
+                navController.navigate(destination) {
+                    popUpTo("splash") { inclusive = true }
+                }
             }
             authViewModel.consumeNavigation()
         }
@@ -178,7 +185,10 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         composable("login") {
             LoginScreen(
                 viewModel = authViewModel,
-                onSignUp = { navController.navigate("signup") },
+                onSignUp = {
+                    authViewModel.consumeInfo()
+                    navController.navigate("signup")
+                },
                 isDarkTheme = darkTheme,
                 onToggleTheme = {
                     themeScope.launch {

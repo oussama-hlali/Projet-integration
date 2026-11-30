@@ -2,6 +2,7 @@ package com.smartcampus.mobile.feature.auth
 
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.model.dto.LoginRequest
+import com.smartcampus.mobile.core.model.dto.RegisterRequest
 import com.smartcampus.mobile.core.model.dto.MfaChallenge
 import com.smartcampus.mobile.core.model.dto.MfaSetupResponse
 import com.smartcampus.mobile.core.model.dto.MfaVerifyRequest
@@ -26,6 +27,13 @@ class AuthRepository(
     private val cookieJar: SessionCookieJar,
     private val prefs: UserPreferences
 ) {
+
+    /** Crée un compte étudiant (le backend force le rôle STUDENT). */
+    suspend fun register(fullName: String, email: String, password: String): UserDto {
+        return safeCall {
+            api.register(RegisterRequest(fullName.trim(), email.trim(), password))
+        }
+    }
 
     suspend fun login(email: String, password: String): MfaChallenge {
         return safeCall { api.login(LoginRequest(email, password)) }

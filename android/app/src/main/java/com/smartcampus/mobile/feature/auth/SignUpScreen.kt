@@ -73,6 +73,14 @@ fun SignUpScreen(viewModel: AuthViewModel, onBackToLogin: () -> Unit) {
                         )
 
                         OutlinedTextField(
+                            value = state.fullName,
+                            onValueChange = viewModel::onFullNameChange,
+                            label = { Text(stringResource(R.string.signup_full_name)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
+                        OutlinedTextField(
                             value = state.email,
                             onValueChange = viewModel::onEmailChange,
                             label = { Text(stringResource(R.string.login_email)) },
@@ -98,8 +106,16 @@ fun SignUpScreen(viewModel: AuthViewModel, onBackToLogin: () -> Unit) {
                             )
                         }
 
+                        state.infoMessage?.let { message ->
+                            Text(
+                                text = message,
+                                color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+
                         Button(
-                            onClick = viewModel::login,
+                            onClick = viewModel::register,
                             enabled = !state.loading,
                             modifier = Modifier.fillMaxWidth()
                         ) {

@@ -72,6 +72,7 @@ data class CafeteriaUiState(
     val items: List<MenuItemUiItem> = emptyList(),
     val error: String? = null,
     val message: String? = null,
+    val alreadyReserved: Boolean = false,
     val navigateTo: String? = null,
 )
 

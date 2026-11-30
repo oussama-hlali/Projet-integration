@@ -7,6 +7,12 @@ data class LoginRequest(
     val password: String
 )
 
+data class RegisterRequest(
+    @SerializedName("fullName") val fullName: String,
+    val email: String,
+    val password: String
+)
+
 data class MfaChallenge(
     @SerializedName("mfaRequired") val mfaRequired: Boolean = false,
     @SerializedName("setupRequired") val setupRequired: Boolean = false,

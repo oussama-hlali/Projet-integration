@@ -11,6 +11,7 @@ data class ScreenUiState<T>(
 )
 
 data class LoginUiState(
+    val fullName: String = "",
     val email: String = "",
     val password: String = "",
     val loading: Boolean = false,
@@ -19,5 +20,6 @@ data class LoginUiState(
     val setupRequired: Boolean = false,
     val setupSecret: String = "",
     val setupUri: String = "",
+    val infoMessage: String? = null,
     val navigateTo: String? = null
 )

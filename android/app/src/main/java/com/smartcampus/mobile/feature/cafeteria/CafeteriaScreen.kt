@@ -219,7 +219,13 @@ fun CafeteriaScreen(
 
     state.message?.let { message ->
         InfoDialog(
-            title = stringResource(R.string.cafeteria_order_confirmed),
+            title = stringResource(
+                if (state.alreadyReserved) {
+                    R.string.cafeteria_already_reserved_title
+                } else {
+                    R.string.cafeteria_order_confirmed
+                }
+            ),
             message = message,
             onDismiss = viewModel::consumeMessage,
         )

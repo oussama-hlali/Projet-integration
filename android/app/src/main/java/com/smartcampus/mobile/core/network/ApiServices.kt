@@ -13,12 +13,14 @@ import com.smartcampus.mobile.core.model.dto.MfaChallenge
 import com.smartcampus.mobile.core.model.dto.MfaSetupResponse
 import com.smartcampus.mobile.core.model.dto.MfaVerifyRequest
 import com.smartcampus.mobile.core.model.dto.NotificationDto
+import com.smartcampus.mobile.core.model.dto.RegisterRequest
 import com.smartcampus.mobile.core.model.dto.RegistrationDto
 import com.smartcampus.mobile.core.model.dto.RegistrationStatusDto
 import com.smartcampus.mobile.core.model.dto.ReservationDto
 import com.smartcampus.mobile.core.model.dto.RoomDto
 import com.smartcampus.mobile.core.model.dto.SessionResponse
 import com.smartcampus.mobile.core.model.dto.UnreadCountDto
+import com.smartcampus.mobile.core.model.dto.UserDto
 import kotlin.jvm.JvmSuppressWildcards
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -33,6 +35,9 @@ import retrofit2.http.Query
 object ApiServices {
 
     interface AuthApi {
+        @POST("auth/register")
+        suspend fun register(@Body request: RegisterRequest): UserDto
+
         @POST("auth/login")
         suspend fun login(@Body request: LoginRequest): MfaChallenge
 
@@ -195,6 +200,13 @@ object ApiServices {
 
         @GET("orders")
         suspend fun orders(@Query("userId") userId: String): List<CafeteriaOrderDto>
+
+        @GET("orders/has-reserved")
+        suspend fun hasReserved(
+            @Query("menuId") menuId: String,
+            @Query("itemId") itemId: String,
+            @Query("userId") userId: String
+        ): Map<String, @JvmSuppressWildcards Boolean>
 
         @POST("orders/{id}/cancel")
         suspend fun cancelOrder(

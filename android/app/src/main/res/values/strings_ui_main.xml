@@ -22,6 +22,10 @@
     <string name="signup_create_account">Create account</string>
     <string name="signup_have_account">"Already have an account? "</string>
     <string name="signup_footer">SMART CAMPUS 2026</string>
+    <string name="signup_full_name">Full name</string>
+    <string name="signup_fields_required">Renseignez le nom, l\'email et le mot de passe.</string>
+    <string name="signup_created">Compte créé. Connectez-vous avec vos identifiants, puis configurez le TOTP.</string>
+    <string name="auth_error_register">Inscription impossible</string>
 
     <!-- ===================== MFA ===================== -->
     <string name="mfa_setup_title">Configuration TOTP</string>
@@ -92,6 +96,11 @@
     <string name="cafeteria_error_session_menu">Session ou menu introuvable</string>
     <string name="cafeteria_error_reserve">Commande impossible</string>
     <string name="cafeteria_error_load">Impossible de charger le menu</string>
+
+    <!-- Réservation déjà existante (code brut ALREADY_RESERVED du backend). -->
+    <string name="cafeteria_already_reserved_title">Déjà réservé</string>
+    <string name="cafeteria_already_reserved_message">Vous avez déjà réservé « %1$s » (référence %2$s). Retrouvez-la dans « Mes commandes » — vous pouvez l\'annuler par glissement vers la gauche pour réserver à nouveau.</string>
+    <string name="cafeteria_already_reserved_no_ref">Vous avez déjà réservé ce plat. Retrouvez-le dans « Mes commandes ».</string>
 
     <!-- ===================== Orders ===================== -->
     <string name="orders_title">Mes commandes</string>

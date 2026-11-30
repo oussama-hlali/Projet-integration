@@ -53,6 +53,13 @@ class CafeteriaViewModel(
         viewModelScope.launch {
             _state.value = _state.value.copy(loading = true, error = null)
             try {
+                // Le backend refuse un doublon (ALREADY_RESERVED). On le détecte
+                // avant l'envoi pour afficher un message clair au lieu du code brut.
+                if (repository.hasReserved(menu.id, itemId, userId)) {
+                    showAlreadyReserved(itemId, menu.id)
+                    return@launch
+                }
+
                 val key = UUID.randomUUID().toString()
                 val order = repository.reserveOrder(
                     key,
@@ -79,12 +86,41 @@ class CafeteriaViewModel(
                     navigateTo = "orders",
                 )
             } catch (e: Exception) {
-                _state.value = _state.value.copy(
-                    loading = false,
-                    error = e.message ?: AppStrings.get(R.string.cafeteria_error_reserve),
-                )
+                // Course entre deux réservations : le backend peut quand même
+                // répondre 409 ALREADY_RESERVED malgré la vérification above.
+                if (e.message?.contains("ALREADY_RESERVED", ignoreCase = true) == true) {
+                    showAlreadyReserved(itemId, menu.id)
+                } else {
+                    _state.value = _state.value.copy(
+                        loading = false,
+                        error = e.message ?: AppStrings.get(R.string.cafeteria_error_reserve),
+                    )
+                }
             }
         }
+    }
+
+    private suspend fun showAlreadyReserved(itemId: String, menuId: String) {
+        val existing = repository.orders(userId)
+            .filterNot { it.status.equals("CANCELLED", ignoreCase = true) }
+            .firstOrNull { it.menuId == menuId && it.itemId == itemId }
+        val dishName = _state.value.items.firstOrNull { it.id == itemId }?.name.orEmpty()
+        val message = if (existing != null && existing.reference.isNotBlank()) {
+            AppStrings.get(
+                R.string.cafeteria_already_reserved_message,
+                dishName,
+                existing.reference,
+            )
+        } else {
+            AppStrings.get(R.string.cafeteria_already_reserved_no_ref)
+        }
+        _state.value = _state.value.copy(
+            loading = false,
+            error = null,
+            message = message,
+            alreadyReserved = true,
+            navigateTo = "orders",
+        )
     }
 
     fun consumeNavigation() {
@@ -92,7 +128,7 @@ class CafeteriaViewModel(
     }
 
     fun consumeMessage() {
-        _state.value = _state.value.copy(message = null)
+        _state.value = _state.value.copy(message = null, alreadyReserved = false)
     }
 
     private fun load() {

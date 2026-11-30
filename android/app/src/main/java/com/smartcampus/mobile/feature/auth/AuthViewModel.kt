@@ -20,12 +20,49 @@ class AuthViewModel(
     private val _state = MutableStateFlow(LoginUiState())
     val state: StateFlow<LoginUiState> = _state.asStateFlow()
 
+    fun onFullNameChange(value: String) {
+        _state.value = _state.value.copy(fullName = value, error = null)
+    }
+
     fun onEmailChange(value: String) {
         _state.value = _state.value.copy(email = value, error = null)
     }
 
     fun onPasswordChange(value: String) {
         _state.value = _state.value.copy(password = value, error = null)
+    }
+
+    /** Inscription réelle via POST /auth/register, puis retour au login. */
+    fun register() {
+        val current = _state.value
+        if (current.fullName.isBlank() || current.email.isBlank() || current.password.isBlank()) {
+            _state.value = current.copy(
+                error = AppStrings.get(R.string.signup_fields_required)
+            )
+            return
+        }
+
+        viewModelScope.launch {
+            _state.value = current.copy(loading = true, error = null, infoMessage = null)
+            try {
+                repository.register(current.fullName, current.email, current.password)
+                _state.value = _state.value.copy(
+                    loading = false,
+                    password = "",
+                    infoMessage = AppStrings.get(R.string.signup_created),
+                    navigateTo = "login",
+                )
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    loading = false,
+                    error = e.message ?: AppStrings.get(R.string.auth_error_register),
+                )
+            }
+        }
+    }
+
+    fun consumeInfo() {
+        _state.value = _state.value.copy(infoMessage = null)
     }
 
     fun login() {
