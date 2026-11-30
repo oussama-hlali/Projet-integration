@@ -71,7 +71,7 @@ public class OrderService {
         } catch (org.springframework.dao.DataIntegrityViolationException e) {
             // race: another request won
             return orders.findByUserIdAndMenuIdAndItemId(userId, menuId, itemId)
-                    .filter(o -> !"CANCELLED".equals(o.getStatus()))
+                    .filter(existing -> !"CANCELLED".equals(existing.getStatus()))
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "ALREADY_RESERVED"));
         }
     }
