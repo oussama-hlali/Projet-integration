@@ -59,7 +59,7 @@ fun SwipeToDeleteItem(
                     .fillMaxSize()
                     .background(
                         color = if (active) MaterialTheme.colorScheme.errorContainer else Color.Transparent,
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(24.dp),
                     )
                     .padding(horizontal = 20.dp),
                 contentAlignment = Alignment.CenterEnd,

@@ -1,8 +1,21 @@
 package com.smartcampus.mobile.core.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.EaseOutCubic
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -99,6 +112,7 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         )
         route in roots || prefixes.any { prefix -> route.startsWith(prefix) }
     } ?: false
+    val isSplash = currentRoute == null || currentRoute == "splash"
 
     fun navigate(destination: String) {
         if (destination == currentRoute) return
@@ -157,8 +171,15 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
     }
 
     Scaffold(
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+        contentWindowInsets = if (isSplash) WindowInsets(0, 0, 0, 0) else ScaffoldDefaults.contentWindowInsets,
         bottomBar = {
-            if (showBottomNav) {
+            AnimatedVisibility(
+                visible = showBottomNav,
+                enter = slideInVertically(tween(320)) { it } + fadeIn(tween(320)),
+                exit = slideOutVertically(tween(220)) { it } + fadeOut(tween(220)),
+            ) {
                 SmartBottomNav(
                     currentRoute = currentRoute,
                     onNavigate = { destination -> navigate(destination) },
@@ -170,6 +191,23 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
             navController = navController,
             startDestination = "splash",
             modifier = Modifier.padding(innerPadding),
+            // Editorial page-turn: a soft fade with a short drift and settle.
+            enterTransition = {
+                fadeIn(tween(280, delayMillis = 60)) +
+                    slideInHorizontally(tween(340, easing = EaseOutCubic)) { it / 10 }
+            },
+            exitTransition = {
+                fadeOut(tween(180)) +
+                    slideOutHorizontally(tween(260)) { -it / 14 }
+            },
+            popEnterTransition = {
+                fadeIn(tween(280, delayMillis = 60)) +
+                    slideInHorizontally(tween(340, easing = EaseOutCubic)) { -it / 10 }
+            },
+            popExitTransition = {
+                fadeOut(tween(180)) +
+                    slideOutHorizontally(tween(260)) { it / 14 }
+            },
         ) {
             composable("splash") {
             SplashScreen(
