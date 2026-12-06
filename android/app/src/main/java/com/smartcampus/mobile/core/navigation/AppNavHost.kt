@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -90,16 +91,16 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         route in roots || prefixes.any { prefix -> route.startsWith(prefix) }
     } ?: false
 
+    // Les trois onglets repartent de l'accueil : pas d'empilement d'onglets
+    // dans le back stack, et l'état de chaque onglet est restauré au retour.
+    val tabRoutes = setOf("cafeteria", "events", "announcements")
+
     fun navigate(destination: String) {
-        if (destination == "reservations" ||
-            destination == "events" ||
-            destination == "announcements" ||
-            destination == "cafeteria" ||
-            destination == "orders" ||
-            destination == "lost_found"
-        ) {
+        if (destination in tabRoutes) {
             navController.navigate(destination) {
-                popUpTo(destination) { inclusive = true }
+                popUpTo("home") { saveState = true }
+                launchSingleTop = true
+                restoreState = true
             }
         } else {
             navController.navigate(destination)
@@ -138,6 +139,7 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
     }
 
     Scaffold(
+        containerColor = Color.Transparent,
         bottomBar = {
             if (showBottomNav) {
                 SmartBottomNav(

@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 data class HomeUiState(
     val userId: String = "",
@@ -34,15 +35,20 @@ class HomeViewModel(
     /** Relit les préférences à chaque retour sur l’accueil. */
     fun refresh() {
         viewModelScope.launch {
-            _state.value = _state.value.copy(loading = true)
-            val id = prefs.userId().orEmpty()
-            val email = prefs.userEmail()?.takeIf { it.isNotBlank() } ?: id
-            _state.value = _state.value.copy(
-                userId = id,
-                email = email,
-                role = prefs.role(),
-                loading = false,
-            )
+            _state.value = _state.value.copy(loading = true, error = null)
+            try {
+                _state.value = _state.value.copy(
+                    userId = prefs.userId().orEmpty(),
+                    email = prefs.userEmail().orEmpty(),
+                    role = prefs.role(),
+                    loading = false,
+                )
+            } catch (_: IOException) {
+                _state.value = _state.value.copy(
+                    loading = false,
+                    error = "Impossible de lire votre profil. Réessayez.",
+                )
+            }
         }
     }
 

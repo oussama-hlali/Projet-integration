@@ -1,34 +1,37 @@
 package com.smartcampus.mobile.feature.home
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.MeetingRoom
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Restaurant
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.HomeTopBar
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
 
 @Composable
 fun HomeScreen(viewModel: HomeViewModel) {
@@ -36,6 +39,7 @@ fun HomeScreen(viewModel: HomeViewModel) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         HomeTopBar(
+            onRooms = viewModel::openRooms,
             onReservations = viewModel::openReservations,
             onOrders = viewModel::openOrders,
             onProfile = viewModel::openProfile,
@@ -43,164 +47,167 @@ fun HomeScreen(viewModel: HomeViewModel) {
             onLogout = viewModel::logout,
         )
 
-        Column(
+        LazyColumn(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                .fillMaxWidth(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            GlassCard(modifier = Modifier.fillMaxWidth(), thick = true) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = "Bonjour 👋",
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        text = "Bienvenue sur Smart Campus.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (state.loading) {
-                        Text(
-                            text = "Chargement du profil…",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            item {
+                Identity(state = state, onRetry = viewModel::refresh)
+            }
+            item {
+                GlassCard(modifier = Modifier.fillMaxWidth()) {
+                    Column {
+                        CampusRow(
+                            icon = Icons.Filled.Restaurant,
+                            title = "Cafétéria",
+                            subtitle = "Aujourd'hui",
+                            markedAsToday = true,
+                            onClick = viewModel::openCafeteria,
                         )
-                    } else {
-                        Text(
-                            text = state.email.ifBlank { "Étudiant Smart Campus" },
-                            style = MaterialTheme.typography.bodyMedium,
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        CampusRow(
+                            icon = Icons.Filled.Event,
+                            title = "Événements",
+                            subtitle = "Agenda du campus",
+                            onClick = viewModel::openEvents,
                         )
-                        Text(
-                            text = if (state.role.equals("ADMINISTRATOR", ignoreCase = true)) {
-                                "Administrateur"
-                            } else {
-                                "Étudiant"
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        CampusRow(
+                            icon = Icons.Filled.Campaign,
+                            title = "Annonces",
+                            subtitle = "Actualités",
+                            onClick = viewModel::openAnnouncements,
                         )
                     }
                 }
-            }
-
-            Text(
-                text = "Accès rapides",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 4.dp),
-            )
-
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item {
-                    HomeActionCard(
-                        icon = Icons.Filled.MeetingRoom,
-                        title = "Salles",
-                        subtitle = "Trouver un espace",
-                        onClick = viewModel::openRooms,
-                    )
-                }
-                item {
-                    HomeActionCard(
-                        icon = Icons.Filled.Event,
-                        title = "Événements",
-                        subtitle = "Agenda du campus",
-                        onClick = viewModel::openEvents,
-                    )
-                }
-                item {
-                    HomeActionCard(
-                        icon = Icons.Filled.Campaign,
-                        title = "Annonces",
-                        subtitle = "Actualités",
-                        onClick = viewModel::openAnnouncements,
-                    )
-                }
-                item {
-                    HomeActionCard(
-                        icon = Icons.Filled.Restaurant,
-                        title = "Cafétéria",
-                        subtitle = "Menu du jour",
-                        onClick = viewModel::openCafeteria,
-                    )
-                }
-                item {
-                    HomeActionCard(
-                        icon = Icons.Filled.Search,
-                        title = "Objets perdus",
-                        subtitle = "Déclarer / retrouver",
-                        onClick = viewModel::openLostFound,
-                    )
-                }
-                item {
-                    HomeActionCard(
-                        icon = Icons.Filled.Person,
-                        title = "Profil",
-                        subtitle = "Préférences",
-                        onClick = viewModel::openProfile,
-                    )
-                }
-            }
-
-            if (state.error != null) {
-                Text(
-                    text = state.error ?: "",
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-
-            Button(
-                onClick = viewModel::logout,
-                enabled = !state.loading,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(if (state.loading) "Déconnexion…" else "Se déconnecter")
             }
         }
     }
 }
 
 @Composable
-private fun HomeActionCard(
+private fun Identity(state: HomeUiState, onRetry: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            text = "Bonjour",
+            style = MaterialTheme.typography.titleLarge,
+        )
+        when {
+            state.loading -> Text(
+                text = "Chargement du profil…",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            state.error != null -> {
+                Text(
+                    text = state.error.orEmpty(),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                TextButton(
+                    onClick = onRetry,
+                    contentPadding = PaddingValues(0.dp),
+                ) {
+                    Text("Réessayer")
+                }
+            }
+
+            else -> {
+                if (state.email.isNotBlank()) {
+                    Text(
+                        text = state.email,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                val role = when (state.role.uppercase()) {
+                    "ADMINISTRATOR" -> "Administrateur"
+                    "STUDENT" -> "Étudiant"
+                    else -> null
+                }
+                if (role != null) {
+                    Text(
+                        text = role,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CampusRow(
     icon: ImageVector,
     title: String,
     subtitle: String,
     onClick: () -> Unit,
+    markedAsToday: Boolean = false,
 ) {
-    Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
-        ),
+    val background = if (markedAsToday) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        Color.Transparent
+    }
+    val contentColor = if (markedAsToday) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    val supportColor = if (markedAsToday) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(background)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(24.dp),
+        )
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
             Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = contentColor,
             )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (markedAsToday) {
+                    // Le ◆ du splash : signature de la marque, masqué aux lecteurs d'écran.
+                    Text(
+                        text = "◆",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = supportColor,
+                        modifier = Modifier.clearAndSetSemantics { },
+                    )
+                }
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = supportColor,
+                )
+            }
         }
     }
 }
