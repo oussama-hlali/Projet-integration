@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -113,6 +114,10 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         route in roots || prefixes.any { prefix -> route.startsWith(prefix) }
     } ?: false
     val isSplash = currentRoute == null || currentRoute == "splash"
+
+    // Les trois onglets repartent de l'accueil : pas d'empilement d'onglets
+    // dans le back stack, et l'état de chaque onglet est restauré au retour.
+    val tabRoutes = setOf("cafeteria", "events", "announcements")
 
     fun navigate(destination: String) {
         if (destination == currentRoute) return

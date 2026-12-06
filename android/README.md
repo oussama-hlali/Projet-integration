@@ -118,7 +118,7 @@ Tout login demande ensuite un code TOTP.
 
 ### Navigation et accueil
 
-L’accueil est un tableau de bord avec des cartes d’accès rapide. Le menu en haut contient « Mes réservations » et « Mes commandes » ; la bottom nav ne garde que trois destinations : Cafétéria, Événements et Annonces. Le reste reste accessible depuis les cartes ou le menu, sans bouton « Menu » dans la barre du bas.
+L’accueil est volontairement simple : une ligne d’identité, puis un panneau unique avec trois lignes — Cafétéria (mise en avant, « Aujourd’hui »), Événements et Annonces. Le menu en haut contient Salles, Mes réservations, Mes commandes, Profil, Notifications et Déconnexion. Aucun autre raccourci n’est affiché afin de garder l’application mobile légère.
 
 ### Helper TOTP démo
 

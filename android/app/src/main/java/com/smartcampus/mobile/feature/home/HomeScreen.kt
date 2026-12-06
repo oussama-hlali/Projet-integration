@@ -45,6 +45,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -121,7 +122,7 @@ fun HomeScreen(viewModel: HomeViewModel) {
             overline = today,
         )
 
-        Column(
+        LazyColumn(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -227,160 +228,44 @@ fun HomeScreen(viewModel: HomeViewModel) {
                     }
                 }
             }
+        }
+    }
+}
 
-            Reveal(order = 2) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SectionTitle(stringResource(R.string.atelier_my_space))
-                    Spacer(Modifier.height(2.dp))
-                    ShortcutRow(
-                        icon = Icons.Outlined.EventAvailable,
-                        title = stringResource(R.string.uimain_my_reservations),
-                        hint = stringResource(R.string.atelier_reservations_hint),
-                        tone = tones.jade,
-                        onClick = viewModel::openReservations,
-                    )
-                    ShortcutRow(
-                        icon = Icons.AutoMirrored.Outlined.ReceiptLong,
-                        title = stringResource(R.string.uimain_my_orders),
-                        hint = stringResource(R.string.atelier_orders_hint),
-                        tone = tones.champagne,
-                        onClick = viewModel::openOrders,
-                    )
-                    ShortcutRow(
-                        icon = Icons.Outlined.PhotoCamera,
-                        title = stringResource(R.string.home_camera_title),
-                        hint = stringResource(R.string.home_camera_subtitle),
-                        tone = tones.aubergine,
-                        onClick = openCamera,
-                    )
+@Composable
+private fun Identity(state: HomeUiState, onRetry: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            text = "Bonjour",
+            style = MaterialTheme.typography.titleLarge,
+        )
+        when {
+            state.loading -> Text(
+                text = "Chargement du profil…",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            state.error != null -> {
+                Text(
+                    text = state.error.orEmpty(),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                TextButton(
+                    onClick = onRetry,
+                    contentPadding = PaddingValues(0.dp),
+                ) {
+                    Text("Réessayer")
                 }
             }
-        }
-    }
-}
 
-/* ------------------------------------------------------------------ */
-/*  Building blocks                                                     */
-/* ------------------------------------------------------------------ */
-
-private data class TileTones(
-    val jade: Color,
-    val aubergine: Color,
-    val champagne: Color,
-    val terracotta: Color,
-    val sage: Color,
-    val ink: Color,
-)
-
-@Composable
-private fun rememberTileTones(): TileTones {
-    val colors = MaterialTheme.colorScheme
-    val dark = colors.background.luminance() < 0.5f
-    return remember(dark, colors.primary) {
-        TileTones(
-            jade = colors.primary,
-            aubergine = colors.tertiary,
-            champagne = colors.secondary,
-            terracotta = if (dark) Color(0xFFF2A28F) else Color(0xFFB4442F),
-            sage = if (dark) Color(0xFF9FD3A9) else Color(0xFF3F7A4E),
-            ink = colors.onSurface,
-        )
-    }
-}
-
-/** Staggered "rise and settle" entrance for each home section. */
-@Composable
-private fun Reveal(order: Int, content: @Composable () -> Unit) {
-    val visible = remember { MutableTransitionState(false).apply { targetState = true } }
-    AnimatedVisibility(
-        visibleState = visible,
-        enter = fadeIn(tween(480, delayMillis = 70 * order)) +
-            slideInVertically(tween(560, delayMillis = 70 * order, easing = EaseOutCubic)) { it / 6 },
-    ) {
-        content()
-    }
-}
-
-@Composable
-private fun SectionHeader(title: String, hint: String) {
-    Column {
-        SectionTitle(title)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = hint,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun HeroCameraButton(onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    Surface(
-        onClick = onClick,
-        interactionSource = interaction,
-        modifier = Modifier
-            .size(58.dp)
-            .pressScale(interaction, 0.9f),
-        shape = CircleShape,
-        color = ChampagneLight,
-        contentColor = HeroNight,
-        shadowElevation = 8.dp,
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                imageVector = Icons.Outlined.PhotoCamera,
-                contentDescription = stringResource(R.string.atelier_hero_camera),
-                modifier = Modifier.size(26.dp),
-            )
-        }
-    }
-}
-
-/**
- * Bento tile: paper card washed with a soft tone gradient, a tinted icon
- * medallion, an arrow chip and the label anchored bottom-left.
- * `featured` adds fine concentric arcs — the atelier signature.
- */
-@Composable
-private fun AtelierTile(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    tone: Color,
-    height: Dp,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    featured: Boolean = false,
-    compact: Boolean = false,
-) {
-    val colors = MaterialTheme.colorScheme
-    val interaction = remember { MutableInteractionSource() }
-
-    Surface(
-        onClick = onClick,
-        interactionSource = interaction,
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height)
-            .pressScale(interaction),
-        shape = RoundedCornerShape(26.dp),
-        color = colors.surface,
-        contentColor = colors.onSurface,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        shadowElevation = 1.dp,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .drawBehind {
-                    drawRect(
-                        Brush.linearGradient(
-                            colors = listOf(tone.copy(alpha = if (featured) 0.20f else 0.12f), Color.Transparent),
-                            start = Offset.Zero,
-                            end = Offset(size.width, size.height),
-                        ),
+            else -> {
+                if (state.email.isNotBlank()) {
+                    Text(
+                        text = state.email,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (featured) {
                         val c = Offset(size.width * 1.02f, size.height * 1.02f)
@@ -394,145 +279,18 @@ private fun AtelierTile(
                         }
                     }
                 }
-                .padding(if (compact) 14.dp else 18.dp),
-        ) {
-            if (compact) {
-                Row(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconMedallion(icon = icon, tint = tone, size = 44)
-                    Spacer(Modifier.width(12.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = title,
-                            style = MaterialTheme.typography.titleSmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+                val role = when (state.role.uppercase()) {
+                    "ADMINISTRATOR" -> "Administrateur"
+                    "STUDENT" -> "Étudiant"
+                    else -> null
                 }
-            } else {
-                IconMedallion(
-                    icon = icon,
-                    tint = tone,
-                    size = if (featured) 58 else 46,
-                    modifier = Modifier.align(Alignment.TopStart),
-                )
-                ArrowChip(tone = tone, modifier = Modifier.align(Alignment.TopEnd))
-                Column(modifier = Modifier.align(Alignment.BottomStart)) {
+                if (role != null) {
                     Text(
-                        text = title,
-                        style = if (featured) {
-                            MaterialTheme.typography.headlineSmall
-                        } else {
-                            MaterialTheme.typography.titleMedium
-                        },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
+                        text = role,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ArrowChip(tone: Color, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .size(30.dp)
-            .clip(CircleShape)
-            .background(tone.copy(alpha = 0.12f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.NorthEast,
-            contentDescription = null,
-            tint = tone,
-            modifier = Modifier.size(16.dp),
-        )
-    }
-}
-
-/** Full-width banner tile with a pill CTA — the "today's special" feel. */
-@Composable
-private fun WideTile(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    tone: Color,
-    onClick: () -> Unit,
-) {
-    val colors = MaterialTheme.colorScheme
-    val interaction = remember { MutableInteractionSource() }
-    Surface(
-        onClick = onClick,
-        interactionSource = interaction,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(104.dp)
-            .pressScale(interaction),
-        shape = RoundedCornerShape(26.dp),
-        color = colors.surface,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        shadowElevation = 1.dp,
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .drawBehind {
-                    drawRect(
-                        Brush.horizontalGradient(listOf(tone.copy(alpha = 0.14f), Color.Transparent)),
-                    )
-                }
-                .padding(horizontal = 18.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconMedallion(icon = icon, tint = tone, size = 52)
-            Spacer(Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(text = title, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
-            }
-            Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(percent = 50))
-                    .background(tone)
-                    .padding(horizontal = 14.dp, vertical = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.atelier_open),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colors.surface,
-                )
-                Spacer(Modifier.width(6.dp))
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                    contentDescription = null,
-                    tint = colors.surface,
-                    modifier = Modifier.size(14.dp),
-                )
             }
         }
     }
@@ -540,45 +298,73 @@ private fun WideTile(
 
 /** List-style shortcut: medallion, title + hint, trailing arrow. */
 @Composable
-private fun ShortcutRow(
+private fun CampusRow(
     icon: ImageVector,
     title: String,
     hint: String,
     tone: Color,
     onClick: () -> Unit,
+    markedAsToday: Boolean = false,
 ) {
-    val colors = MaterialTheme.colorScheme
-    val interaction = remember { MutableInteractionSource() }
-    Surface(
-        onClick = onClick,
-        interactionSource = interaction,
+    val background = if (markedAsToday) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        Color.Transparent
+    }
+    val contentColor = if (markedAsToday) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    val supportColor = if (markedAsToday) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .pressScale(interaction, 0.98f),
-        shape = RoundedCornerShape(22.dp),
-        color = colors.surface,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+            .background(background)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(24.dp),
+        )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            IconMedallion(icon = icon, tint = tone, size = 44)
-            Spacer(Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(text = title, style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = contentColor,
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (markedAsToday) {
+                    // Le ◆ du splash : signature de la marque, masqué aux lecteurs d'écran.
+                    Text(
+                        text = "◆",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = supportColor,
+                        modifier = Modifier.clearAndSetSemantics { },
+                    )
+                }
                 Text(
-                    text = hint,
+                    text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
+                    color = supportColor,
                 )
             }
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                contentDescription = null,
-                tint = colors.onSurfaceVariant,
-                modifier = Modifier.size(18.dp),
-            )
         }
     }
 }
