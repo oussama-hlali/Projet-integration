@@ -52,6 +52,10 @@ class HomeViewModel(
         }
     }
 
+    fun openHome() {
+        _state.value = _state.value.copy(navigateTo = "home")
+    }
+
     fun openRooms() {
         _state.value = _state.value.copy(navigateTo = "rooms")
     }

@@ -11,6 +11,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.smartcampus.mobile.MainActivity
+import com.smartcampus.mobile.R
 
 /** Notification locale simple : aucun FCM, aucune clé, aucun service en arrière-plan. */
 class LocalNotifier(private val context: Context) {
@@ -44,8 +45,8 @@ class LocalNotifier(private val context: Context) {
                 CHANNEL_ID,
                 NotificationManagerCompat.IMPORTANCE_DEFAULT
             )
-                .setName("Smart Campus")
-                .setDescription("Notifications locales")
+                .setName(context.getString(R.string.notification_channel_name))
+                .setDescription(context.getString(R.string.notification_channel_description))
                 .build()
             manager.createNotificationChannel(channel)
         }

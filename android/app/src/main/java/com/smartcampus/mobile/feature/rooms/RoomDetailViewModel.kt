@@ -2,7 +2,9 @@ package com.smartcampus.mobile.feature.rooms
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,7 +54,7 @@ class RoomDetailViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger cette salle",
+                    error = e.message ?: AppStrings.get(R.string.rooms_detail_error_load),
                 )
             }
         }

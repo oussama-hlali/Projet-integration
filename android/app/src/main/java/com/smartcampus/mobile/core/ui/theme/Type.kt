@@ -4,81 +4,117 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-/* Urbanist n'est pas embarqué : on utilise la pile système équivalente du web. */
-private val WebSans = FontFamily.SansSerif
-private val WebMono = FontFamily.Monospace
+/*
+ * Editorial pairing, zero extra dependencies:
+ *  - Display / headlines / screen titles: system Serif (Noto Serif) — the
+ *    "fashion magazine masthead" voice.
+ *  - Everything functional: system Sans (Roboto) with tightened tracking.
+ */
+val EditorialSerif: FontFamily = FontFamily.Serif
+private val Sans = FontFamily.SansSerif
 
-/** Échelle alignée sur --font-size-* / --font-weight-* de _tokens.scss. */
 val AppTypography = Typography(
-    displaySmall = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 36.sp,
-        lineHeight = 43.sp,
-        fontWeight = FontWeight.Bold,
+    displayLarge = TextStyle(
+        fontFamily = EditorialSerif,
+        fontSize = 48.sp,
+        lineHeight = 52.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = (-0.02).em,
     ),
-    headlineMedium = TextStyle(
-        fontFamily = WebSans,
+    displayMedium = TextStyle(
+        fontFamily = EditorialSerif,
+        fontSize = 40.sp,
+        lineHeight = 46.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = (-0.02).em,
+    ),
+    displaySmall = TextStyle(
+        fontFamily = EditorialSerif,
+        fontSize = 34.sp,
+        lineHeight = 40.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = (-0.015).em,
+    ),
+    headlineLarge = TextStyle(
+        fontFamily = EditorialSerif,
         fontSize = 30.sp,
         lineHeight = 36.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = (-0.01).em,
+    ),
+    headlineMedium = TextStyle(
+        fontFamily = EditorialSerif,
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = (-0.01).em,
     ),
     headlineSmall = TextStyle(
-        fontFamily = WebSans,
+        fontFamily = EditorialSerif,
         fontSize = 24.sp,
-        lineHeight = 29.sp,
-        fontWeight = FontWeight.SemiBold,
+        lineHeight = 30.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = (-0.005).em,
     ),
+    // Screen titles across the app: serif for a consistent editorial voice.
     titleLarge = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 24.sp,
-        lineHeight = 29.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontFamily = EditorialSerif,
+        fontSize = 26.sp,
+        lineHeight = 32.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = (-0.01).em,
     ),
     titleMedium = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 20.sp,
-        lineHeight = 24.sp,
+        fontFamily = Sans,
+        fontSize = 17.sp,
+        lineHeight = 23.sp,
         fontWeight = FontWeight.SemiBold,
+        letterSpacing = (-0.005).em,
     ),
     titleSmall = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 18.sp,
-        lineHeight = 22.sp,
-        fontWeight = FontWeight.Medium,
+        fontFamily = Sans,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+        fontWeight = FontWeight.SemiBold,
     ),
     bodyLarge = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 18.sp,
-        lineHeight = 28.sp,
+        fontFamily = Sans,
+        fontSize = 16.sp,
+        lineHeight = 24.sp,
     ),
     bodyMedium = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 16.sp,
-        lineHeight = 25.sp,
-    ),
-    bodySmall = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 14.sp,
+        fontFamily = Sans,
+        fontSize = 15.sp,
         lineHeight = 22.sp,
     ),
+    bodySmall = TextStyle(
+        fontFamily = Sans,
+        fontSize = 13.sp,
+        lineHeight = 19.sp,
+    ),
     labelLarge = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 16.sp,
+        fontFamily = Sans,
+        fontSize = 15.sp,
         lineHeight = 20.sp,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.01.em,
     ),
     labelMedium = TextStyle(
-        fontFamily = WebSans,
-        fontSize = 14.sp,
-        lineHeight = 18.sp,
+        fontFamily = Sans,
+        fontSize = 13.sp,
+        lineHeight = 17.sp,
         fontWeight = FontWeight.Medium,
+        letterSpacing = 0.01.em,
     ),
+    // Eyebrows / overlines: small caps-like, widely tracked.
     labelSmall = TextStyle(
-        fontFamily = WebMono,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        fontWeight = FontWeight.Bold,
+        fontFamily = Sans,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.14.em,
     ),
 )

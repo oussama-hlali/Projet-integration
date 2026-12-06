@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.reservations
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +27,7 @@ class ReservationsViewModel(
             if (userId.isBlank()) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = "Session introuvable",
+                    error = AppStrings.get(R.string.reservation_session_missing),
                 )
             } else {
                 loadReservations()
@@ -42,13 +44,13 @@ class ReservationsViewModel(
             try {
                 repository.cancelReservation(id)
                 _state.value = _state.value.copy(
-                    message = "Réservation annulée",
+                    message = AppStrings.get(R.string.reservation_cancelled),
                     error = null,
                 )
                 loadReservations()
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Annulation impossible",
+                    error = e.message ?: AppStrings.get(R.string.reservation_cancel_failed),
                 )
             }
         }
@@ -73,7 +75,7 @@ class ReservationsViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger les réservations",
+                    error = e.message ?: AppStrings.get(R.string.reservation_error_load),
                 )
             }
         }

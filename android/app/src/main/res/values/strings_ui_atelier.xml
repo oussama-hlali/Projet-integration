@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atelier redesign: Home -->
+    <string name="atelier_hello">Bonjour,</string>
+    <string name="atelier_hero_title">Votre campus, en un geste.</string>
+    <string name="atelier_hero_camera">Ouvrir la caméra</string>
+    <string name="atelier_explore">Explorer</string>
+    <string name="atelier_explore_hint">Tout le campus, à portée de main</string>
+    <string name="atelier_my_space">Mon espace</string>
+    <string name="atelier_reservations_hint">Vos créneaux de salles</string>
+    <string name="atelier_orders_hint">Suivi de vos commandes</string>
+    <string name="atelier_open">Ouvrir</string>
+
+    <!-- Atelier redesign: list screens -->
+    <string name="atelier_eyebrow_rooms">Espaces</string>
+    <string name="atelier_eyebrow_events">Agenda</string>
+    <string name="atelier_eyebrow_reservations">Mon espace</string>
+    <string name="atelier_eyebrow_announcements">Actualités</string>
+    <string name="atelier_rooms_subtitle">Trouvez la salle idéale, réservez en un geste.</string>
+    <string name="atelier_events_subtitle">Ce qui se passe sur le campus.</string>
+    <string name="atelier_reservations_subtitle">Vos créneaux, en un coup d\'œil.</string>
+    <string name="atelier_announcements_subtitle">Les dernières nouvelles du campus.</string>
+    <plurals name="atelier_results">
+        <item quantity="one">%d résultat</item>
+        <item quantity="other">%d résultats</item>
+    </plurals>
+</resources>

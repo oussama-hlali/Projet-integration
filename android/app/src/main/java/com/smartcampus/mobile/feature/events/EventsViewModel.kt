@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.events
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,6 +47,22 @@ class EventsViewModel(
         _state.value = _state.value.copy(navigateTo = "event_form/new")
     }
 
+    /** Suppression demandée depuis la liste (glissement vers la gauche). */
+    fun delete(id: String) {
+        viewModelScope.launch {
+            _state.value = _state.value.copy(error = null)
+            try {
+                repository.deleteEvent(id)
+                loadEvents()
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    loading = false,
+                    error = e.message ?: AppStrings.get(R.string.event_delete_failed),
+                )
+            }
+        }
+    }
+
     fun consumeNavigation() {
         _state.value = _state.value.copy(navigateTo = null)
     }
@@ -59,7 +77,7 @@ class EventsViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger les événements",
+                    error = e.message ?: AppStrings.get(R.string.event_error_load),
                 )
             }
         }

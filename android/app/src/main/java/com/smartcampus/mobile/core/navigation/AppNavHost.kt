@@ -1,10 +1,25 @@
 package com.smartcampus.mobile.core.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.EaseOutCubic
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,6 +75,7 @@ import com.smartcampus.mobile.feature.rooms.RoomsScreen
 import com.smartcampus.mobile.feature.rooms.RoomsViewModel
 import com.smartcampus.mobile.feature.splash.SplashScreen
 import com.smartcampus.mobile.feature.splash.SplashViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
@@ -75,6 +91,13 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
     )
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val homeState by homeViewModel.state.collectAsStateWithLifecycle()
+    val themeMode by container.themeController.mode.collectAsStateWithLifecycle()
+    val themeScope = rememberCoroutineScope()
+    val darkTheme = when (themeMode) {
+        "LIGHT" -> false
+        "DARK" -> true
+        else -> isSystemInDarkTheme()
+    }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
@@ -90,27 +113,41 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         )
         route in roots || prefixes.any { prefix -> route.startsWith(prefix) }
     } ?: false
+    val isSplash = currentRoute == null || currentRoute == "splash"
 
     // Les trois onglets repartent de l'accueil : pas d'empilement d'onglets
     // dans le back stack, et l'état de chaque onglet est restauré au retour.
     val tabRoutes = setOf("cafeteria", "events", "announcements")
 
     fun navigate(destination: String) {
-        if (destination in tabRoutes) {
-            navController.navigate(destination) {
-                popUpTo("home") { saveState = true }
+        if (destination == currentRoute) return
+        when (destination) {
+            // Bouton Accueil : on vide la pile jusqu'à l'accueil pour un vrai retour "home".
+            "home" -> navController.navigate("home") {
+                popUpTo("home") { inclusive = true }
                 launchSingleTop = true
-                restoreState = true
             }
-        } else {
-            navController.navigate(destination)
+
+            "reservations", "events", "announcements", "cafeteria", "orders", "lost_found" ->
+                navController.navigate(destination) {
+                    popUpTo(destination) { inclusive = true }
+                }
+
+            else -> navController.navigate(destination)
         }
     }
 
     LaunchedEffect(authState.navigateTo) {
         authState.navigateTo?.let { destination ->
-            navController.navigate(destination) {
-                popUpTo("splash") { inclusive = true }
+            if (destination == "login") {
+                // Retour après inscription : on retire l'écran d'inscription de la pile.
+                navController.navigate("login") {
+                    popUpTo("signup") { inclusive = true }
+                }
+            } else {
+                navController.navigate(destination) {
+                    popUpTo("splash") { inclusive = true }
+                }
             }
             authViewModel.consumeNavigation()
         }
@@ -140,8 +177,14 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+        contentWindowInsets = if (isSplash) WindowInsets(0, 0, 0, 0) else ScaffoldDefaults.contentWindowInsets,
         bottomBar = {
-            if (showBottomNav) {
+            AnimatedVisibility(
+                visible = showBottomNav,
+                enter = slideInVertically(tween(320)) { it } + fadeIn(tween(320)),
+                exit = slideOutVertically(tween(220)) { it } + fadeOut(tween(220)),
+            ) {
                 SmartBottomNav(
                     currentRoute = currentRoute,
                     onNavigate = { destination -> navigate(destination) },
@@ -153,6 +196,23 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
             navController = navController,
             startDestination = "splash",
             modifier = Modifier.padding(innerPadding),
+            // Editorial page-turn: a soft fade with a short drift and settle.
+            enterTransition = {
+                fadeIn(tween(280, delayMillis = 60)) +
+                    slideInHorizontally(tween(340, easing = EaseOutCubic)) { it / 10 }
+            },
+            exitTransition = {
+                fadeOut(tween(180)) +
+                    slideOutHorizontally(tween(260)) { -it / 14 }
+            },
+            popEnterTransition = {
+                fadeIn(tween(280, delayMillis = 60)) +
+                    slideInHorizontally(tween(340, easing = EaseOutCubic)) { -it / 10 }
+            },
+            popExitTransition = {
+                fadeOut(tween(180)) +
+                    slideOutHorizontally(tween(260)) { it / 14 }
+            },
         ) {
             composable("splash") {
             SplashScreen(
@@ -168,7 +228,16 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         composable("login") {
             LoginScreen(
                 viewModel = authViewModel,
-                onSignUp = { navController.navigate("signup") },
+                onSignUp = {
+                    authViewModel.consumeInfo()
+                    navController.navigate("signup")
+                },
+                isDarkTheme = darkTheme,
+                onToggleTheme = {
+                    themeScope.launch {
+                        container.themeController.setMode(if (darkTheme) "LIGHT" else "DARK")
+                    }
+                },
             )
         }
 

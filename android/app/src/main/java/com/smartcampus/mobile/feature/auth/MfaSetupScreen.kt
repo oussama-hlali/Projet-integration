@@ -13,8 +13,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
@@ -38,9 +40,9 @@ fun MfaSetupScreen(viewModel: AuthViewModel) {
                 modifier = Modifier.padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Configuration TOTP", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.mfa_setup_title), style = MaterialTheme.typography.titleLarge)
 
-                Text("Secret à ajouter dans ton application d’authentification :")
+                Text(stringResource(R.string.mfa_setup_secret_hint))
 
                 OutlinedTextField(
                     value = state.setupSecret,
@@ -66,7 +68,7 @@ fun MfaSetupScreen(viewModel: AuthViewModel) {
                     onClick = viewModel::goToVerify,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Continuer")
+                    Text(stringResource(R.string.mfa_continue))
                 }
             }
         }

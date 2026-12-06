@@ -12,12 +12,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +35,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,40 +48,86 @@ import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as Outline
 import com.smartcampus.mobile.core.ui.theme.WebAccent
 
 @Composable
-fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
+fun LoginScreen(
+    viewModel: AuthViewModel,
+    onSignUp: () -> Unit,
+    isDarkTheme: Boolean,
+    onToggleTheme: () -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        WebBackground {
-            Column(
+    WebBackground {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp, vertical = 28.dp),
+        ) {
+            // Un seul conteneur : marque, hero et formulaire sont réunis dans la même carte.
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(20.dp),
+                    .align(Alignment.Center)
+                    .fillMaxWidth(),
             ) {
-                // ---- En-tête Smart Campus (logo + titre, comme le web) ----
-                SmartCampusHeader()
-
-                // ---- Carte de connexion ----
-                GlassCard(modifier = Modifier.fillMaxWidth(0.92f)) {
+                GlassCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                ) {
                     Column(
                         modifier = Modifier.padding(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp),
                     ) {
+                        // Marque : icône d'app + "Smart Campus" + bascule de thème.
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CampusLogo()
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                text = stringResource(R.string.app_name),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Spacer(Modifier.weight(1f))
+                            IconButton(onClick = onToggleTheme) {
+                                Icon(
+                                    imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                                    contentDescription = stringResource(
+                                        if (isDarkTheme) R.string.login_theme_light else R.string.login_theme_dark,
+                                    ),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+
+                        // Hero conservé, mais sans conteneur dégradé séparé.
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = stringResource(R.string.login_hero_title),
+                                style = MaterialTheme.typography.displaySmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 2.sp,
+                                ),
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = stringResource(R.string.login_hero_subtitle),
+                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 3.sp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
                         Text(
-                            text = "Sign in",
+                            text = stringResource(R.string.login_sign_in),
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
 
                         Text(
-                            text = "Use your campus account to access the platform.",
+                            text = stringResource(R.string.login_sign_in_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -83,18 +135,18 @@ fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
                         OutlinedTextField(
                             value = state.email,
                             onValueChange = viewModel::onEmailChange,
-                            label = { Text("Email") },
+                            label = { Text(stringResource(R.string.login_email)) },
                             singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         )
 
                         OutlinedTextField(
                             value = state.password,
                             onValueChange = viewModel::onPasswordChange,
-                            label = { Text("Password") },
+                            label = { Text(stringResource(R.string.login_password)) },
                             singleLine = true,
                             visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         )
 
                         if (state.error != null) {
@@ -108,14 +160,18 @@ fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
                         Button(
                             onClick = viewModel::login,
                             enabled = !state.loading,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(if (state.loading) "Signing in…" else "Sign in")
+                                Text(
+                                    stringResource(
+                                        if (state.loading) R.string.login_signing_in else R.string.login_sign_in,
+                                    ),
+                                )
                                 Spacer(Modifier.width(8.dp))
                                 Box(
                                     modifier = Modifier
@@ -134,14 +190,13 @@ fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
                             }
                         }
 
-                        // ---- Lien d'inscription ----
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "New to Smart Campus? ",
+                                text = stringResource(R.string.login_new_here),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -150,16 +205,15 @@ fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
                                 modifier = Modifier.padding(horizontal = 4.dp),
                             ) {
                                 Text(
-                                    text = "Create an account",
+                                    text = stringResource(R.string.login_create_account),
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                        fontWeight = FontWeight.SemiBold,
                                     ),
                                 )
                             }
                         }
 
-                        // ---- Comptes démo ----
                         TextButton(
                             onClick = {
                                 viewModel.onEmailChange("ahmed.wardi@campus.tn")
@@ -180,83 +234,25 @@ fun LoginScreen(viewModel: AuthViewModel, onSignUp: () -> Unit) {
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text = "Demo accounts",
+                                    text = stringResource(R.string.login_demo_accounts),
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
+                                        fontWeight = FontWeight.Medium,
                                     ),
                                 )
                             }
                         }
                     }
                 }
-
-                Spacer(Modifier.height(24.dp))
-
-                Text(
-                    text = "SMART CAMPUS 2026",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
+
+            Text(
+                text = stringResource(R.string.login_footer),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
         }
-    }
-}
-
-/** En-tête Smart Campus : icône bâtiment + titre, aligné sur la charte web. */
-@Composable
-private fun SmartCampusHeader() {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Icône bâtiment + "Smart Campus"
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                CampusLogo()
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = "Smart Campus",
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                    ),
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-
-            // Bascule clair/sombre (lune)
-            IconButton(onClick = {}) {
-                Icon(
-                    imageVector = Icons.Default.DarkMode,
-                    contentDescription = "Theme",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        // Grand titre "SMART CAMPUS" + baseline, comme le hero web.
-        Text(
-            text = "SMART CAMPUS",
-            style = MaterialTheme.typography.displaySmall.copy(
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                letterSpacing = 2.sp,
-            ),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-
-        Text(
-            text = "DIGITAL CAMPUS ECOSYSTEM",
-            style = MaterialTheme.typography.labelSmall.copy(
-                letterSpacing = 3.sp,
-            ),
-            color = MaterialTheme.colorScheme.primary,
-        )
     }
 }
 
@@ -275,7 +271,7 @@ private fun CampusLogo() {
     ) {
         androidx.compose.foundation.Image(
             painter = androidx.compose.ui.res.painterResource(id = R.drawable.ic_launcher_foreground),
-            contentDescription = "Smart Campus",
+            contentDescription = stringResource(R.string.app_name),
             modifier = Modifier.size(26.dp),
         )
     }

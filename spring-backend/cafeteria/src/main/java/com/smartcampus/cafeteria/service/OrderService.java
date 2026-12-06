@@ -29,14 +29,19 @@ public class OrderService {
 
     @Transactional
     public CafeteriaOrder reserve(String menuId, String itemId, String userId, String idempotencyKey) {
-        // idempotency: return existing order for this key
+        // idempotency: return existing order for this key, unless it was cancelled
+        // (a cancelled order must not prevent a new reservation).
         if (idempotencyKey != null && !idempotencyKey.isBlank()) {
             var existing = orders.findByIdempotencyKey(idempotencyKey);
-            if (existing.isPresent()) return existing.get();
+            if (existing.isPresent() && !"CANCELLED".equals(existing.get().getStatus())) {
+                return existing.get();
+            }
         }
 
-        // uniqueness: one reservation per user per dish
-        if (orders.existsByUserIdAndMenuIdAndItemId(userId, menuId, itemId)) {
+        // uniqueness: one ACTIVE reservation per user per dish.
+        // CANCELLED rows stay in the database for history but must not block re-ordering.
+        if (orders.existsByUserIdAndMenuIdAndItemIdAndStatusNot(
+                userId, menuId, itemId, "CANCELLED")) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "ALREADY_RESERVED");
         }
 
@@ -66,6 +71,7 @@ public class OrderService {
         } catch (org.springframework.dao.DataIntegrityViolationException e) {
             // race: another request won
             return orders.findByUserIdAndMenuIdAndItemId(userId, menuId, itemId)
+                    .filter(existing -> !"CANCELLED".equals(existing.getStatus()))
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "ALREADY_RESERVED"));
         }
     }
@@ -79,7 +85,8 @@ public class OrderService {
     public CafeteriaOrder latestFor(String userId) { return orders.findFirstByUserIdOrderByCreatedAtDesc(userId).orElse(null); }
 
     public boolean hasReserved(String menuId, String itemId, String userId) {
-        return orders.existsByUserIdAndMenuIdAndItemId(userId, menuId, itemId);
+        return orders.existsByUserIdAndMenuIdAndItemIdAndStatusNot(
+                userId, menuId, itemId, "CANCELLED");
     }
 
     @Transactional

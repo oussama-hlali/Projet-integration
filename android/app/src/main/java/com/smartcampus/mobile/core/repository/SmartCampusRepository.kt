@@ -1,5 +1,6 @@
 package com.smartcampus.mobile.core.repository
 
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.model.dto.AnnouncementDto
 import com.smartcampus.mobile.core.model.dto.AvailabilityDto
 import com.smartcampus.mobile.core.model.dto.CafeteriaMenuDto
@@ -16,6 +17,8 @@ import com.smartcampus.mobile.core.model.dto.ReservationDto
 import com.smartcampus.mobile.core.model.dto.RoomDto
 import com.smartcampus.mobile.core.network.ApiClient
 import com.smartcampus.mobile.core.network.ApiServices.SmartApi
+import com.smartcampus.mobile.core.network.serviceUnavailableMessage
+import com.smartcampus.mobile.core.util.AppStrings
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -100,11 +103,25 @@ class SmartCampusRepository(
     suspend fun todayMenu(): CafeteriaMenuDto =
         safeCall { api.todayMenu() }
 
+    /**
+     * Dernier menu publié, ou null s'il n'y en a aucun.
+     * Évite le 200 vide de /menus/today quand aucun menu n'est prévu aujourd'hui.
+     */
+    suspend fun latestMenu(): CafeteriaMenuDto? = safeCall {
+        api.menus()
+            .filter { it.id.isNotBlank() }
+            .maxByOrNull { it.date }
+    }
+
     suspend fun menuItems(menuId: String): List<MenuItemDto> =
         safeCall { api.menuItems(menuId) }
 
     suspend fun orders(userId: String): List<CafeteriaOrderDto> =
         safeCall { api.orders(userId) }
+
+    /** Vrai si une commande existe déjà pour ce triplet (le backend refuse un doublon). */
+    suspend fun hasReserved(menuId: String, itemId: String, userId: String): Boolean =
+        safeCall { api.hasReserved(menuId, itemId, userId)["reserved"] == true }
 
     suspend fun reserveOrder(key: String, body: Map<String, Any>): CafeteriaOrderDto =
         safeCall { api.reserveOrder(key, body) }
@@ -148,7 +165,9 @@ class SmartCampusRepository(
         } catch (e: HttpException) {
             throw Exception(apiClient.parseError(e.response()?.errorBody()))
         } catch (e: IOException) {
-            throw Exception("Service indisponible")
+            throw Exception(serviceUnavailableMessage(e))
+        } catch (e: Exception) {
+            throw Exception(e.message?.takeIf { it.isNotBlank() } ?: AppStrings.get(R.string.error_unknown))
         }
     }
 }

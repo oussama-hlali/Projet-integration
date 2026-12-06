@@ -2,7 +2,9 @@ package com.smartcampus.mobile.feature.announcements
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,11 +40,11 @@ class AnnouncementFormViewModel(
     fun save() {
         val current = _state.value
         if (current.title.isBlank()) {
-            _state.value = current.copy(error = "Le titre est obligatoire")
+            _state.value = current.copy(error = AppStrings.get(R.string.announcement_error_title_required))
             return
         }
         if (current.body.isBlank()) {
-            _state.value = current.copy(error = "Le contenu est obligatoire")
+            _state.value = current.copy(error = AppStrings.get(R.string.announcement_error_body_required))
             return
         }
 
@@ -63,13 +65,15 @@ class AnnouncementFormViewModel(
                 }
                 _state.value = _state.value.copy(
                     loading = false,
-                    message = if (current.isEdit) "Annonce modifiée" else "Annonce créée",
+                    message = AppStrings.get(
+                        if (current.isEdit) R.string.announcement_updated else R.string.announcement_created,
+                    ),
                     navigateTo = "announcements",
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Enregistrement impossible",
+                    error = e.message ?: AppStrings.get(R.string.announcement_error_save),
                 )
             }
         }
@@ -98,7 +102,7 @@ class AnnouncementFormViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger l’annonce",
+                    error = e.message ?: AppStrings.get(R.string.announcement_error_load_one),
                 )
             }
         }

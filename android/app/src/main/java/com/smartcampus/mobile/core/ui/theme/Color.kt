@@ -3,9 +3,9 @@ package com.smartcampus.mobile.core.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /* Splash palette: alignée sur angular-front/src/app/features/splash/splash.scss. */
-val SplashCanvas = Color(0xFFF4F6FB)
-val Ink = Color(0xFF111C3A)
-val Accent = Color(0xFF0D7C78)
+val SplashCanvas = Color(0xFFF6F2EA)
+val Ink = Color(0xFF1C1915)
+val Accent = Color(0xFF0E5F58)
 val AccentBright = Color(0xFF2DD4BF)
 val AccentGlow = Color(0x242DD4BF)
 
@@ -47,25 +47,6 @@ val WebDangerSoft = Color(0x1FA52A24)
 val WebInfo = Color(0xFF1C4FA8)
 val WebInfoSoft = Color(0x1F1C4FA8)
 
-/* Liquid glass: mêmes valeurs que les tokens --glass-* / --wall-*. */
-val GlassBg = Color(0x6BFFFFFF)
-val GlassBgChrome = Color(0x57FFFFFF)
-val GlassBgStrong = Color(0xC7FFFFFF)
-val GlassBorder = Color(0xB8FFFFFF)
-val GlassHighlight = Color(0x8CFFFFFF)
-val GlassRimHi = Color(0xEBFFFFFF)
-val GlassRimMid = Color(0x8CFFFFFF)
-val GlassRimLo = Color(0x2EFFFFFF)
-val GlassWell = Color(0x12182428)
-
-val LensTop = Color(0xF5FFFFFF)
-val LensBottom = Color(0x9EFFFFFF)
-
-val WallBase = Color(0xFFDFE5EF)
-val WallGlow1 = Color(0x330C6F6B)
-val WallGlow2 = Color(0x293A78F6)
-val WallGlow3 = Color(0x247E5AF0)
-
 /* Thème sombre du web. */
 val DarkCanvas = Color(0xFF0D0F13)
 val DarkSurface = Color(0xFF16191F)
@@ -75,12 +56,58 @@ val DarkTextStrong = Color(0xFFF8FAFD)
 val DarkTextMuted = Color(0xFFA4B0C2)
 val DarkAccent = Color(0xFF6FE3D4)
 val DarkBorder = Color(0x1AFFFFFF)
-val DarkGlassBg = Color(0x701E2127)
-val DarkGlassBgStrong = Color(0xD1181B21)
-val DarkGlassHighlight = Color(0x1AFFFFFF)
-val DarkWallBase = Color(0xFF0B0D11)
-val DarkWallGlow1 = Color(0x2E2DD4BF)
-val DarkWallGlow2 = Color(0x293A78F6)
-val DarkWallGlow3 = Color(0x247E5AF0)
 
 val ErrorRed = Color(0xFFA52A24)
+
+/* ------------------------------------------------------------------
+ * "Atelier" palette — editorial, couture-inspired.
+ * Ivory paper + espresso ink, a signature deep jade, champagne-gold
+ * trims and an aubergine accent. Dark mode = onyx velvet.
+ * ------------------------------------------------------------------ */
+
+// Light — paper & ink
+val AtelierIvory = Color(0xFFF6F2EA)
+val AtelierPaper = Color(0xFFFFFDF8)
+val AtelierLinen = Color(0xFFEFE8DC)
+val AtelierEspresso = Color(0xFF1C1915)
+val AtelierInk = Color(0xFF2A2621)
+val AtelierStone = Color(0xFF6F675C)
+val AtelierHairline = Color(0x1F1C1915)
+val AtelierSeam = Color(0x381C1915)
+
+// Signature jade
+val Jade = Color(0xFF0E5F58)
+val JadeDeep = Color(0xFF0A3F3B)
+val JadeMist = Color(0xFFCFE7E1)
+val JadeGlow = Color(0xFF7ED6C4)
+
+// Champagne gold trims
+val Champagne = Color(0xFFA8823C)
+val ChampagneSoft = Color(0xFFF2E6CB)
+val ChampagneInk = Color(0xFF4A3814)
+val ChampagneLight = Color(0xFFE2C78F)
+
+// Aubergine accent
+val Aubergine = Color(0xFF6E3B62)
+val AubergineSoft = Color(0xFFF1DDEA)
+val AubergineLight = Color(0xFFE3B5D6)
+
+// Signal colours (tuned to the warm palette)
+val Terracotta = Color(0xFFB4442F)
+val TerracottaSoft = Color(0xFFF7DDD5)
+val Sage = Color(0xFF3F7A4E)
+val Saffron = Color(0xFFB27A12)
+
+// Dark — onyx velvet
+val Onyx = Color(0xFF0F0F11)
+val OnyxSurface = Color(0xFF18181B)
+val OnyxRaised = Color(0xFF212125)
+val OnyxText = Color(0xFFF3EEE5)
+val OnyxMuted = Color(0xFFABA399)
+val OnyxHairline = Color(0x1FFFFFFF)
+val OnyxSeam = Color(0x33FFFFFF)
+
+// Hero gradient stops (shared by light & dark — always "evening couture")
+val HeroNight = Color(0xFF111A19)
+val HeroJade = Color(0xFF0F4F49)
+val HeroTeal = Color(0xFF16756B)

@@ -13,12 +13,15 @@ import com.smartcampus.mobile.core.model.dto.MfaChallenge
 import com.smartcampus.mobile.core.model.dto.MfaSetupResponse
 import com.smartcampus.mobile.core.model.dto.MfaVerifyRequest
 import com.smartcampus.mobile.core.model.dto.NotificationDto
+import com.smartcampus.mobile.core.model.dto.RegisterRequest
 import com.smartcampus.mobile.core.model.dto.RegistrationDto
 import com.smartcampus.mobile.core.model.dto.RegistrationStatusDto
 import com.smartcampus.mobile.core.model.dto.ReservationDto
 import com.smartcampus.mobile.core.model.dto.RoomDto
 import com.smartcampus.mobile.core.model.dto.SessionResponse
 import com.smartcampus.mobile.core.model.dto.UnreadCountDto
+import com.smartcampus.mobile.core.model.dto.UserDto
+import kotlin.jvm.JvmSuppressWildcards
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -32,14 +35,17 @@ import retrofit2.http.Query
 object ApiServices {
 
     interface AuthApi {
+        @POST("auth/register")
+        suspend fun register(@Body request: RegisterRequest): UserDto
+
         @POST("auth/login")
         suspend fun login(@Body request: LoginRequest): MfaChallenge
 
         @POST("auth/mfa/setup")
-        suspend fun mfaSetup(@Body body: Map<String, String>): MfaSetupResponse
+        suspend fun mfaSetup(@Body body: Map<String, @JvmSuppressWildcards String>): MfaSetupResponse
 
         @POST("auth/mfa/reset")
-        suspend fun resetMfa(@Body body: Map<String, String>)
+        suspend fun resetMfa(@Body body: Map<String, @JvmSuppressWildcards String>)
 
         @POST("auth/mfa/verify")
         suspend fun verifyMfa(@Body request: MfaVerifyRequest): SessionResponse
@@ -85,7 +91,7 @@ object ApiServices {
         suspend fun reservation(@Path("id") id: String): ReservationDto
 
         @POST("reservations")
-        suspend fun createReservation(@Body body: Map<String, Any>): ReservationDto
+        suspend fun createReservation(@Body body: Map<String, @JvmSuppressWildcards Any>): ReservationDto
 
         @POST("reservations/{id}/confirm")
         suspend fun confirmReservation(@Path("id") id: String): ReservationDto
@@ -113,12 +119,12 @@ object ApiServices {
         ): List<EventDto>
 
         @POST("events")
-        suspend fun createEvent(@Body body: Map<String, Any>): EventDto
+        suspend fun createEvent(@Body body: Map<String, @JvmSuppressWildcards Any>): EventDto
 
         @PUT("events/{id}")
         suspend fun updateEvent(
             @Path("id") id: String,
-            @Body body: Map<String, Any>
+            @Body body: Map<String, @JvmSuppressWildcards Any>
         ): EventDto
 
         @DELETE("events/{id}")
@@ -161,12 +167,12 @@ object ApiServices {
         suspend fun announcement(@Path("id") id: String): AnnouncementDto
 
         @POST("announcements")
-        suspend fun createAnnouncement(@Body body: Map<String, Any>): AnnouncementDto
+        suspend fun createAnnouncement(@Body body: Map<String, @JvmSuppressWildcards Any>): AnnouncementDto
 
         @PUT("announcements/{id}")
         suspend fun updateAnnouncement(
             @Path("id") id: String,
-            @Body body: Map<String, Any>
+            @Body body: Map<String, @JvmSuppressWildcards Any>
         ): AnnouncementDto
 
         @DELETE("announcements/{id}")
@@ -175,17 +181,32 @@ object ApiServices {
         @GET("menus/today")
         suspend fun todayMenu(): CafeteriaMenuDto
 
+        /**
+         * Le endpoint /menus/today renvoie 200 avec un corps vide quand aucun
+         * menu n'est prévu pour aujourd'hui : Gson lève alors une EOFException.
+         * /menus renvoie toujours un tableau JSON exploitable.
+         */
+        @GET("menus")
+        suspend fun menus(): List<CafeteriaMenuDto>
+
         @GET("menus/{id}/items")
         suspend fun menuItems(@Path("id") id: String): List<com.smartcampus.mobile.core.model.dto.MenuItemDto>
 
         @POST("orders")
         suspend fun reserveOrder(
             @Header("Idempotency-Key") key: String,
-            @Body body: Map<String, Any>
+            @Body body: Map<String, @JvmSuppressWildcards Any>
         ): CafeteriaOrderDto
 
         @GET("orders")
         suspend fun orders(@Query("userId") userId: String): List<CafeteriaOrderDto>
+
+        @GET("orders/has-reserved")
+        suspend fun hasReserved(
+            @Query("menuId") menuId: String,
+            @Query("itemId") itemId: String,
+            @Query("userId") userId: String
+        ): Map<String, @JvmSuppressWildcards Boolean>
 
         @POST("orders/{id}/cancel")
         suspend fun cancelOrder(
@@ -202,11 +223,11 @@ object ApiServices {
         @PATCH("notifications/{id}")
         suspend fun markNotificationRead(
             @Path("id") id: String,
-            @Body body: Map<String, Boolean>
+            @Body body: Map<String, @JvmSuppressWildcards Boolean>
         ): NotificationDto
 
         @POST("notifications/read-all")
-        suspend fun readAllNotifications(@Query("userId") userId: String): Map<String, Boolean>
+        suspend fun readAllNotifications(@Query("userId") userId: String): Map<String, @JvmSuppressWildcards Boolean>
 
         @DELETE("notifications/{id}")
         suspend fun deleteNotification(@Path("id") id: String)
@@ -221,7 +242,7 @@ object ApiServices {
         suspend fun lostFoundItem(@Path("id") id: String): LostFoundItemDto
 
         @POST("lost-found")
-        suspend fun createLostFound(@Body body: Map<String, Any>): LostFoundItemDto
+        suspend fun createLostFound(@Body body: Map<String, @JvmSuppressWildcards Any>): LostFoundItemDto
 
         @POST("lost-found/{id}/claim")
         suspend fun claimLostFound(@Path("id") id: String): LostFoundItemDto

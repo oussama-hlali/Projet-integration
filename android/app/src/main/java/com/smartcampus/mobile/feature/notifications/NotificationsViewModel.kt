@@ -2,8 +2,10 @@ package com.smartcampus.mobile.feature.notifications
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.repository.SmartCampusRepository
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +27,7 @@ class NotificationsViewModel(
             if (userId.isBlank()) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = "Session introuvable",
+                    error = AppStrings.get(R.string.notif_session_missing),
                 )
             } else {
                 load()
@@ -45,7 +47,7 @@ class NotificationsViewModel(
                 load()
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Action impossible",
+                    error = e.message ?: AppStrings.get(R.string.notif_action_failed),
                 )
             }
         }
@@ -56,11 +58,13 @@ class NotificationsViewModel(
         viewModelScope.launch {
             try {
                 repository.readAllNotifications(userId)
-                _state.value = _state.value.copy(message = "Tout est marqué comme lu")
+                _state.value = _state.value.copy(
+                    message = AppStrings.get(R.string.notif_all_read_message),
+                )
                 load()
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Action impossible",
+                    error = e.message ?: AppStrings.get(R.string.notif_action_failed),
                 )
             }
         }
@@ -70,11 +74,13 @@ class NotificationsViewModel(
         viewModelScope.launch {
             try {
                 repository.deleteNotification(id)
-                _state.value = _state.value.copy(message = "Notification supprimée")
+                _state.value = _state.value.copy(
+                    message = AppStrings.get(R.string.notif_deleted_message),
+                )
                 load()
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Suppression impossible",
+                    error = e.message ?: AppStrings.get(R.string.notif_delete_failed),
                 )
             }
         }
@@ -94,7 +100,7 @@ class NotificationsViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Impossible de charger les notifications",
+                    error = e.message ?: AppStrings.get(R.string.notif_load_failed),
                 )
             }
         }

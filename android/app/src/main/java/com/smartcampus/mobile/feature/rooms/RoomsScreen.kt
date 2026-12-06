@@ -2,28 +2,36 @@ package com.smartcampus.mobile.feature.rooms
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
-import androidx.compose.material3.MaterialTheme
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
-import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.MeetingRoom
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.ui.components.AtelierListCard
+import com.smartcampus.mobile.core.ui.components.AtelierSearchBar
+import com.smartcampus.mobile.core.ui.components.BadgeRow
+import com.smartcampus.mobile.core.ui.components.CardMeta
+import com.smartcampus.mobile.core.ui.components.CardTitle
+import com.smartcampus.mobile.core.ui.components.CountLabel
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
 import com.smartcampus.mobile.core.ui.components.LoadingBox
+import com.smartcampus.mobile.core.ui.components.PremiumBadge
+import com.smartcampus.mobile.core.ui.components.ScreenHeader
+import com.smartcampus.mobile.core.ui.components.statusAccent
 
 @Composable
 fun RoomsScreen(
@@ -42,60 +50,59 @@ fun RoomsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(horizontal = 20.dp),
     ) {
-        Text("Salles", style = MaterialTheme.typography.titleLarge)
-
-        Spacer(Modifier.height(12.dp))
-
-        OutlinedTextField(
-            value = state.query,
-            onValueChange = viewModel::onQueryChange,
-            label = { Text("Rechercher une salle") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+        ScreenHeader(
+            eyebrow = stringResource(R.string.atelier_eyebrow_rooms),
+            title = stringResource(R.string.rooms_title),
+            subtitle = stringResource(R.string.atelier_rooms_subtitle),
         )
-
-        Spacer(Modifier.height(8.dp))
-
-        Button(
-            onClick = viewModel::search,
-            enabled = !state.loading,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(if (state.loading) "Recherche…" else "Rechercher")
-        }
 
         Spacer(Modifier.height(16.dp))
 
+        AtelierSearchBar(
+            value = state.query,
+            onValueChange = viewModel::onQueryChange,
+            placeholder = stringResource(R.string.rooms_search_hint),
+            onSearch = viewModel::search,
+            enabled = !state.loading,
+            searchContentDescription = stringResource(R.string.search),
+        )
+
+        Spacer(Modifier.height(18.dp))
+
         when {
-            state.loading -> LoadingBox("Chargement des salles…")
+            state.loading -> LoadingBox(stringResource(R.string.rooms_loading))
 
             state.error != null -> ErrorBox(
-                message = state.error ?: "Erreur",
+                message = state.error ?: stringResource(R.string.error),
                 onRetry = viewModel::retry,
             )
 
-            state.items.isEmpty() -> EmptyBox("Aucune salle trouvée.")
+            state.items.isEmpty() -> EmptyBox(stringResource(R.string.rooms_empty))
 
-            else -> LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                items(state.items, key = { it.id }) { room ->
-                    OutlinedButton(
-                        onClick = { viewModel.openRoom(room.id) },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.Start,
-                            modifier = Modifier.fillMaxWidth(),
+            else -> {
+                CountLabel(pluralStringResource(R.plurals.atelier_results, state.items.size, state.items.size))
+                Spacer(Modifier.height(10.dp))
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 20.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    items(state.items, key = { it.id }) { room ->
+                        AtelierListCard(
+                            onClick = { viewModel.openRoom(room.id) },
+                            accent = statusAccent(room.status),
+                            leadingIcon = Icons.Outlined.MeetingRoom,
                         ) {
-                            Text(room.name, style = MaterialTheme.typography.titleLarge)
-                            Text("Bâtiment : ${room.buildingId}")
-                            Text("Capacité : ${room.capacity} — ${room.status}")
-                            if (room.type.isNotBlank()) {
-                                Text("Type : ${room.type}")
+                            CardTitle(room.name)
+                            CardMeta(stringResource(R.string.rooms_building, room.buildingId))
+                            BadgeRow {
+                                PremiumBadge(text = room.status)
+                                PremiumBadge(text = stringResource(R.string.rooms_capacity, room.capacity))
+                                if (room.type.isNotBlank()) {
+                                    PremiumBadge(text = stringResource(R.string.rooms_type, room.type))
+                                }
                             }
                         }
                     }

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notifications -->
+    <string name="notif_title">Notifications</string>
+    <string name="notif_unread_count">Non lues : %1$d</string>
+    <string name="notif_mark_all_read">Tout marquer comme lu</string>
+    <string name="notif_refreshing">Actualisation…</string>
+    <string name="notif_loading">Chargement des notifications…</string>
+    <string name="notif_empty">Aucune notification.</string>
+    <string name="notif_read">Lue</string>
+    <string name="notif_unread">Non lue</string>
+    <string name="notif_mark_read">Marquer comme lue</string>
+    <string name="notif_swipe_hint">Glissez vers la gauche pour supprimer</string>
+    <string name="notif_meta">%1$s • %2$s</string>
+    <string name="notif_session_missing">Session introuvable</string>
+    <string name="notif_action_failed">Action impossible</string>
+    <string name="notif_all_read_message">Tout est marqué comme lu</string>
+    <string name="notif_deleted_message">Notification supprimée</string>
+    <string name="notif_delete_failed">Suppression impossible</string>
+    <string name="notif_load_failed">Impossible de charger les notifications</string>
+
+    <!-- Objets perdus et trouvés -->
+    <string name="lostfound_title">Objets perdus et trouvés</string>
+    <string name="lostfound_filter_all">Tous</string>
+    <string name="lostfound_filter_lost">Perdus</string>
+    <string name="lostfound_filter_found">Trouvés</string>
+    <string name="lostfound_search_hint">Rechercher un objet</string>
+    <string name="lostfound_apply_filter">Appliquer le filtre</string>
+    <string name="lostfound_publish_announcement">Publier une annonce</string>
+    <string name="lostfound_loading">Chargement des annonces…</string>
+    <string name="lostfound_empty">Aucune annonce pour ce filtre.</string>
+    <string name="lostfound_location_unknown">Lieu non précisé</string>
+    <string name="lostfound_photo_attached">Photo jointe</string>
+    <string name="lostfound_view_detail">Voir le détail</string>
+    <string name="lostfound_meta">%1$s • %2$s</string>
+
+    <string name="lostfound_item_title_label">Titre de l’objet</string>
+    <string name="lostfound_status_lost">Perdu</string>
+    <string name="lostfound_status_found">Trouvé</string>
+    <string name="lostfound_selected_status">Statut sélectionné : %1$s</string>
+    <string name="lostfound_description">Description</string>
+    <string name="lostfound_location">Lieu</string>
+    <string name="lostfound_category">Catégorie</string>
+    <string name="lostfound_contact_phone">Téléphone de contact</string>
+    <string name="lostfound_photo_section">Photo de l’objet</string>
+    <string name="lostfound_camera_in_app">Caméra in-app</string>
+    <string name="lostfound_camera_implicit">Intent implicite</string>
+    <string name="lostfound_camera_source">Objet perdu</string>
+    <string name="lostfound_gallery">Choisir dans la galerie</string>
+    <string name="lostfound_remove_photo">Retirer la photo</string>
+    <string name="lostfound_publishing">Publication…</string>
+    <string name="lostfound_publish_action">Publier l’annonce</string>
+
+    <string name="lostfound_detail_title">Détail de l’annonce</string>
+    <string name="lostfound_detail_loading">Chargement de l’annonce…</string>
+    <string name="lostfound_detail_empty">Annonce introuvable.</string>
+    <string name="lostfound_status_label">Statut : %1$s</string>
+    <string name="lostfound_location_label">Lieu : %1$s</string>
+    <string name="lostfound_category_label">Catégorie : %1$s</string>
+    <string name="lostfound_contact_label">Contact : %1$s</string>
+    <string name="lostfound_reactions">Réactions : %1$d</string>
+    <string name="lostfound_claim">Marquer comme réclamé</string>
+
+    <!-- Messages des ViewModels -->
+    <string name="lostfound_load_failed">Impossible de charger les annonces</string>
+    <string name="lostfound_photo_cancelled">Photo annulée</string>
+    <string name="lostfound_photo_added_for">Photo ajoutée pour : %1$s</string>
+    <string name="lostfound_published">Annonce publiée</string>
+    <string name="lostfound_publish_failed">Publication impossible</string>
+    <string name="lostfound_photo_added">Photo ajoutée</string>
+    <string name="lostfound_claimed">Annonce marquée comme réclamée</string>
+    <string name="lostfound_action_failed">Action impossible</string>
+    <string name="lostfound_detail_load_failed">Impossible de charger l’annonce</string>
+
+    <!-- Validation des champs (ressources pour rester testable en JVM) -->
+    <string name="lostfound_title_required">Titre requis</string>
+    <string name="lostfound_title_too_long">Titre trop long</string>
+    <string name="lostfound_status_invalid">Statut invalide</string>
+</resources>

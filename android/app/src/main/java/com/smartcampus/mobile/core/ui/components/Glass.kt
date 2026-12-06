@@ -1,144 +1,70 @@
 package com.smartcampus.mobile.core.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Button as M3Button
 import androidx.compose.material3.OutlinedButton as M3OutlinedButton
 import androidx.compose.material3.OutlinedTextField as M3OutlinedTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.smartcampus.mobile.core.ui.theme.DarkGlassBg
-import com.smartcampus.mobile.core.ui.theme.DarkGlassBgStrong
-import com.smartcampus.mobile.core.ui.theme.DarkGlassHighlight
-import com.smartcampus.mobile.core.ui.theme.DarkWallBase
-import com.smartcampus.mobile.core.ui.theme.DarkWallGlow1
-import com.smartcampus.mobile.core.ui.theme.DarkWallGlow2
-import com.smartcampus.mobile.core.ui.theme.DarkWallGlow3
-import com.smartcampus.mobile.core.ui.theme.GlassBg
-import com.smartcampus.mobile.core.ui.theme.GlassBgStrong
-import com.smartcampus.mobile.core.ui.theme.GlassHighlight
-import com.smartcampus.mobile.core.ui.theme.GlassRimHi
-import com.smartcampus.mobile.core.ui.theme.GlassRimLo
-import com.smartcampus.mobile.core.ui.theme.GlassRimMid
-import com.smartcampus.mobile.core.ui.theme.WallBase
-import com.smartcampus.mobile.core.ui.theme.WallGlow1
-import com.smartcampus.mobile.core.ui.theme.WallGlow2
-import com.smartcampus.mobile.core.ui.theme.WallGlow3
 
-@Composable
-private fun isDarkSurface(): Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+private val PillShape = RoundedCornerShape(percent = 50)
+private val FieldShape = RoundedCornerShape(16.dp)
+private val CardShape = RoundedCornerShape(24.dp)
 
 /**
- * Ambient "wall" du web : fond clair/sombre avec trois halos radiaux qui
- * dérivent lentement. Le splash garde son propre canvas opaque par-dessus.
+ * Atelier canvas: ivory (or onyx) paper with two very soft ambient light
+ * pools — jade top-left, champagne bottom-right — like studio lighting.
+ * Drawn once behind content; no blur, no overdraw-heavy effects.
  */
 @Composable
 fun WebBackground(content: @Composable () -> Unit) {
-    val dark = isDarkSurface()
-    val base = if (dark) DarkWallBase else WallBase
-    val glow1 = if (dark) DarkWallGlow1 else WallGlow1
-    val glow2 = if (dark) DarkWallGlow2 else WallGlow2
-    val glow3 = if (dark) DarkWallGlow3 else WallGlow3
-
-    Box(modifier = Modifier.fillMaxSize().background(base)) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            drawRect(
-                brush = Brush.radialGradient(
-                    colors = listOf(glow1, Color.Transparent),
-                    center = Offset(size.width * 0.12f, size.height * 0.10f),
-                    radius = size.minDimension * 0.9f,
-                ),
-            )
-            drawRect(
-                brush = Brush.radialGradient(
-                    colors = listOf(glow2, Color.Transparent),
-                    center = Offset(size.width * 0.88f, size.height * 0.06f),
-                    radius = size.minDimension * 0.8f,
-                ),
-            )
-            drawRect(
-                brush = Brush.radialGradient(
-                    colors = listOf(glow3, Color.Transparent),
-                    center = Offset(size.width * 0.72f, size.height * 0.96f),
-                    radius = size.minDimension * 0.95f,
-                ),
-            )
-        }
-        content()
-    }
-}
-
-/**
- * Surface "liquid glass" : remplissage translucide, sheen diagonal,
- * rim conique (balayage) et ombre portée. Pas de backdrop-filter réel sur
- * Android 8, donc on reproduit l'effet avec des couches compatibles minSdk 26.
- */
-@Composable
-fun GlassCard(
-    modifier: Modifier = Modifier,
-    thick: Boolean = false,
-    content: @Composable () -> Unit,
-) {
-    val dark = isDarkSurface()
-    val fill = when {
-        thick && dark -> DarkGlassBgStrong
-        thick -> GlassBgStrong
-        dark -> DarkGlassBg
-        else -> GlassBg
-    }
-    val highlight = if (dark) DarkGlassHighlight else GlassHighlight
-    val rimHi = if (dark) Color.White.copy(alpha = 0.55f) else GlassRimHi
-    val rimMid = if (dark) Color.White.copy(alpha = 0.22f) else GlassRimMid
-    val rimLo = if (dark) Color.White.copy(alpha = 0.08f) else GlassRimLo
-    val shape = RoundedCornerShape(26.dp)
+    val colors = MaterialTheme.colorScheme
+    val dark = colors.background.luminance() < 0.5f
+    val jade = colors.primary.copy(alpha = if (dark) 0.10f else 0.08f)
+    val gold = colors.secondary.copy(alpha = if (dark) 0.08f else 0.10f)
 
     Box(
-        modifier = modifier
-            .shadow(12.dp, shape, clip = false)
-            .clip(shape)
-            .background(fill)
-            .background(
-                Brush.linearGradient(
-                    colors = listOf(highlight, Color.Transparent),
-                    start = Offset(0f, 0f),
-                    end = Offset(0f, 320f),
-                ),
-            )
-            .border(
-                1.25.dp,
-                Brush.sweepGradient(listOf(rimHi, rimLo, rimMid, rimLo, rimHi)),
-                shape,
-            )
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.background)
             .drawBehind {
-                drawLine(
-                    color = rimHi,
-                    start = Offset(0f, 1f),
-                    end = Offset(size.width, 1f),
-                    strokeWidth = 2f,
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(jade, jade.copy(alpha = 0f)),
+                        center = Offset(size.width * 0.05f, size.height * 0.02f),
+                        radius = size.maxDimension * 0.55f,
+                    ),
                 )
-                drawLine(
-                    color = rimMid,
-                    start = Offset(0f, size.height - 2f),
-                    end = Offset(size.width, size.height - 2f),
-                    strokeWidth = 2f,
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(gold, gold.copy(alpha = 0f)),
+                        center = Offset(size.width * 1.0f, size.height * 0.92f),
+                        radius = size.maxDimension * 0.5f,
+                    ),
                 )
             },
     ) {
@@ -146,7 +72,46 @@ fun GlassCard(
     }
 }
 
-/** Bouton plein aligné sur --color-accent et --radius-md du web. */
+/**
+ * Tailored card: paper surface, hairline seam, very low soft shadow.
+ * Name kept for compatibility with every screen.
+ */
+@Composable
+fun GlassCard(
+    modifier: Modifier = Modifier,
+    thick: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier,
+        shape = CardShape,
+        color = if (thick) colors.surfaceContainer else colors.surface,
+        contentColor = colors.onSurface,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        shadowElevation = if (thick) 3.dp else 1.dp,
+        tonalElevation = 0.dp,
+    ) {
+        content()
+    }
+}
+
+/** Subtle press-to-shrink feedback shared by buttons and tappable cards. */
+@Composable
+fun Modifier.pressScale(interaction: MutableInteractionSource, pressed: Float = 0.97f): Modifier {
+    val isPressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) pressed else 1f,
+        animationSpec = spring(dampingRatio = 0.6f, stiffness = 600f),
+        label = "pressScale",
+    )
+    return this.graphicsLayer {
+        scaleX = scale
+        scaleY = scale
+    }
+}
+
+/** Primary pill — confident jade, 52dp touch height, tactile press. */
 @Composable
 fun WebButton(
     onClick: () -> Unit,
@@ -154,22 +119,33 @@ fun WebButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
+    val interaction = remember { MutableInteractionSource() }
+    val colors = MaterialTheme.colorScheme
     M3Button(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier
+            .heightIn(min = 52.dp)
+            .pressScale(interaction),
         enabled = enabled,
-        shape = RoundedCornerShape(12.dp),
+        shape = PillShape,
+        interactionSource = interaction,
+        contentPadding = PaddingValues(horizontal = 26.dp, vertical = 14.dp),
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = 2.dp,
+            pressedElevation = 0.dp,
+            disabledElevation = 0.dp,
+        ),
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-            disabledContentColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f),
+            containerColor = colors.primary,
+            contentColor = colors.onPrimary,
+            disabledContainerColor = colors.onSurface.copy(alpha = 0.08f),
+            disabledContentColor = colors.onSurface.copy(alpha = 0.38f),
         ),
         content = content,
     )
 }
 
-/** Bouton contourné avec remplissage glass, comme les cartes du web. */
+/** Secondary pill — hairline seam on paper, ink text. */
 @Composable
 fun WebOutlinedButton(
     onClick: () -> Unit,
@@ -177,24 +153,32 @@ fun WebOutlinedButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val dark = isDarkSurface()
+    val interaction = remember { MutableInteractionSource() }
+    val colors = MaterialTheme.colorScheme
     M3OutlinedButton(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier
+            .heightIn(min = 52.dp)
+            .pressScale(interaction),
         enabled = enabled,
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        shape = PillShape,
+        interactionSource = interaction,
+        contentPadding = PaddingValues(horizontal = 22.dp, vertical = 14.dp),
+        border = BorderStroke(
+            1.dp,
+            if (enabled) colors.outline else colors.outlineVariant,
+        ),
         colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = if (dark) DarkGlassBg else GlassBg,
-            contentColor = MaterialTheme.colorScheme.primary,
-            disabledContainerColor = if (dark) DarkGlassBg else GlassBg,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            containerColor = colors.surface,
+            contentColor = colors.onSurface,
+            disabledContainerColor = colors.surface.copy(alpha = 0.6f),
+            disabledContentColor = colors.onSurface.copy(alpha = 0.38f),
         ),
         content = content,
     )
 }
 
-/** Champ contourné translucide avec focus accentué, comme le formulaire web. */
+/** Soft-filled field: linen fill at rest, paper + jade seam on focus. */
 @Composable
 fun WebOutlinedTextField(
     value: String,
@@ -207,8 +191,8 @@ fun WebOutlinedTextField(
     singleLine: Boolean = false,
     visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
-    val dark = isDarkSurface()
-    val fieldFill = if (dark) DarkGlassBg else GlassBg
+    val colors = MaterialTheme.colorScheme
+    val restFill = colors.surfaceVariant.copy(alpha = 0.55f)
 
     M3OutlinedTextField(
         value = value,
@@ -220,19 +204,22 @@ fun WebOutlinedTextField(
         placeholder = placeholder,
         singleLine = singleLine,
         visualTransformation = visualTransformation,
-        shape = RoundedCornerShape(12.dp),
+        shape = FieldShape,
+        textStyle = MaterialTheme.typography.bodyLarge,
         colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = MaterialTheme.colorScheme.onSurface,
-            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-            focusedContainerColor = fieldFill,
-            unfocusedContainerColor = fieldFill,
-            disabledContainerColor = fieldFill,
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-            disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
-            cursorColor = MaterialTheme.colorScheme.primary,
-            focusedLabelColor = MaterialTheme.colorScheme.primary,
-            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            focusedTextColor = colors.onSurface,
+            unfocusedTextColor = colors.onSurface,
+            focusedContainerColor = colors.surface,
+            unfocusedContainerColor = restFill,
+            disabledContainerColor = colors.surfaceVariant.copy(alpha = 0.3f),
+            focusedBorderColor = colors.primary,
+            unfocusedBorderColor = colors.outlineVariant,
+            disabledBorderColor = colors.outlineVariant,
+            cursorColor = colors.primary,
+            focusedLabelColor = colors.primary,
+            unfocusedLabelColor = colors.onSurfaceVariant,
+            focusedPlaceholderColor = colors.onSurfaceVariant.copy(alpha = 0.7f),
+            unfocusedPlaceholderColor = colors.onSurfaceVariant.copy(alpha = 0.7f),
         ),
     )
 }

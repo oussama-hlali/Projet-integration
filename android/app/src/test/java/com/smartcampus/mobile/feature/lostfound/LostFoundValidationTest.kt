@@ -1,5 +1,6 @@
 package com.smartcampus.mobile.feature.lostfound
 
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.model.dto.LostFoundItemDto
 import com.smartcampus.mobile.core.util.MAX_PHOTO_CHARS
 import org.junit.Assert.assertEquals
@@ -17,18 +18,18 @@ class LostFoundValidationTest {
 
     @Test
     fun titleIsRequired() {
-        assertEquals("Titre requis", lostFoundInputError("  ", userId, "LOST", null))
+        assertEquals(R.string.lostfound_title_required, lostFoundInputError("  ", userId, "LOST", null))
     }
 
     @Test
     fun reporterIsRequired() {
-        assertEquals("Session introuvable", lostFoundInputError("Wallet", "", "LOST", null))
+        assertEquals(R.string.error_session_missing, lostFoundInputError("Wallet", "", "LOST", null))
     }
 
     @Test
     fun onlyLostAndFoundAreAllowedOnCreate() {
         assertEquals(
-            "Statut invalide",
+            R.string.lostfound_status_invalid,
             lostFoundInputError("Wallet", userId, "CLAIMED", null)
         )
     }
@@ -36,7 +37,7 @@ class LostFoundValidationTest {
     @Test
     fun oversizedPhotoIsRejected() {
         assertEquals(
-            "Photo trop volumineuse",
+            R.string.error_photo_too_large,
             lostFoundInputError(
                 "Wallet",
                 userId,

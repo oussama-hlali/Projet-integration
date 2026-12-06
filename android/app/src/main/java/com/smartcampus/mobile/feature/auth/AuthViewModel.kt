@@ -2,7 +2,9 @@ package com.smartcampus.mobile.feature.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.LoginUiState
+import com.smartcampus.mobile.core.util.AppStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,12 +20,49 @@ class AuthViewModel(
     private val _state = MutableStateFlow(LoginUiState())
     val state: StateFlow<LoginUiState> = _state.asStateFlow()
 
+    fun onFullNameChange(value: String) {
+        _state.value = _state.value.copy(fullName = value, error = null)
+    }
+
     fun onEmailChange(value: String) {
         _state.value = _state.value.copy(email = value, error = null)
     }
 
     fun onPasswordChange(value: String) {
         _state.value = _state.value.copy(password = value, error = null)
+    }
+
+    /** Inscription réelle via POST /auth/register, puis retour au login. */
+    fun register() {
+        val current = _state.value
+        if (current.fullName.isBlank() || current.email.isBlank() || current.password.isBlank()) {
+            _state.value = current.copy(
+                error = AppStrings.get(R.string.signup_fields_required)
+            )
+            return
+        }
+
+        viewModelScope.launch {
+            _state.value = current.copy(loading = true, error = null, infoMessage = null)
+            try {
+                repository.register(current.fullName, current.email, current.password)
+                _state.value = _state.value.copy(
+                    loading = false,
+                    password = "",
+                    infoMessage = AppStrings.get(R.string.signup_created),
+                    navigateTo = "login",
+                )
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    loading = false,
+                    error = e.message ?: AppStrings.get(R.string.auth_error_register),
+                )
+            }
+        }
+    }
+
+    fun consumeInfo() {
+        _state.value = _state.value.copy(infoMessage = null)
     }
 
     fun login() {
@@ -45,7 +84,7 @@ class AuthViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Connexion impossible"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_login)
                 )
             }
         }
@@ -63,7 +102,7 @@ class AuthViewModel(
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
-                    error = e.message ?: "Configuration MFA impossible"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_setup)
                 )
             }
         }
@@ -93,7 +132,7 @@ class AuthViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Réinitialisation MFA impossible"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_reset)
                 )
             }
         }
@@ -118,7 +157,7 @@ class AuthViewModel(
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     loading = false,
-                    error = e.message ?: "Code TOTP invalide"
+                    error = e.message ?: AppStrings.get(R.string.auth_error_invalid_code)
                 )
             }
         }

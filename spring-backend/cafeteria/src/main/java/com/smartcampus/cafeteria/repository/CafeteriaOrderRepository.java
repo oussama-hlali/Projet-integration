@@ -11,5 +11,9 @@ public interface CafeteriaOrderRepository extends JpaRepository<CafeteriaOrder, 
     Optional<CafeteriaOrder> findByIdempotencyKey(String key);
     Optional<CafeteriaOrder> findFirstByUserIdOrderByCreatedAtDesc(String userId);
     boolean existsByUserIdAndMenuIdAndItemId(String userId, String menuId, String itemId);
+
+    /** Une commande annulée ne doit plus bloquer une nouvelle réservation. */
+    boolean existsByUserIdAndMenuIdAndItemIdAndStatusNot(
+            String userId, String menuId, String itemId, String status);
     Optional<CafeteriaOrder> findByUserIdAndMenuIdAndItemId(String userId, String menuId, String itemId);
 }

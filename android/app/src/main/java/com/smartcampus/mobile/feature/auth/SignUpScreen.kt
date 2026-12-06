@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,22 +61,30 @@ fun SignUpScreen(viewModel: AuthViewModel, onBackToLogin: () -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         Text(
-                            text = "Create an account",
+                            text = stringResource(R.string.login_create_account),
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
 
                         Text(
-                            text = "Join the Smart Campus digital ecosystem.",
+                            text = stringResource(R.string.signup_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
 
                         OutlinedTextField(
+                            value = state.fullName,
+                            onValueChange = viewModel::onFullNameChange,
+                            label = { Text(stringResource(R.string.signup_full_name)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
+                        OutlinedTextField(
                             value = state.email,
                             onValueChange = viewModel::onEmailChange,
-                            label = { Text("Email") },
-                            placeholder = { Text("you@campus.tn") },
+                            label = { Text(stringResource(R.string.login_email)) },
+                            placeholder = { Text(stringResource(R.string.signup_email_placeholder)) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -83,7 +92,7 @@ fun SignUpScreen(viewModel: AuthViewModel, onBackToLogin: () -> Unit) {
                         OutlinedTextField(
                             value = state.password,
                             onValueChange = viewModel::onPasswordChange,
-                            label = { Text("Password") },
+                            label = { Text(stringResource(R.string.login_password)) },
                             singleLine = true,
                             visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth()
@@ -97,12 +106,24 @@ fun SignUpScreen(viewModel: AuthViewModel, onBackToLogin: () -> Unit) {
                             )
                         }
 
+                        state.infoMessage?.let { message ->
+                            Text(
+                                text = message,
+                                color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+
                         Button(
-                            onClick = viewModel::login,
+                            onClick = viewModel::register,
                             enabled = !state.loading,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(if (state.loading) "Creating…" else "Create account")
+                            Text(
+                                stringResource(
+                                    if (state.loading) R.string.signup_creating else R.string.signup_create_account,
+                                ),
+                            )
                         }
 
                         // ---- Retour vers la connexion ----
@@ -116,12 +137,12 @@ fun SignUpScreen(viewModel: AuthViewModel, onBackToLogin: () -> Unit) {
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = "Already have an account? ",
+                                    text = stringResource(R.string.signup_have_account),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 Text(
-                                    text = "Sign in",
+                                    text = stringResource(R.string.login_sign_in),
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
@@ -135,7 +156,7 @@ fun SignUpScreen(viewModel: AuthViewModel, onBackToLogin: () -> Unit) {
                 Spacer(Modifier.height(24.dp))
 
                 Text(
-                    text = "SMART CAMPUS 2026",
+                    text = stringResource(R.string.signup_footer),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -154,7 +175,7 @@ private fun CampusHeaderSmall() {
         CampusLogoSmall()
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = "Smart Campus",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.titleMedium.copy(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
             ),
@@ -162,7 +183,7 @@ private fun CampusHeaderSmall() {
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "DIGITAL CAMPUS ECOSYSTEM",
+            text = stringResource(R.string.login_hero_subtitle),
             style = MaterialTheme.typography.labelSmall.copy(
                 letterSpacing = 3.sp,
             ),
@@ -186,7 +207,7 @@ private fun CampusLogoSmall() {
     ) {
         androidx.compose.foundation.Image(
             painter = androidx.compose.ui.res.painterResource(id = R.drawable.ic_launcher_foreground),
-            contentDescription = "Smart Campus",
+            contentDescription = stringResource(R.string.app_name),
             modifier = Modifier.size(24.dp),
         )
     }

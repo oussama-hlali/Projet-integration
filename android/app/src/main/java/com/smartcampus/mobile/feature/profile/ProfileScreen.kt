@@ -7,24 +7,28 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import androidx.compose.material3.MaterialTheme
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.ui.components.InfoDialog
 import com.smartcampus.mobile.core.ui.components.LoadingBox
+import com.smartcampus.mobile.core.ui.components.SectionTitle
+import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
 
 @Composable
 fun ProfileScreen(
@@ -39,38 +43,60 @@ fun ProfileScreen(
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Profil et préférences", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.profile_title), style = MaterialTheme.typography.titleLarge)
 
         if (state.loading) {
-            LoadingBox("Chargement du profil…")
+            LoadingBox(stringResource(R.string.uimain_loading_profile))
         } else {
-            Text(state.name.ifBlank { "Utilisateur" }, style = MaterialTheme.typography.titleMedium)
+            Text(
+                state.name.ifBlank { stringResource(R.string.profile_default_user) },
+                style = MaterialTheme.typography.titleMedium,
+            )
             Text(state.email)
-            Text("Rôle : ${state.role}")
+            Text(stringResource(R.string.profile_role, state.role))
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
-            Text("Thème", style = MaterialTheme.typography.titleMedium)
+            SectionTitle(stringResource(R.string.profile_theme))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { viewModel.setTheme("SYSTEM") }) { Text("Système") }
-                OutlinedButton(onClick = { viewModel.setTheme("LIGHT") }) { Text("Clair") }
-                OutlinedButton(onClick = { viewModel.setTheme("DARK") }) { Text("Sombre") }
+                OutlinedButton(onClick = { viewModel.setTheme("SYSTEM") }) {
+                    Text(stringResource(R.string.profile_theme_system))
+                }
+                OutlinedButton(onClick = { viewModel.setTheme("LIGHT") }) {
+                    Text(stringResource(R.string.profile_theme_light))
+                }
+                OutlinedButton(onClick = { viewModel.setTheme("DARK") }) {
+                    Text(stringResource(R.string.profile_theme_dark))
+                }
             }
-            Text("Sélection : ${state.theme}")
+            Text(
+                stringResource(R.string.profile_theme_selected, state.theme),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
-            Text("Langue", style = MaterialTheme.typography.titleMedium)
+            SectionTitle(stringResource(R.string.profile_language))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { viewModel.setLanguage("FR") }) { Text("Français") }
-                OutlinedButton(onClick = { viewModel.setLanguage("EN") }) { Text("English") }
+                OutlinedButton(onClick = { viewModel.setLanguage("FR") }) {
+                    Text(stringResource(R.string.profile_language_fr))
+                }
+                OutlinedButton(onClick = { viewModel.setLanguage("EN") }) {
+                    Text(stringResource(R.string.profile_language_en))
+                }
             }
-            Text("Langue enregistrée : ${state.language} (textes encore en français)")
+            Text(
+                stringResource(R.string.profile_language_saved, state.language),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
+            SectionTitle(stringResource(R.string.uimain_notifications))
             OutlinedButton(
                 onClick = {
                     if (state.notificationsEnabled) {
@@ -89,19 +115,36 @@ fun ProfileScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    if (state.notificationsEnabled) {
-                        "Notifications locales : activées"
-                    } else {
-                        "Notifications locales : désactivées"
-                    }
+                    stringResource(
+                        if (state.notificationsEnabled) {
+                            R.string.profile_notifications_on
+                        } else {
+                            R.string.profile_notifications_off
+                        },
+                    ),
                 )
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
-            Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-                Text("Retour")
+            Button(
+                onClick = viewModel::sendTestNotification,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.profile_send_test))
+            }
+
+            OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.back))
             }
         }
+    }
+
+    state.infoMessage?.let { message ->
+        InfoDialog(
+            title = stringResource(R.string.profile_dialog_title),
+            message = message,
+            onDismiss = viewModel::consumeInfo,
+        )
     }
 }

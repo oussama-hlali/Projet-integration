@@ -2,6 +2,7 @@ package com.smartcampus.mobile.feature.auth
 
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.model.dto.LoginRequest
+import com.smartcampus.mobile.core.model.dto.RegisterRequest
 import com.smartcampus.mobile.core.model.dto.MfaChallenge
 import com.smartcampus.mobile.core.model.dto.MfaSetupResponse
 import com.smartcampus.mobile.core.model.dto.MfaVerifyRequest
@@ -11,6 +12,7 @@ import com.smartcampus.mobile.core.network.ApiClient
 import com.smartcampus.mobile.core.network.ApiServices.AuthApi
 import com.smartcampus.mobile.core.network.SessionCookieJar
 import com.smartcampus.mobile.core.network.TokenHolder
+import com.smartcampus.mobile.core.network.serviceUnavailableMessage
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -25,6 +27,13 @@ class AuthRepository(
     private val cookieJar: SessionCookieJar,
     private val prefs: UserPreferences
 ) {
+
+    /** Crée un compte étudiant (le backend force le rôle STUDENT). */
+    suspend fun register(fullName: String, email: String, password: String): UserDto {
+        return safeCall {
+            api.register(RegisterRequest(fullName.trim(), email.trim(), password))
+        }
+    }
 
     suspend fun login(email: String, password: String): MfaChallenge {
         return safeCall { api.login(LoginRequest(email, password)) }
@@ -77,7 +86,9 @@ class AuthRepository(
             val message = apiClient.parseError(e.response()?.errorBody())
             throw Exception(message)
         } catch (e: IOException) {
-            throw Exception("Service indisponible")
+            throw Exception(serviceUnavailableMessage(e))
+        } catch (e: Exception) {
+            throw Exception(e.message?.takeIf { it.isNotBlank() } ?: "Erreur inconnue")
         }
     }
 }

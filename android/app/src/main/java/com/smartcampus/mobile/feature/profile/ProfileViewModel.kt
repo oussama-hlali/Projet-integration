@@ -2,8 +2,11 @@ package com.smartcampus.mobile.feature.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.datastore.UserPreferences
 import com.smartcampus.mobile.core.ui.theme.ThemeController
+import com.smartcampus.mobile.core.util.AppStrings
+import com.smartcampus.mobile.core.util.LocalNotifier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,12 +20,14 @@ data class ProfileUiState(
     val language: String = "FR",
     val notificationsEnabled: Boolean = true,
     val loading: Boolean = true,
+    val infoMessage: String? = null,
 )
 
 /** Profil et préférences : toute écriture DataStore passe par ce ViewModel. */
 class ProfileViewModel(
     private val prefs: UserPreferences,
     private val themeController: ThemeController,
+    private val localNotifier: LocalNotifier,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfileUiState())
@@ -70,5 +75,29 @@ class ProfileViewModel(
             prefs.saveNotificationsEnabled(value)
             _state.value = _state.value.copy(notificationsEnabled = value)
         }
+    }
+
+    /** Envoie une notification locale de démonstration. */
+    fun sendTestNotification() {
+        viewModelScope.launch {
+            if (!prefs.notificationsEnabled()) {
+                _state.value = _state.value.copy(
+                    infoMessage = AppStrings.get(R.string.profile_enable_first)
+                )
+                return@launch
+            }
+            localNotifier.notify(
+                AppStrings.get(R.string.app_name),
+                AppStrings.get(R.string.profile_test_notification),
+                "home",
+            )
+            _state.value = _state.value.copy(
+                infoMessage = AppStrings.get(R.string.profile_sent),
+            )
+        }
+    }
+
+    fun consumeInfo() {
+        _state.value = _state.value.copy(infoMessage = null)
     }
 }

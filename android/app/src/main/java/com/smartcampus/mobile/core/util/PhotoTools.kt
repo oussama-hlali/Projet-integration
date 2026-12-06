@@ -42,14 +42,17 @@ class PhotoEncoder(private val context: Context) {
 /** Fichier temporaire partagé avec l'appareil photo via FileProvider. */
 class PhotoFiles(private val context: Context) {
 
-    fun newCameraUri(): Uri {
+    fun newCameraFile(): File {
         val parent = context.getExternalFilesDir(null) ?: context.cacheDir
         val directory = File(parent, "Pictures").apply { mkdirs() }
-        val file = File.createTempFile("campus_photo_", ".jpg", directory)
-        return FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file
-        )
+        return File.createTempFile("campus_photo_", ".jpg", directory)
     }
+
+    fun uriFor(file: File): Uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
+
+    fun newCameraUri(): Uri = uriFor(newCameraFile())
 }

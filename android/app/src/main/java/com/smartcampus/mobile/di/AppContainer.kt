@@ -183,7 +183,7 @@ class AppContainer(private val context: Context) {
     fun cafeteriaViewModelFactory() = object : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return CafeteriaViewModel(smartCampusRepository, prefs) as T
+            return CafeteriaViewModel(smartCampusRepository, prefs, localNotifier) as T
         }
     }
 
@@ -224,7 +224,7 @@ class AppContainer(private val context: Context) {
     fun profileViewModelFactory() = object : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return ProfileViewModel(prefs, themeController) as T
+            return ProfileViewModel(prefs, themeController, localNotifier) as T
         }
     }
 }
