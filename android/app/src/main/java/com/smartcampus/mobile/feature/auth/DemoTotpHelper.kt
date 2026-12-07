@@ -12,7 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.smartcampus.mobile.R
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.AtelierButton
 import com.smartcampus.mobile.core.util.Totp
 import kotlinx.coroutines.delay
 
@@ -64,7 +64,7 @@ fun DemoTotpHelper(
     )
 
     if (onUseCode != null) {
-        Button(
+        AtelierButton(
             onClick = { onUseCode(code) },
             enabled = code.length == 6,
             modifier = Modifier.fillMaxWidth(),

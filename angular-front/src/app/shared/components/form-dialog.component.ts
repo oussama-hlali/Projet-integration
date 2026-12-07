@@ -28,7 +28,14 @@ const FOCUSABLE =
   standalone: true,
   template: `
     @if (open()) {
-      <div class="backdrop" (click)="cancel()">
+      <div class="backdrop">
+        <button
+          type="button"
+          class="backdrop__dismiss"
+          tabindex="-1"
+          aria-label="Close dialog"
+          (click)="cancel()"
+        ></button>
         <div
           #dialog
           class="dialog"
@@ -40,7 +47,6 @@ const FOCUSABLE =
           [attr.aria-describedby]="subtitle() ? subtitleId : null"
           (keydown.escape)="cancel()"
           (keydown.tab)="trapFocus($event)"
-          (click)="$event.stopPropagation()"
         >
           <header class="head">
             <div>
@@ -95,7 +101,18 @@ const FOCUSABLE =
         -webkit-backdrop-filter: blur(6px);
       }
 
+      .backdrop__dismiss {
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        cursor: default;
+      }
+
       .dialog {
+        position: relative;
+        z-index: 1;
         width: min(560px, 94vw);
         max-height: calc(100vh - var(--space-6));
         display: flex;
@@ -116,7 +133,8 @@ const FOCUSABLE =
       }
 
       .dialog:focus {
-        outline: none;
+        outline: 2px solid transparent;
+        outline-offset: 2px;
       }
 
       .head {

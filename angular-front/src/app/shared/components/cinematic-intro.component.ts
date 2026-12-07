@@ -278,7 +278,7 @@ const CHAR_DELAY = 75;
         width: 100%;
         height: 100%;
         overflow: hidden;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: var(--font-family-base);
       }
 
       :host-context([data-theme='light']) {
@@ -594,9 +594,7 @@ const CHAR_DELAY = 75;
         min-height: 2.8rem;
         font-size: clamp(1.3rem, 2.8vw, 2rem);
         font-weight: 700;
-        letter-spacing: 0.22em;
         color: var(--intro-text-primary);
-        text-transform: uppercase;
         white-space: nowrap;
         transition:
           text-shadow 0.7s ease,
@@ -637,10 +635,7 @@ const CHAR_DELAY = 75;
         height: 1.9rem;
         margin-left: 6px;
         border-radius: 2px;
-        background: linear-gradient(180deg, var(--intro-accent), var(--intro-accent-secondary));
-        box-shadow:
-          0 0 12px var(--intro-accent),
-          0 0 24px var(--intro-accent-secondary);
+        background: var(--intro-accent);
         animation: cursor-blink 0.65s ease-in-out infinite;
         transition:
           opacity 0.3s ease,
@@ -665,10 +660,8 @@ const CHAR_DELAY = 75;
 
       .subtitle {
         margin-top: 10px;
-        font-size: 0.72rem;
+        font-size: 0.78rem;
         font-weight: 500;
-        letter-spacing: 0.34em;
-        text-transform: uppercase;
         color: var(--intro-text-muted);
         opacity: 0;
         transform: translateY(10px);

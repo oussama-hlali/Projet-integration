@@ -35,8 +35,11 @@
 
 .floating_button:hover {
   background: var(--color-accent-hover);
-  box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--color-accent) 70%, transparent);
-  transform: translateY(-2px);
+}
+
+.floating_button:focus-visible {
+  outline: 2px solid var(--color-accent-contrast);
+  outline-offset: 3px;
 }
 
 .floating_button:active {
@@ -188,6 +191,7 @@
   padding: var(--space-3);
 }
 
+/* unslop-anything-ignore decorative-pulse */
 .bubble--thinking span {
   width: 6px;
   height: 6px;

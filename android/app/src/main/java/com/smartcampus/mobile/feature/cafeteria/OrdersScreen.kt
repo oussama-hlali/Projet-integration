@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,10 +21,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.ui.components.AtelierCard
+import com.smartcampus.mobile.core.ui.components.AtelierOutlinedButton
+import com.smartcampus.mobile.core.ui.components.CardTitle
 import com.smartcampus.mobile.core.ui.components.ConfirmDialog
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
@@ -37,7 +36,6 @@ import com.smartcampus.mobile.core.ui.components.PremiumBadge
 import com.smartcampus.mobile.core.ui.components.PremiumHeader
 import com.smartcampus.mobile.core.ui.components.SectionTitle
 import com.smartcampus.mobile.core.ui.components.SwipeToDeleteItem
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
 
 @Composable
 fun OrdersScreen(viewModel: OrdersViewModel) {
@@ -62,7 +60,7 @@ fun OrdersScreen(viewModel: OrdersViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             SectionTitle(stringResource(R.string.orders_active_section), modifier = Modifier.weight(1f))
-            OutlinedButton(onClick = viewModel::retry, enabled = !state.loading) {
+            AtelierOutlinedButton(onClick = viewModel::retry, enabled = !state.loading) {
                 Text(
                     if (state.loading) {
                         stringResource(R.string.uimain_ellipsis)
@@ -93,14 +91,7 @@ fun OrdersScreen(viewModel: OrdersViewModel) {
                             onDelete = { pendingCancelId = order.id },
                             deleteLabel = stringResource(R.string.cancel),
                         ) {
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(20.dp),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surface,
-                                ),
-                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                            ) {
+                            AtelierCard(modifier = Modifier.fillMaxWidth()) {
                                 Column(
                                     modifier = Modifier.padding(16.dp),
                                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -110,13 +101,9 @@ fun OrdersScreen(viewModel: OrdersViewModel) {
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
-                                        Text(
-                                            text = order.itemName,
-                                            style = MaterialTheme.typography.titleMedium.copy(
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                            modifier = Modifier.weight(1f),
-                                        )
+                                        Box(modifier = Modifier.weight(1f)) {
+                                            CardTitle(text = order.itemName)
+                                        }
                                         PremiumBadge(text = order.status)
                                     }
                                     PremiumBadge(text = stringResource(R.string.orders_price, order.price))

@@ -41,9 +41,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
-import com.smartcampus.mobile.core.ui.components.GlassCard
+import com.smartcampus.mobile.core.ui.components.AtelierCard
 import com.smartcampus.mobile.core.ui.components.WebBackground
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.AtelierButton
 import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
 import com.smartcampus.mobile.core.ui.theme.WebAccent
 
@@ -68,7 +68,7 @@ fun LoginScreen(
                     .align(Alignment.Center)
                     .fillMaxWidth(),
             ) {
-                GlassCard(
+                AtelierCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(rememberScrollState()),
@@ -157,7 +157,7 @@ fun LoginScreen(
                             )
                         }
 
-                        Button(
+                        AtelierButton(
                             onClick = viewModel::login,
                             enabled = !state.loading,
                             modifier = Modifier.fillMaxWidth(),

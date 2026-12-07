@@ -91,11 +91,7 @@ export type BrandMarkSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
         border-radius: calc(var(--mark-size) * 0.3);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.36),
-          inset 0 -2px 6px rgba(3, 20, 32, 0.22),
-          0 12px 26px -14px rgba(13, 148, 136, 0.85);
-        transition:
-          transform var(--transition-base),
-          box-shadow var(--transition-base);
+          inset 0 -2px 6px rgba(3, 20, 32, 0.22);
       }
 
       .mark__glyph {
@@ -241,11 +237,9 @@ export type BrandMarkSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
       }
 
       .mark:hover .mark__tile {
-        transform: rotate(-4deg) scale(1.06);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.4),
-          inset 0 -2px 6px rgba(3, 20, 32, 0.22),
-          0 16px 32px -14px rgba(13, 148, 136, 0.95);
+          inset 0 -2px 6px rgba(3, 20, 32, 0.22);
       }
 
       @keyframes mark-bob {

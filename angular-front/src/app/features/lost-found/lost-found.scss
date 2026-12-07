@@ -102,11 +102,11 @@
 }
 
 .avatar--tone-4 {
-  background: linear-gradient(135deg, #c2367a, #8f1c56);
+  background: linear-gradient(135deg, #dc2626, #991b1b);
 }
 
 .avatar--tone-5 {
-  background: linear-gradient(135deg, #7c4be0, #532ba6);
+  background: linear-gradient(135deg, #4d7c0f, #365314);
 }
 
 .avatar--tone-6 {
@@ -204,8 +204,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .control {
@@ -376,8 +374,6 @@
   color: var(--color-text-muted);
   font-size: 0.68rem;
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .meta-chip--link {
@@ -402,8 +398,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .post__tagged-label {
@@ -635,7 +629,7 @@
 .button--primary {
   color: var(--color-accent-contrast);
   background: var(--color-accent);
-  box-shadow: 0 8px 20px -12px var(--color-accent);
+  box-shadow: var(--shadow-sm);
 }
 
 .button--primary:hover {

@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,17 +26,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.ui.components.AtelierButton
+import com.smartcampus.mobile.core.ui.components.AtelierCard
+import com.smartcampus.mobile.core.ui.components.AtelierListCard
+import com.smartcampus.mobile.core.ui.components.AtelierOutlinedButton
+import com.smartcampus.mobile.core.ui.components.CardTitle
 import com.smartcampus.mobile.core.ui.components.ConfirmDialog
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
-import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.InfoDialog
 import com.smartcampus.mobile.core.ui.components.LoadingBox
 import com.smartcampus.mobile.core.ui.components.PremiumBadge
 import com.smartcampus.mobile.core.ui.components.PremiumHeader
 import com.smartcampus.mobile.core.ui.components.SectionTitle
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
 
 @Composable
 fun CafeteriaScreen(
@@ -75,7 +74,7 @@ fun CafeteriaScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             SectionTitle(stringResource(R.string.cafeteria_available_menu), modifier = Modifier.weight(1f))
-            OutlinedButton(onClick = viewModel::retry, enabled = !state.loading) {
+            AtelierOutlinedButton(onClick = viewModel::retry, enabled = !state.loading) {
                 Text(
                     if (state.loading) {
                         stringResource(R.string.uimain_ellipsis)
@@ -87,7 +86,7 @@ fun CafeteriaScreen(
         }
 
         state.menu?.let { menu ->
-            GlassCard(modifier = Modifier.fillMaxWidth(), thick = true) {
+            AtelierCard(modifier = Modifier.fillMaxWidth(), thick = true) {
                 Column(
                     modifier = Modifier.padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -143,14 +142,9 @@ fun CafeteriaScreen(
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     items(state.items, key = { it.id }) { item ->
-                        Card(
+                        AtelierListCard(
                             onClick = { pendingItemId = item.id },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(20.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface,
-                            ),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                         ) {
                             Column(
                                 modifier = Modifier.padding(16.dp),
@@ -161,11 +155,9 @@ fun CafeteriaScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                 ) {
-                                    Text(
-                                        text = item.name,
-                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        modifier = Modifier.weight(1f),
-                                    )
+                                    Box(modifier = Modifier.weight(1f)) {
+                                        CardTitle(text = item.name)
+                                    }
                                     PremiumBadge(text = stringResource(R.string.cafeteria_price, item.price))
                                 }
                                 if (item.description.isNotBlank()) {
@@ -184,7 +176,7 @@ fun CafeteriaScreen(
                                             .forEach { PremiumBadge(text = it) }
                                     }
                                 }
-                                Button(
+                                AtelierButton(
                                     onClick = { pendingItemId = item.id },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {

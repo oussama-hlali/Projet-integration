@@ -20,21 +20,13 @@ import { Component, input } from '@angular/core';
         gap: var(--space-1);
         padding: var(--space-4) var(--space-5);
         border-radius: var(--radius-tile);
-        transition:
-          transform var(--transition-base),
-          background-color var(--transition-base);
-      }
-
-      .card:hover {
-        transform: translateY(-3px);
+        transition: background-color var(--transition-base);
       }
 
       .label {
         color: var(--color-text-muted);
-        font-size: 0.68rem;
+        font-size: 0.72rem;
         font-weight: var(--font-weight-semibold);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
       }
 
       .value {

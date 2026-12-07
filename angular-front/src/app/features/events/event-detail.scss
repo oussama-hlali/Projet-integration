@@ -50,7 +50,6 @@
   background: var(--color-accent-soft);
   border-radius: var(--radius-md);
   line-height: 1.1;
-  text-transform: uppercase;
 }
 
 .hero__tile span,
@@ -232,8 +231,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .fact dd {
@@ -273,8 +270,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .organizer__body strong {
@@ -379,8 +374,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .registration__details code {

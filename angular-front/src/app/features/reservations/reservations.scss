@@ -133,8 +133,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 /* ── Bookings ────────────────────────────────────────────── */
@@ -163,7 +161,6 @@
 
 .booking:hover {
   background: color-mix(in srgb, var(--color-surface) 52%, transparent);
-  transform: translateY(-1px);
 }
 
 .booking--muted {
@@ -179,7 +176,6 @@
   background: var(--color-accent-soft);
   border-radius: var(--radius-md);
   line-height: 1.15;
-  text-transform: uppercase;
 }
 
 .booking__date span,
@@ -345,7 +341,7 @@ textarea.control {
 .button--primary {
   color: var(--color-accent-contrast);
   background: var(--color-accent);
-  box-shadow: 0 8px 20px -12px var(--color-accent);
+  box-shadow: var(--shadow-sm);
 }
 
 .button--primary:hover {

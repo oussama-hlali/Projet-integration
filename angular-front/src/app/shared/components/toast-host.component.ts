@@ -71,6 +71,18 @@ const TONE_ICONS: Record<ToastTone, string> = {
         animation: toast-in 220ms var(--ease-out) both;
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .toast {
+          animation: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .toast {
+          animation: none;
+        }
+      }
+
       .toast--success {
         border-left-color: var(--color-success);
       }

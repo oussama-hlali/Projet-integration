@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.AtelierButton
 import androidx.compose.material3.MaterialTheme
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
+import com.smartcampus.mobile.core.ui.components.AtelierOutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
-import com.smartcampus.mobile.core.ui.components.GlassCard
+import com.smartcampus.mobile.core.ui.components.AtelierCard
 import com.smartcampus.mobile.core.ui.components.LoadingBox
 import com.smartcampus.mobile.core.ui.components.PremiumBadge
 import com.smartcampus.mobile.core.ui.components.PremiumHeader
@@ -50,7 +50,7 @@ fun NotificationsScreen(viewModel: NotificationsViewModel) {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Button(
+            AtelierButton(
                 onClick = viewModel::retry,
                 enabled = !state.loading,
                 modifier = Modifier.weight(1f),
@@ -64,7 +64,7 @@ fun NotificationsScreen(viewModel: NotificationsViewModel) {
                 )
             }
 
-            OutlinedButton(
+            AtelierOutlinedButton(
                 onClick = viewModel::markAllRead,
                 enabled = !state.loading && state.unreadCount > 0,
                 modifier = Modifier.weight(1f),
@@ -102,7 +102,7 @@ fun NotificationsScreen(viewModel: NotificationsViewModel) {
                         onDelete = { viewModel.delete(notification.id) },
                         deleteLabel = stringResource(R.string.delete),
                     ) {
-                        GlassCard(modifier = Modifier.fillMaxWidth()) {
+                        AtelierCard(modifier = Modifier.fillMaxWidth()) {
                             Column(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier
@@ -135,7 +135,7 @@ fun NotificationsScreen(viewModel: NotificationsViewModel) {
                                         danger = !notification.read,
                                     )
                                     if (!notification.read) {
-                                        OutlinedButton(
+                                        AtelierOutlinedButton(
                                             onClick = { viewModel.markRead(notification.id) },
                                         ) {
                                             Text(stringResource(R.string.notif_mark_read))

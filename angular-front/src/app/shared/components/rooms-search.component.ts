@@ -149,8 +149,6 @@ import { BadgeVariant, StatusBadgeComponent } from './status-badge.component';
         color: var(--color-text-muted);
         font-size: var(--font-size-xs);
         font-weight: var(--font-weight-semibold);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
       }
 
       .control {
@@ -176,7 +174,8 @@ import { BadgeVariant, StatusBadgeComponent } from './status-badge.component';
         background: var(--color-surface);
         border-color: var(--color-accent);
         box-shadow: 0 0 0 3px var(--color-accent-soft);
-        outline: none;
+        outline: 2px solid transparent;
+        outline-offset: 2px;
       }
 
       .chips {
@@ -233,14 +232,11 @@ import { BadgeVariant, StatusBadgeComponent } from './status-badge.component';
         background: color-mix(in srgb, var(--color-surface) 34%, transparent);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-tile);
-        transition:
-          background-color var(--transition-base),
-          transform var(--transition-base);
+        transition: background-color var(--transition-base);
       }
 
       .room-card:hover {
         background: color-mix(in srgb, var(--color-surface) 52%, transparent);
-        transform: translateY(-2px);
       }
 
       .room-card__head {

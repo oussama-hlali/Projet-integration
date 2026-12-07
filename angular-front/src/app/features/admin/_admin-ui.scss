@@ -78,8 +78,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .control {
@@ -372,14 +370,9 @@
   background: color-mix(in srgb, var(--color-surface) 30%, transparent);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-tile);
-  transition:
-    transform var(--transition-base),
-    border-color var(--transition-base),
-    background-color var(--transition-base);
 }
 
 .quick-card:hover {
-  transform: translateY(-2px);
   background: color-mix(in srgb, var(--color-accent) 8%, transparent);
   border-color: color-mix(in srgb, var(--color-accent) 34%, transparent);
 }

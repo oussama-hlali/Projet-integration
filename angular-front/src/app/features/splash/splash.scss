@@ -173,32 +173,9 @@
   animation: up 0.8s ease-out 0.05s both;
 }
 
-/* "Smart" — shimmer sweep */
+/* "Smart" — solid ink */
 .w1 {
-  background: linear-gradient(90deg,
-      var(--ink) 0%,
-      var(--ink) 25%,
-      var(--accent) 50%,
-      var(--ink) 75%,
-      var(--ink) 100%);
-  background-size: 280% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 4.2s ease-in-out infinite 1.4s;
-}
-
-@keyframes shimmer {
-
-  0%,
-  100% {
-    background-position: 220% center;
-  }
-
-  40%,
-  60% {
-    background-position: -5% center;
-  }
+  color: var(--ink);
 }
 
 /* "Campus" — outlined */
@@ -294,8 +271,6 @@
   font-family: "JetBrains Mono", "Courier New", monospace;
   font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--ink);
   background: var(--canvas);
   border: 1.5px solid var(--ink);
@@ -304,38 +279,10 @@
   animation: up 0.8s ease-out 1.6s both;
 }
 
-.sub-btn .dot {
-  flex-shrink: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: dotPulse 2s ease-in-out infinite;
-}
-
-@keyframes dotPulse {
-
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.4;
-    transform: scale(0.6);
-  }
-}
-
 .sub-btn:hover {
   color: var(--canvas);
   background: var(--ink);
   border-color: var(--ink);
-  transform: translate(-2px, -2px);
-}
-
-.sub-btn:hover .dot {
-  background: var(--accent);
 }
 
 .sub-btn:focus-visible {
@@ -369,7 +316,6 @@
   .year,
   .year em,
   .sub-btn,
-  .sub-btn .dot,
   .gem-wrap,
   .halo,
   .w1 {
