@@ -19,10 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
 import androidx.compose.material3.MaterialTheme
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
-import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,13 +34,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
+import com.smartcampus.mobile.core.ui.components.AtelierButton
+import com.smartcampus.mobile.core.ui.components.AtelierCard
+import com.smartcampus.mobile.core.ui.components.AtelierOutlinedButton
 import com.smartcampus.mobile.core.ui.components.EmptyBox
 import com.smartcampus.mobile.core.ui.components.ErrorBox
-import com.smartcampus.mobile.core.ui.components.GlassCard
 import com.smartcampus.mobile.core.ui.components.LoadingBox
 import com.smartcampus.mobile.core.ui.components.MapLink
 import com.smartcampus.mobile.core.ui.components.PremiumBadge
 import com.smartcampus.mobile.core.ui.components.SectionTitle
+import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
 import com.smartcampus.mobile.feature.camera.CameraCaptureActivity
 import com.smartcampus.mobile.feature.camera.CameraIntents
 
@@ -75,13 +75,13 @@ fun LostFoundScreen(
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState()),
         ) {
-            OutlinedButton(onClick = { viewModel.setStatus(null) }) {
+            AtelierOutlinedButton(onClick = { viewModel.setStatus(null) }) {
                 Text(stringResource(R.string.lostfound_filter_all))
             }
-            OutlinedButton(onClick = { viewModel.setStatus("LOST") }) {
+            AtelierOutlinedButton(onClick = { viewModel.setStatus("LOST") }) {
                 Text(stringResource(R.string.lostfound_filter_lost))
             }
-            OutlinedButton(onClick = { viewModel.setStatus("FOUND") }) {
+            AtelierOutlinedButton(onClick = { viewModel.setStatus("FOUND") }) {
                 Text(stringResource(R.string.lostfound_filter_found))
             }
         }
@@ -94,11 +94,11 @@ fun LostFoundScreen(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        OutlinedButton(onClick = viewModel::applyFilters, modifier = Modifier.fillMaxWidth()) {
+        AtelierOutlinedButton(onClick = viewModel::applyFilters, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.lostfound_apply_filter))
         }
 
-        Button(onClick = viewModel::openForm, modifier = Modifier.fillMaxWidth()) {
+        AtelierButton(onClick = viewModel::openForm, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.lostfound_publish_announcement))
         }
 
@@ -126,7 +126,7 @@ fun LostFoundScreen(
                     val location = item.location.ifBlank {
                         stringResource(R.string.lostfound_location_unknown)
                     }
-                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                    AtelierCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier
@@ -153,7 +153,7 @@ fun LostFoundScreen(
                             if (item.photoData != null) {
                                 PremiumBadge(text = stringResource(R.string.lostfound_photo_attached))
                             }
-                            OutlinedButton(
+                            AtelierOutlinedButton(
                                 onClick = { viewModel.openDetail(item.id) },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -217,13 +217,13 @@ fun LostFoundFormScreen(
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(
+            AtelierOutlinedButton(
                 onClick = { viewModel.onStatusChange("LOST") },
                 modifier = Modifier.weight(1f),
             ) {
                 Text(stringResource(R.string.lostfound_status_lost))
             }
-            OutlinedButton(
+            AtelierOutlinedButton(
                 onClick = { viewModel.onStatusChange("FOUND") },
                 modifier = Modifier.weight(1f),
             ) {
@@ -269,7 +269,7 @@ fun LostFoundFormScreen(
 
         SectionTitle(text = stringResource(R.string.lostfound_photo_section))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(
+            AtelierButton(
                 onClick = {
                     inAppCamera.launch(
                         CameraIntents.explicit(context, cameraSource, state.title.trim())
@@ -279,7 +279,7 @@ fun LostFoundFormScreen(
             ) {
                 Text(stringResource(R.string.lostfound_camera_in_app))
             }
-            OutlinedButton(
+            AtelierOutlinedButton(
                 onClick = {
                     inAppCamera.launch(
                         CameraIntents.implicit(cameraSource, state.title.trim())
@@ -290,7 +290,7 @@ fun LostFoundFormScreen(
                 Text(stringResource(R.string.lostfound_camera_implicit))
             }
         }
-        OutlinedButton(
+        AtelierOutlinedButton(
             onClick = { pickImage.launch("image/*") },
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -299,7 +299,7 @@ fun LostFoundFormScreen(
 
         state.photoData?.let { photo ->
             PhotoPreview(photo)
-            OutlinedButton(
+            AtelierOutlinedButton(
                 onClick = viewModel::removePhoto,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -314,7 +314,7 @@ fun LostFoundFormScreen(
             Text(error, color = MaterialTheme.colorScheme.error)
         }
 
-        Button(
+        AtelierButton(
             onClick = viewModel::publish,
             enabled = !state.loading,
             modifier = Modifier.fillMaxWidth(),
@@ -328,7 +328,7 @@ fun LostFoundFormScreen(
             )
         }
 
-        OutlinedButton(
+        AtelierOutlinedButton(
             onClick = {
                 viewModel.consumeCameraUri()
                 onBack()
@@ -374,7 +374,7 @@ fun LostFoundDetailScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                    AtelierCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier
@@ -405,7 +405,7 @@ fun LostFoundDetailScreen(
                     }
 
                     if (item.status != "CLAIMED") {
-                        Button(onClick = viewModel::claim, modifier = Modifier.fillMaxWidth()) {
+                        AtelierButton(onClick = viewModel::claim, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.lostfound_claim))
                         }
                     }
@@ -415,7 +415,7 @@ fun LostFoundDetailScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+        AtelierOutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.back))
         }
     }

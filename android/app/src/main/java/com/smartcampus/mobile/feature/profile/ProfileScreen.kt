@@ -27,8 +27,9 @@ import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.ui.components.InfoDialog
 import com.smartcampus.mobile.core.ui.components.LoadingBox
 import com.smartcampus.mobile.core.ui.components.SectionTitle
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
+import com.smartcampus.mobile.core.ui.components.AtelierButton
+import com.smartcampus.mobile.core.ui.components.AtelierOutlinedButton
+import com.smartcampus.mobile.core.ui.components.CardTitle
 
 @Composable
 fun ProfileScreen(
@@ -45,7 +46,7 @@ fun ProfileScreen(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(stringResource(R.string.profile_title), style = MaterialTheme.typography.titleLarge)
+        CardTitle(text = stringResource(R.string.profile_title))
 
         if (state.loading) {
             LoadingBox(stringResource(R.string.uimain_loading_profile))
@@ -61,13 +62,13 @@ fun ProfileScreen(
 
             SectionTitle(stringResource(R.string.profile_theme))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { viewModel.setTheme("SYSTEM") }) {
+                AtelierOutlinedButton(onClick = { viewModel.setTheme("SYSTEM") }) {
                     Text(stringResource(R.string.profile_theme_system))
                 }
-                OutlinedButton(onClick = { viewModel.setTheme("LIGHT") }) {
+                AtelierOutlinedButton(onClick = { viewModel.setTheme("LIGHT") }) {
                     Text(stringResource(R.string.profile_theme_light))
                 }
-                OutlinedButton(onClick = { viewModel.setTheme("DARK") }) {
+                AtelierOutlinedButton(onClick = { viewModel.setTheme("DARK") }) {
                     Text(stringResource(R.string.profile_theme_dark))
                 }
             }
@@ -81,10 +82,10 @@ fun ProfileScreen(
 
             SectionTitle(stringResource(R.string.profile_language))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { viewModel.setLanguage("FR") }) {
+                AtelierOutlinedButton(onClick = { viewModel.setLanguage("FR") }) {
                     Text(stringResource(R.string.profile_language_fr))
                 }
-                OutlinedButton(onClick = { viewModel.setLanguage("EN") }) {
+                AtelierOutlinedButton(onClick = { viewModel.setLanguage("EN") }) {
                     Text(stringResource(R.string.profile_language_en))
                 }
             }
@@ -97,7 +98,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(4.dp))
 
             SectionTitle(stringResource(R.string.uimain_notifications))
-            OutlinedButton(
+            AtelierOutlinedButton(
                 onClick = {
                     if (state.notificationsEnabled) {
                         viewModel.setNotificationsEnabled(false)
@@ -127,14 +128,14 @@ fun ProfileScreen(
 
             Spacer(Modifier.height(4.dp))
 
-            Button(
+            AtelierButton(
                 onClick = viewModel::sendTestNotification,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.profile_send_test))
             }
 
-            OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+            AtelierOutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.back))
             }
         }

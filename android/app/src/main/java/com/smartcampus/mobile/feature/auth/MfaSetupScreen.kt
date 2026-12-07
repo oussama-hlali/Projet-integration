@@ -17,8 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
-import com.smartcampus.mobile.core.ui.components.GlassCard
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.AtelierCard
+import com.smartcampus.mobile.core.ui.components.AtelierButton
 import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
 
 @Composable
@@ -35,7 +35,7 @@ fun MfaSetupScreen(viewModel: AuthViewModel) {
             .padding(16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        GlassCard(modifier = Modifier.fillMaxWidth()) {
+        AtelierCard(modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -64,7 +64,7 @@ fun MfaSetupScreen(viewModel: AuthViewModel) {
                     Text(state.error ?: "", color = MaterialTheme.colorScheme.error)
                 }
 
-                Button(
+                AtelierButton(
                     onClick = viewModel::goToVerify,
                     modifier = Modifier.fillMaxWidth()
                 ) {

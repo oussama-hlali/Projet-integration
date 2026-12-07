@@ -53,8 +53,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
 import com.smartcampus.mobile.SmartCampusApp
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
+import com.smartcampus.mobile.core.ui.components.AtelierButton
+import com.smartcampus.mobile.core.ui.components.AtelierOutlinedButton
 import com.smartcampus.mobile.core.ui.theme.SmartCampusTheme
 import com.smartcampus.mobile.core.util.AppStrings
 import com.smartcampus.mobile.core.util.PhotoFiles
@@ -229,7 +229,7 @@ private fun CameraScreen(
                             stringResource(R.string.camera_permission_needed),
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        Button(onClick = { askPermission.launch(Manifest.permission.CAMERA) }) {
+                        AtelierButton(onClick = { askPermission.launch(Manifest.permission.CAMERA) }) {
                             Text(stringResource(R.string.camera_allow))
                         }
                     }
@@ -240,9 +240,9 @@ private fun CameraScreen(
                 Text(text = it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
 
-            Button(
+            AtelierButton(
                 onClick = {
-                    val capture = imageCapture ?: return@Button
+                    val capture = imageCapture ?: return@AtelierButton
                     busy = true
                     val options = ImageCapture.OutputFileOptions.Builder(photoFile).build()
                     capture.takePicture(
@@ -270,7 +270,7 @@ private fun CameraScreen(
                 )
             }
 
-            OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
+            AtelierOutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.camera_back_without))
             }
         }
