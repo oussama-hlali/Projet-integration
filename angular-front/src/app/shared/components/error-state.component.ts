@@ -56,7 +56,7 @@ import { Component, input, output } from '@angular/core';
   ],
 })
 export class ErrorStateComponent {
-  title = input('Something went wrong');
+  title = input('Couldn’t load this content');
   message = input<string>();
   retryable = input(false);
   retryLabel = input('Try again');

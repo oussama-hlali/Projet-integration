@@ -184,6 +184,56 @@ fun AddAction(contentDescription: String, onClick: () -> Unit) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Content cards                                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Atelier content card: paper surface, hairline seam, very low soft shadow.
+ * Body surface for detail / summary screens that are not list rows.
+ */
+@Composable
+fun AtelierCard(
+    modifier: Modifier = Modifier,
+    thick: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(24.dp),
+        color = if (thick) colors.surfaceContainer else colors.surface,
+        contentColor = colors.onSurface,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        shadowElevation = if (thick) 3.dp else 1.dp,
+        tonalElevation = 0.dp,
+    ) {
+        content()
+    }
+}
+
+/** Primary pill action — the Atelier confident jade button. */
+@Composable
+fun AtelierButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable RowScope.() -> Unit,
+) {
+    WebButton(onClick = onClick, modifier = modifier, enabled = enabled, content = content)
+}
+
+/** Quiet pill action — hairline seam on paper, ink text, no elevation. */
+@Composable
+fun AtelierOutlinedButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable RowScope.() -> Unit,
+) {
+    WebOutlinedButton(onClick = onClick, modifier = modifier, enabled = enabled, content = content)
+}
+
+/* ------------------------------------------------------------------ */
 /*  Search                                                              */
 /* ------------------------------------------------------------------ */
 

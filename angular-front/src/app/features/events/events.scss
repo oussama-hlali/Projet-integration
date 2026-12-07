@@ -23,7 +23,7 @@
   content: '';
   pointer-events: none;
   background:
-    radial-gradient(60% 130% at 8% 0%, rgba(224, 69, 141, 0.24), transparent 62%),
+    radial-gradient(60% 130% at 8% 0%, rgba(45, 212, 191, 0.24), transparent 62%),
     radial-gradient(55% 130% at 94% 110%, rgba(56, 189, 248, 0.2), transparent 66%);
 }
 
@@ -45,17 +45,13 @@
   color: var(--color-text-muted);
   font-size: 0.68rem;
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .eyebrow__dot {
   width: 8px;
   height: 8px;
-  background: #e0458d;
+  background: var(--color-accent);
   border-radius: var(--radius-full);
-  box-shadow: 0 0 0 0 rgba(224, 69, 141, 0.5);
-  animation: live-pulse 2.4s ease-out infinite;
 }
 
 .hero h1 {
@@ -100,8 +96,6 @@
   color: var(--color-text-muted);
   font-size: 0.62rem;
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .hero__stats dd {
@@ -176,7 +170,6 @@
 .pick:hover {
   border-color: color-mix(in srgb, var(--color-accent) 26%, var(--color-border));
   box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
 }
 
 .pick--followed {
@@ -230,7 +223,6 @@
   font-size: 0.68rem;
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .for-you__empty {
@@ -277,7 +269,6 @@
 .interest-btn:hover {
   color: var(--color-accent);
   border-color: var(--color-border-strong);
-  transform: scale(1.06);
 }
 
 .interest-btn--on {
@@ -327,7 +318,6 @@
 }
 
 .next-up:hover {
-  transform: translateY(-2px);
   text-decoration: none;
 }
 
@@ -348,7 +338,6 @@
   background: var(--color-accent-soft);
   border-radius: var(--radius-md);
   line-height: 1.1;
-  text-transform: uppercase;
 }
 
 .next-up__tile span {
@@ -374,8 +363,6 @@
   color: var(--color-accent-text);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .next-up__title {
@@ -492,8 +479,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .control {
@@ -549,10 +534,6 @@
     background-color var(--transition-base);
 }
 
-.event-card:hover {
-  transform: translateY(-3px);
-}
-
 .event-card--followed {
   box-shadow:
     var(--glass-shadow),
@@ -583,7 +564,6 @@
   background: var(--color-accent-soft);
   border-radius: var(--radius-md);
   line-height: 1.1;
-  text-transform: uppercase;
 }
 
 .date-tile span,
@@ -654,8 +634,6 @@
   color: var(--color-text-muted);
   font-size: 0.62rem;
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .meta__value {
@@ -769,15 +747,6 @@
   }
 }
 
-@keyframes live-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(224, 69, 141, 0.5);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 9px rgba(224, 69, 141, 0);
-  }
-}
 
 @media (max-width: 860px) {
   .hero {
@@ -809,8 +778,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero,
-  .pick,
-  .eyebrow__dot {
+  .pick {
     animation: none;
   }
 

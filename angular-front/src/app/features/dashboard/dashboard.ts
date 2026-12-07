@@ -5,6 +5,8 @@ import { RouterLink } from '@angular/router';
 import { AnnouncementService } from '../../core/services/announcement.service';
 import { AuthService } from '../../core/services/auth.service';
 import { CampusEventService } from '../../core/services/campus-event.service';
+import { RoomService } from '../../core/services/room.service';
+import { ROOM_STATUS_LABELS, RoomStatus } from '../../core/models/room.model';
 import {
   BadgeVariant,
   BrandMarkComponent,
@@ -14,21 +16,6 @@ import {
   StatCardComponent,
   StatusBadgeComponent,
 } from '../../shared/components';
-
-interface ScheduleItem {
-  time: string;
-  title: string;
-  room: string;
-}
-
-type RoomStatus = 'AVAILABLE' | 'OCCUPIED' | 'RESERVED';
-
-interface RoomHighlight {
-  name: string;
-  building: string;
-  capacity: number;
-  status: RoomStatus;
-}
 
 interface ServiceLink {
   label: string;
@@ -95,19 +82,6 @@ interface ServiceLink {
 
       <div class="grid">
         <article class="panel glass glass--thick">
-          <h2>Today's schedule</h2>
-          @for (item of schedule; track item.time) {
-            <div class="row">
-              <strong class="row__time">{{ item.time }}</strong>
-              <span class="row__title">{{ item.title }}</span>
-              <small class="row__meta">{{ item.room }}</small>
-            </div>
-          } @empty {
-            <app-empty-state title="No classes today" />
-          }
-        </article>
-
-        <article class="panel glass glass--thick">
           <h2>Upcoming events</h2>
           @for (event of upcomingEvents(); track event.id) {
             <div class="row">
@@ -140,12 +114,17 @@ interface ServiceLink {
 
         <article class="panel glass glass--thick">
           <h2>Room highlights</h2>
-          @for (room of rooms; track room.name) {
+          @for (room of roomHighlights(); track room.id) {
             <div class="row">
               <strong class="row__time">{{ room.name }}</strong>
               <span class="row__title">{{ room.building }} · {{ room.capacity }} seats</span>
-              <app-status-badge [label]="room.status" [variant]="roomVariant(room.status)" />
+              <app-status-badge
+                [label]="roomStatusLabels[room.status]"
+                [variant]="roomVariant(room.status)"
+              />
             </div>
+          } @empty {
+            <app-empty-state title="No rooms to show" />
           }
           <a class="link" routerLink="/rooms">See all rooms</a>
         </article>
@@ -188,16 +167,12 @@ interface ServiceLink {
       color: var(--color-text-muted);
       font-size: 0.68rem;
       font-weight: var(--font-weight-semibold);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
     }
     .eyebrow__dot {
       width: 8px;
       height: 8px;
       background: #14b8a6;
       border-radius: var(--radius-full);
-      box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.5);
-      animation: live-pulse 2.4s ease-out infinite;
     }
     .hero h1 {
       margin: 6px 0 4px;
@@ -225,7 +200,7 @@ interface ServiceLink {
       text-decoration: none;
       background: linear-gradient(145deg, #14b8a6, #0e6ba8);
       border-radius: var(--radius-full);
-      box-shadow: 0 14px 26px -16px rgba(13, 148, 136, 0.95);
+      box-shadow: var(--shadow-sm);
       transition:
         transform var(--transition-base),
         box-shadow var(--transition-base);
@@ -233,8 +208,7 @@ interface ServiceLink {
     .hero__cta:hover {
       color: #ffffff;
       text-decoration: none;
-      transform: translateY(-2px);
-      box-shadow: 0 18px 30px -16px rgba(13, 148, 136, 1);
+      box-shadow: var(--shadow-md);
     }
     .hero__cta:active {
       transform: translateY(0) scale(0.98);
@@ -288,7 +262,6 @@ interface ServiceLink {
     }
     .service:hover {
       text-decoration: none;
-      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
     }
     .service:active {
@@ -331,15 +304,6 @@ interface ServiceLink {
         transform: none;
       }
     }
-    @keyframes live-pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.5);
-      }
-      70%,
-      100% {
-        box-shadow: 0 0 0 9px rgba(20, 184, 166, 0);
-      }
-    }
     @media (max-width: 720px) {
       .hero {
         display: grid;
@@ -364,8 +328,7 @@ interface ServiceLink {
     }
     @media (prefers-reduced-motion: reduce) {
       .hero,
-      .service,
-      .eyebrow__dot {
+      .service {
         animation: none;
       }
       .hero__cta,
@@ -390,12 +353,7 @@ interface ServiceLink {
       gap: var(--space-3);
       padding: var(--space-5);
       border-radius: var(--radius-card);
-      transition:
-        transform var(--transition-base),
-        background-color var(--transition-base);
-    }
-    .panel:hover {
-      transform: translateY(-2px);
+      transition: background-color var(--transition-base);
     }
     h2 {
       margin: 0;
@@ -441,9 +399,12 @@ interface ServiceLink {
 export class Dashboard {
   private readonly eventService = inject(CampusEventService);
   private readonly announcementService = inject(AnnouncementService);
+  private readonly roomService = inject(RoomService);
   private readonly auth = inject(AuthService);
 
   readonly today = new Date();
+
+  readonly roomStatusLabels = ROOM_STATUS_LABELS;
 
   readonly firstName = computed(
     () => this.auth.currentUser()?.fullName.trim().split(/\s+/)[0] ?? 'there',
@@ -486,22 +447,20 @@ export class Dashboard {
     requireSync: true,
   });
 
-  readonly schedule: ScheduleItem[] = [
-    { time: '08:30', title: 'Architecture SOA', room: 'Salle 12' },
-    { time: '10:15', title: 'Développement mobile', room: 'Labo info 2' },
-    { time: '14:00', title: 'Méthodologies agiles', room: 'Amphi A' },
-  ];
-
-  readonly rooms: RoomHighlight[] = [
-    { name: 'Salle 12', building: 'Bloc A', capacity: 40, status: 'AVAILABLE' },
-    { name: 'Labo info 2', building: 'Bloc B', capacity: 25, status: 'OCCUPIED' },
-    { name: 'Amphi A', building: 'Bloc C', capacity: 200, status: 'RESERVED' },
-  ];
-
   readonly upcomingEvents = computed(() =>
     this.events()
       .filter((event) => event.date >= new Date())
       .sort((a, b) => a.date.getTime() - b.date.getTime())
+      .slice(0, 3),
+  );
+
+  readonly roomHighlights = computed(() =>
+    [...this.roomService.rooms()]
+      .sort(
+        (a, b) =>
+          Number(a.status !== 'AVAILABLE') - Number(b.status !== 'AVAILABLE') ||
+          a.name.localeCompare(b.name),
+      )
       .slice(0, 3),
   );
 
@@ -523,17 +482,17 @@ export class Dashboard {
       value: this.announcements().filter((a) => a.pinned).length,
       hint: 'Important notices',
     },
-    { label: 'Classes today', value: this.schedule.length, hint: 'On your schedule' },
     {
       label: 'Free rooms',
-      value: this.rooms.filter((r) => r.status === 'AVAILABLE').length,
+      value: this.roomService.rooms().filter((r) => r.status === 'AVAILABLE').length,
       hint: 'Available now',
     },
   ]);
 
   roomVariant(status: RoomStatus): BadgeVariant {
     if (status === 'AVAILABLE') return 'success';
-    if (status === 'OCCUPIED') return 'danger';
-    return 'warning';
+    if (status === 'OCCUPIED') return 'warning';
+    if (status === 'RESERVED') return 'info';
+    return 'danger';
   }
 }

@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import com.smartcampus.mobile.core.ui.components.WebButton as Button
+import com.smartcampus.mobile.core.ui.components.AtelierButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,12 +15,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smartcampus.mobile.R
-import com.smartcampus.mobile.core.ui.components.WebOutlinedButton as OutlinedButton
+import com.smartcampus.mobile.core.ui.components.AtelierOutlinedButton
 import com.smartcampus.mobile.core.ui.components.WebOutlinedTextField as OutlinedTextField
+import com.smartcampus.mobile.core.ui.components.CardTitle
 
 @Composable
 fun EventFormScreen(
@@ -43,15 +43,14 @@ fun EventFormScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+        AtelierOutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.back))
         }
 
-        Text(
+        CardTitle(
             text = stringResource(
                 if (state.isEdit) R.string.event_edit_title else R.string.event_new,
             ),
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
         )
 
         OutlinedTextField(
@@ -124,7 +123,7 @@ fun EventFormScreen(
             Text(state.message ?: "")
         }
 
-        Button(
+        AtelierButton(
             onClick = viewModel::save,
             enabled = !state.loading,
             modifier = Modifier.fillMaxWidth(),

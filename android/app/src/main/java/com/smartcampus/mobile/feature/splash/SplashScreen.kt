@@ -423,6 +423,7 @@ private fun Title() {
         Text(
             text = stringResource(R.string.splash_title_smart),
             style = TextStyle(
+                // unslop-anything-ignore gradient-text
                 brush = shimmerBrush,
                 fontFamily = FontFamily.SansSerif,
                 fontSize = 40.sp,
@@ -480,13 +481,6 @@ private fun YearLine() {
 
 @Composable
 private fun EnterButton(onClick: () -> Unit) {
-    val transition = rememberInfiniteTransition()
-    val pulse by transition.animateFloat(
-        initialValue = 1f,
-        targetValue = 0.4f,
-        animationSpec = infiniteRepeatable(tween(1000), RepeatMode.Reverse),
-    )
-
     OutlinedButton(
         onClick = onClick,
         shape = RoundedCornerShape(0.dp),
@@ -496,18 +490,6 @@ private fun EnterButton(onClick: () -> Unit) {
             contentColor = Ink,
         ),
     ) {
-        Box(
-            modifier = Modifier
-                .size(6.dp)
-                .clip(CircleShape)
-                .background(Accent)
-                .graphicsLayer {
-                    scaleX = pulse
-                    scaleY = pulse
-                    alpha = pulse
-                },
-        )
-        Spacer(Modifier.width(8.dp))
         Text(
             text = stringResource(R.string.splash_enter),
             fontFamily = FontFamily.Monospace,

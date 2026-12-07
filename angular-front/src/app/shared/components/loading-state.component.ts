@@ -47,6 +47,18 @@ import { Component, computed, input } from '@angular/core';
         animation: spin 720ms linear infinite;
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation: none;
+        }
+      }
+
       .spinner__label {
         font-size: var(--font-size-sm);
       }

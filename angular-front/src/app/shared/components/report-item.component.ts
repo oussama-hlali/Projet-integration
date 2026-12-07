@@ -274,7 +274,8 @@ export interface TagPerson {
         background: var(--color-surface);
         border-color: var(--color-accent);
         box-shadow: 0 0 0 3px var(--color-accent-soft);
-        outline: none;
+        outline: 2px solid transparent;
+        outline-offset: 2px;
       }
 
       textarea.control {
@@ -310,8 +311,6 @@ export interface TagPerson {
         color: var(--color-text-muted);
         font-size: var(--font-size-xs);
         font-weight: var(--font-weight-semibold);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
       }
 
       .tag-toggle {
@@ -465,7 +464,7 @@ export interface TagPerson {
       .button--primary {
         color: var(--color-accent-contrast);
         background: var(--color-accent);
-        box-shadow: 0 8px 20px -12px var(--color-accent);
+        box-shadow: var(--shadow-sm);
       }
 
       .button--primary:hover {

@@ -32,8 +32,8 @@ export class KpiChartComponent {
     this.items().reduce((sum, item) => sum + item.value, 0),
   );
 
-  protected width(value: number): number {
-    return Math.round((value / this.max()) * 100);
+  protected ratio(value: number): number {
+    return this.max() > 0 ? value / this.max() : 0;
   }
 
   protected variant(item: KpiChartItem): BadgeVariant {

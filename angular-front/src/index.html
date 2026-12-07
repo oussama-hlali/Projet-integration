@@ -126,8 +126,6 @@
     #boot-gem {
       display: block;
       overflow: visible;
-      filter: drop-shadow(0 0 18px hsl(178, 75%, 46%))
-        drop-shadow(0 0 42px hsla(178, 75%, 38%, 0.38));
     }
 
     .boot-halo {
@@ -188,22 +186,7 @@
     }
 
     #boot-title .w1 {
-      background: linear-gradient(90deg,
-          var(--ink) 0%,
-          var(--ink) 25%,
-          var(--accent) 50%,
-          var(--ink) 75%,
-          var(--ink) 100%);
-      background-size: 280% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: boot-shimmer 4.2s ease-in-out infinite 1.4s;
-    }
-
-    @keyframes boot-shimmer {
-      0%, 100% { background-position: 220% center; }
-      40%, 60% { background-position: -5% center; }
+      color: var(--ink);
     }
 
     #boot-title .w2 {
@@ -293,33 +276,11 @@
       font-family: "JetBrains Mono", "Courier New", monospace;
       font-size: 0.62rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--ink);
       background: var(--canvas);
       border: 1.5px solid var(--ink);
       cursor: none;
       animation: boot-up 0.8s ease-out 1.6s both;
-    }
-
-    #boot-enter .dot {
-      flex-shrink: 0;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: boot-dot 2s ease-in-out infinite;
-    }
-
-    @keyframes boot-dot {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.4;
-        transform: scale(0.6);
-      }
     }
 
     @media (max-width: 480px) {
@@ -336,7 +297,6 @@
       #boot-year,
       #boot-year em,
       #boot-enter,
-      #boot-enter .dot,
       #boot-title .w1,
       .boot-pt {
         animation: none;
@@ -373,7 +333,7 @@
           <p id="boot-year"><em>◆</em>&thinsp;2026</p>
         </div>
 
-        <span id="boot-enter"><span class="dot"></span>enter</span>
+        <span id="boot-enter">enter</span>
       </main>
 
       <div id="boot-parts" aria-hidden="true">

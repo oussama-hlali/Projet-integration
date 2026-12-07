@@ -234,6 +234,7 @@ fun PremiumBadge(
         if (tone != BadgeTone.Neutral) {
             Box(
                 Modifier
+                    // unslop-anything-ignore status-dot
                     .size(6.dp)
                     .clip(CircleShape)
                     .background(content),
@@ -386,15 +387,4 @@ fun SectionTitle(
         }
         action?.invoke()
     }
-}
-
-/** Kept for compatibility. */
-@Composable
-fun AccentGlow(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .size(8.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
-    )
 }
