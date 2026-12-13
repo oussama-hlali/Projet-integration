@@ -178,6 +178,10 @@ import { BadgeVariant, StatusBadgeComponent } from './status-badge.component';
         outline-offset: 2px;
       }
 
+      .control:focus-visible {
+        outline-color: var(--color-accent);
+      }
+
       .chips {
         display: flex;
         flex-wrap: wrap;

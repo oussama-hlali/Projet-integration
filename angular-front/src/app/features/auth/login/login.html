@@ -26,10 +26,12 @@
             formControlName="email"
             autocomplete="username"
             [class.login__input--invalid]="isInvalid('email')"
+            [attr.aria-invalid]="isInvalid('email')"
+            [attr.aria-describedby]="isInvalid('email') ? 'login-email-error' : null"
             placeholder="you@campus.tn"
           />
           @if (isInvalid('email')) {
-            <p class="login__field-error">
+            <p class="login__field-error" id="login-email-error">
               @if (form.controls.email.hasError('required')) {
                 Email is required.
               } @else {
@@ -48,10 +50,12 @@
             formControlName="password"
             autocomplete="current-password"
             [class.login__input--invalid]="isInvalid('password')"
+            [attr.aria-invalid]="isInvalid('password')"
+            [attr.aria-describedby]="isInvalid('password') ? 'login-password-error' : null"
             placeholder="••••••••"
           />
           @if (isInvalid('password')) {
-            <p class="login__field-error">
+            <p class="login__field-error" id="login-password-error">
               @if (form.controls.password.hasError('required')) {
                 Password is required.
               } @else {

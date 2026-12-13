@@ -31,9 +31,11 @@
               class="control"
               formControlName="fullName"
               [class.control--invalid]="isProfileInvalid('fullName')"
+              [attr.aria-invalid]="isProfileInvalid('fullName')"
+              [attr.aria-describedby]="isProfileInvalid('fullName') ? 'profile-name-error' : null"
             />
             @if (isProfileInvalid('fullName')) {
-              <p class="field-error">Name is required.</p>
+              <p class="field-error" id="profile-name-error">Name is required.</p>
             }
           </div>
 
@@ -45,9 +47,11 @@
               type="email"
               formControlName="email"
               [class.control--invalid]="isProfileInvalid('email')"
+              [attr.aria-invalid]="isProfileInvalid('email')"
+              [attr.aria-describedby]="isProfileInvalid('email') ? 'profile-email-error' : null"
             />
             @if (isProfileInvalid('email')) {
-              <p class="field-error">Enter a valid email.</p>
+              <p class="field-error" id="profile-email-error">Enter a valid email.</p>
             }
           </div>
 

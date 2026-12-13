@@ -115,6 +115,7 @@
                       <button
                         type="button"
                         class="button button--small"
+                        [attr.aria-label]="'Edit room ' + room.name"
                         (click)="startEdit(room)"
                       >
                         Edit
@@ -122,6 +123,7 @@
                       <button
                         type="button"
                         class="button button--small button--danger"
+                        [attr.aria-label]="'Delete room ' + room.name"
                         (click)="requestDelete(room)"
                       >
                         Delete
@@ -153,27 +155,33 @@
   >
     <form class="admin-form" [id]="formId" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="form-grid">
-        <label class="form-field">
-          <span class="field__label">Name</span>
+        <div class="form-field">
+          <label class="field__label" for="room-name">Name</label>
           <input
+            id="room-name"
             class="control"
             type="text"
             formControlName="name"
             autofocus
             [class.control--invalid]="isInvalid('name')"
+            [attr.aria-invalid]="isInvalid('name')"
+            [attr.aria-describedby]="isInvalid('name') ? 'room-name-error' : null"
             placeholder="Salle 204"
           />
           @if (isInvalid('name')) {
-            <p class="field-error">A room name is required.</p>
+            <p class="field-error" id="room-name-error">A room name is required.</p>
           }
-        </label>
+        </div>
 
-        <label class="form-field">
-          <span class="field__label">Building</span>
+        <div class="form-field">
+          <label class="field__label" for="room-building">Building</label>
           <select
+            id="room-building"
             class="control"
             formControlName="buildingId"
             [class.control--invalid]="isInvalid('buildingId')"
+            [attr.aria-invalid]="isInvalid('buildingId')"
+            [attr.aria-describedby]="isInvalid('buildingId') ? 'room-building-error' : null"
           >
             <option value="">Choose a building</option>
             @for (building of buildings(); track building.id) {
@@ -181,24 +189,31 @@
             }
           </select>
           @if (isInvalid('buildingId')) {
-            <p class="field-error">Pick the building this room belongs to.</p>
+            <p class="field-error" id="room-building-error">
+              Pick the building this room belongs to.
+            </p>
           }
-        </label>
+        </div>
 
-        <label class="form-field">
-          <span class="field__label">Capacity</span>
+        <div class="form-field">
+          <label class="field__label" for="room-capacity">Capacity</label>
           <input
+            id="room-capacity"
             class="control"
             type="number"
             min="1"
             max="1000"
             formControlName="capacity"
             [class.control--invalid]="isInvalid('capacity')"
+            [attr.aria-invalid]="isInvalid('capacity')"
+            [attr.aria-describedby]="isInvalid('capacity') ? 'room-capacity-error' : null"
           />
           @if (isInvalid('capacity')) {
-            <p class="field-error">Capacity must be between 1 and 1000.</p>
+            <p class="field-error" id="room-capacity-error">
+              Capacity must be between 1 and 1000.
+            </p>
           }
-        </label>
+        </div>
 
         <label class="form-field">
           <span class="field__label">Status</span>

@@ -25,10 +25,19 @@ describe('CampusEventService', () => {
   });
 
   it('keeps both past and upcoming events in the demo data', () => {
-    const now = new Date();
+    // Freeze the clock inside the seeded window so this assertion does not rot
+    // once real time moves past the last demo event (2026-12-10).
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-11-15T12:00:00'));
 
-    expect(events.some((event) => event.date.getTime() < now.getTime())).toBeTrue();
-    expect(events.some((event) => event.date.getTime() > now.getTime())).toBeTrue();
+    try {
+      const now = Date.now();
+
+      expect(events.some((event) => event.date.getTime() < now)).toBeTrue();
+      expect(events.some((event) => event.date.getTime() > now)).toBeTrue();
+    } finally {
+      jasmine.clock().uninstall();
+    }
   });
 
   it('finds an event by id', () => {

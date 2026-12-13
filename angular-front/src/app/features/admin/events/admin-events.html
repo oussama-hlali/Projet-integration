@@ -123,6 +123,7 @@
                       <button
                         type="button"
                         class="button button--small"
+                        [attr.aria-label]="'Edit event ' + event.title"
                         (click)="startEdit(event)"
                       >
                         Edit
@@ -130,6 +131,7 @@
                       <button
                         type="button"
                         class="button button--small button--danger"
+                        [attr.aria-label]="'Delete event ' + event.title"
                         (click)="requestDelete(event)"
                       >
                         Delete
@@ -161,47 +163,58 @@
   >
     <form class="admin-form" [id]="formId" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="form-grid">
-        <label class="form-field form-field--full">
-          <span class="field__label">Title</span>
+        <div class="form-field form-field--full">
+          <label class="field__label" for="event-title">Title</label>
           <input
+            id="event-title"
             class="control"
             type="text"
             formControlName="title"
             autofocus
             [class.control--invalid]="isInvalid('title')"
+            [attr.aria-invalid]="isInvalid('title')"
+            [attr.aria-describedby]="isInvalid('title') ? 'event-title-error' : null"
             placeholder="Forum des stages"
           />
           @if (isInvalid('title')) {
-            <p class="field-error">An event title is required.</p>
+            <p class="field-error" id="event-title-error">An event title is required.</p>
           }
-        </label>
+        </div>
 
-        <label class="form-field form-field--full">
-          <span class="field__label">Description</span>
+        <div class="form-field form-field--full">
+          <label class="field__label" for="event-description">Description</label>
           <textarea
+            id="event-description"
             class="control"
             rows="3"
             formControlName="description"
             [class.control--invalid]="isInvalid('description')"
+            [attr.aria-invalid]="isInvalid('description')"
+            [attr.aria-describedby]="isInvalid('description') ? 'event-description-error' : null"
             placeholder="What should students expect?"
           ></textarea>
           @if (isInvalid('description')) {
-            <p class="field-error">A short description is required.</p>
+            <p class="field-error" id="event-description-error">
+              A short description is required.
+            </p>
           }
-        </label>
+        </div>
 
-        <label class="form-field">
-          <span class="field__label">Date</span>
+        <div class="form-field">
+          <label class="field__label" for="event-date">Date</label>
           <input
+            id="event-date"
             class="control"
             type="date"
             formControlName="date"
             [class.control--invalid]="isInvalid('date')"
+            [attr.aria-invalid]="isInvalid('date')"
+            [attr.aria-describedby]="isInvalid('date') ? 'event-date-error' : null"
           />
           @if (isInvalid('date')) {
-            <p class="field-error">Pick a date.</p>
+            <p class="field-error" id="event-date-error">Pick a date.</p>
           }
-        </label>
+        </div>
 
         <label class="form-field">
           <span class="field__label">Category</span>
@@ -212,62 +225,80 @@
           </select>
         </label>
 
-        <label class="form-field">
-          <span class="field__label">Start</span>
+        <div class="form-field">
+          <label class="field__label" for="event-start">Start</label>
           <input
+            id="event-start"
             class="control"
             type="time"
             formControlName="startTime"
             [class.control--invalid]="isInvalid('startTime')"
+            [attr.aria-invalid]="isInvalid('startTime')"
+            [attr.aria-describedby]="isInvalid('startTime') ? 'event-start-error' : null"
           />
           @if (isInvalid('startTime')) {
-            <p class="field-error">A start time is required.</p>
+            <p class="field-error" id="event-start-error">A start time is required.</p>
           }
-        </label>
+        </div>
 
-        <label class="form-field">
-          <span class="field__label">End</span>
+        <div class="form-field">
+          <label class="field__label" for="event-end">End</label>
           <input
+            id="event-end"
             class="control"
             type="time"
             formControlName="endTime"
             [class.control--invalid]="isInvalid('endTime') || !hasValidTimes()"
+            [attr.aria-invalid]="isInvalid('endTime') || !hasValidTimes()"
+            [attr.aria-describedby]="
+              isInvalid('endTime') || !hasValidTimes() ? 'event-end-error' : null
+            "
           />
           @if (isInvalid('endTime')) {
-            <p class="field-error">An end time is required.</p>
+            <p class="field-error" id="event-end-error">An end time is required.</p>
           } @else if (!hasValidTimes()) {
-            <p class="field-error">The end time must be after the start time.</p>
+            <p class="field-error" id="event-end-error">
+              The end time must be after the start time.
+            </p>
           }
-        </label>
+        </div>
 
-        <label class="form-field">
-          <span class="field__label">Location</span>
+        <div class="form-field">
+          <label class="field__label" for="event-location">Location</label>
           <input
+            id="event-location"
             class="control"
             type="text"
             formControlName="location"
             [class.control--invalid]="isInvalid('location')"
+            [attr.aria-invalid]="isInvalid('location')"
+            [attr.aria-describedby]="isInvalid('location') ? 'event-location-error' : null"
             placeholder="Amphi A"
           />
           @if (isInvalid('location')) {
-            <p class="field-error">A location is required.</p>
+            <p class="field-error" id="event-location-error">A location is required.</p>
           }
-        </label>
+        </div>
 
-        <label class="form-field">
-          <span class="field__label">Capacity</span>
+        <div class="form-field">
+          <label class="field__label" for="event-capacity">Capacity</label>
           <input
+            id="event-capacity"
             class="control"
             type="number"
             min="1"
             max="5000"
             formControlName="capacity"
             [class.control--invalid]="isInvalid('capacity')"
+            [attr.aria-invalid]="isInvalid('capacity')"
+            [attr.aria-describedby]="isInvalid('capacity') ? 'event-capacity-error' : null"
           />
           @if (isInvalid('capacity')) {
-            <p class="field-error">Capacity must be between 1 and 5000.</p>
+            <p class="field-error" id="event-capacity-error">
+              Capacity must be between 1 and 5000.
+            </p>
           }
-        </label>
+        </div>
 
         <label class="form-field form-field--full">
           <span class="field__label">Room (optional)</span>

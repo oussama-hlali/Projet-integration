@@ -1,7 +1,6 @@
 package com.smartcampus.mobile.core.navigation
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
-import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,6 +27,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.smartcampus.mobile.core.ui.components.SmartBottomNav
+import com.smartcampus.mobile.core.ui.theme.Motion
 import com.smartcampus.mobile.di.AppContainer
 import com.smartcampus.mobile.feature.announcements.AnnouncementDetailScreen
 import com.smartcampus.mobile.feature.announcements.AnnouncementDetailViewModel
@@ -182,8 +181,10 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
         bottomBar = {
             AnimatedVisibility(
                 visible = showBottomNav,
-                enter = slideInVertically(tween(320)) { it } + fadeIn(tween(320)),
-                exit = slideOutVertically(tween(220)) { it } + fadeOut(tween(220)),
+                enter = slideInVertically(tween(Motion.Slow, easing = Motion.Emphasized)) { it } +
+                    fadeIn(tween(Motion.Slow, easing = Motion.Emphasized)),
+                exit = slideOutVertically(tween(Motion.Base, easing = Motion.Exit)) { it } +
+                    fadeOut(tween(Motion.Base, easing = Motion.Exit)),
             ) {
                 SmartBottomNav(
                     currentRoute = currentRoute,
@@ -196,22 +197,22 @@ fun AppNavHost(container: AppContainer, initialTarget: String? = null) {
             navController = navController,
             startDestination = "splash",
             modifier = Modifier.padding(innerPadding),
-            // Editorial page-turn: a soft fade with a short drift and settle.
+            // Page-turn éditorial : fondu doux, légère dérive, puis repos.
             enterTransition = {
-                fadeIn(tween(280, delayMillis = 60)) +
-                    slideInHorizontally(tween(340, easing = EaseOutCubic)) { it / 10 }
+                fadeIn(tween(Motion.Base, delayMillis = Motion.Instant)) +
+                    slideInHorizontally(tween(Motion.Slow, easing = Motion.Emphasized)) { it / 10 }
             },
             exitTransition = {
-                fadeOut(tween(180)) +
-                    slideOutHorizontally(tween(260)) { -it / 14 }
+                fadeOut(tween(Motion.Fast, easing = Motion.Exit)) +
+                    slideOutHorizontally(tween(Motion.Base, easing = Motion.Exit)) { -it / 14 }
             },
             popEnterTransition = {
-                fadeIn(tween(280, delayMillis = 60)) +
-                    slideInHorizontally(tween(340, easing = EaseOutCubic)) { -it / 10 }
+                fadeIn(tween(Motion.Base, delayMillis = Motion.Instant)) +
+                    slideInHorizontally(tween(Motion.Slow, easing = Motion.Emphasized)) { -it / 10 }
             },
             popExitTransition = {
-                fadeOut(tween(180)) +
-                    slideOutHorizontally(tween(260)) { it / 14 }
+                fadeOut(tween(Motion.Fast, easing = Motion.Exit)) +
+                    slideOutHorizontally(tween(Motion.Base, easing = Motion.Exit)) { it / 14 }
             },
         ) {
             composable("splash") {

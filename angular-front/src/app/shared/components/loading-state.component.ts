@@ -53,12 +53,6 @@ import { Component, computed, input } from '@angular/core';
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .spinner {
-          animation: none;
-        }
-      }
-
       .spinner__label {
         font-size: var(--font-size-sm);
       }

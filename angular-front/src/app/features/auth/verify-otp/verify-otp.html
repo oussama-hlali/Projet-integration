@@ -49,10 +49,16 @@
             maxlength="6"
             formControlName="code"
             [class.login__input--invalid]="form.controls.code.invalid && (form.controls.code.touched || form.controls.code.dirty)"
+            [attr.aria-invalid]="form.controls.code.invalid && (form.controls.code.touched || form.controls.code.dirty)"
+            [attr.aria-describedby]="
+              form.controls.code.invalid && (form.controls.code.touched || form.controls.code.dirty)
+                ? 'otp-code-error'
+                : null
+            "
             placeholder="123456"
           />
           @if (form.controls.code.invalid && (form.controls.code.touched || form.controls.code.dirty)) {
-            <p class="login__field-error">Enter the 6-digit code.</p>
+            <p class="login__field-error" id="otp-code-error">Enter the 6-digit code.</p>
           }
         </div>
 

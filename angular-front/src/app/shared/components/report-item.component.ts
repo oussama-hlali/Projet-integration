@@ -44,6 +44,7 @@ export interface TagPerson {
             formControlName="category"
             [class.control--invalid]="invalid('category')"
             [attr.aria-invalid]="invalid('category')"
+            [attr.aria-describedby]="invalid('category') ? 'report-category-error' : null"
           >
             <option value="" disabled>Select a category</option>
             @for (category of categories; track category) {
@@ -51,7 +52,7 @@ export interface TagPerson {
             }
           </select>
           @if (invalid('category')) {
-            <p class="field-error">Choose a category.</p>
+            <p class="field-error" id="report-category-error">Choose a category.</p>
           }
         </div>
       </div>
@@ -65,9 +66,10 @@ export interface TagPerson {
           placeholder="e.g. Carte étudiante"
           [class.control--invalid]="invalid('title')"
           [attr.aria-invalid]="invalid('title')"
+          [attr.aria-describedby]="invalid('title') ? 'report-title-error' : null"
         />
         @if (invalid('title')) {
-          <p class="field-error">
+          <p class="field-error" id="report-title-error">
             @if (form.controls.title.hasError('required')) {
               The title is required.
             } @else if (form.controls.title.hasError('minlength')) {
@@ -89,9 +91,10 @@ export interface TagPerson {
           placeholder="Colour, brand, distinguishing details…"
           [class.control--invalid]="invalid('description')"
           [attr.aria-invalid]="invalid('description')"
+          [attr.aria-describedby]="invalid('description') ? 'report-description-error' : null"
         ></textarea>
         @if (invalid('description')) {
-          <p class="field-error">
+          <p class="field-error" id="report-description-error">
             @if (form.controls.description.hasError('required')) {
               The description is required.
             } @else {
@@ -111,9 +114,10 @@ export interface TagPerson {
             placeholder="e.g. Bibliothèque"
             [class.control--invalid]="invalid('location')"
             [attr.aria-invalid]="invalid('location')"
+            [attr.aria-describedby]="invalid('location') ? 'report-location-error' : null"
           />
           @if (invalid('location')) {
-            <p class="field-error">The location is required.</p>
+            <p class="field-error" id="report-location-error">The location is required.</p>
           }
         </div>
 
@@ -127,9 +131,10 @@ export interface TagPerson {
             [max]="today"
             [class.control--invalid]="invalid('reportedAt')"
             [attr.aria-invalid]="invalid('reportedAt')"
+            [attr.aria-describedby]="invalid('reportedAt') ? 'report-date-error' : null"
           />
           @if (invalid('reportedAt')) {
-            <p class="field-error">
+            <p class="field-error" id="report-date-error">
               @if (form.controls.reportedAt.hasError('required')) {
                 The date is required.
               } @else {
@@ -150,9 +155,10 @@ export interface TagPerson {
           placeholder="12345678"
           [class.control--invalid]="invalid('contactPhone')"
           [attr.aria-invalid]="invalid('contactPhone')"
+          [attr.aria-describedby]="invalid('contactPhone') ? 'report-phone-error' : null"
         />
         @if (invalid('contactPhone')) {
-          <p class="field-error">Use 8 digits.</p>
+          <p class="field-error" id="report-phone-error">Use 8 digits.</p>
         }
       </div>
 
@@ -276,6 +282,10 @@ export interface TagPerson {
         box-shadow: 0 0 0 3px var(--color-accent-soft);
         outline: 2px solid transparent;
         outline-offset: 2px;
+      }
+
+      .control:focus-visible {
+        outline-color: var(--color-accent);
       }
 
       textarea.control {

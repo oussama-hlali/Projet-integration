@@ -128,6 +128,7 @@
                       <button
                         type="button"
                         class="button button--small"
+                        [attr.aria-label]="'Edit user ' + user.fullName"
                         (click)="startEdit(user)"
                       >
                         Edit
@@ -136,6 +137,7 @@
                         type="button"
                         class="button button--small button--danger"
                         [disabled]="cannotDelete(user)"
+                        [attr.aria-label]="'Delete user ' + user.fullName"
                         [attr.title]="
                           isSelf(user)
                             ? 'You cannot delete your own account'
@@ -174,34 +176,40 @@
     (cancelled)="closeForm()"
   >
     <form class="admin-form" [id]="formId" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <label class="form-field">
-        <span class="field__label">Full name</span>
+      <div class="form-field">
+        <label class="field__label" for="user-full-name">Full name</label>
         <input
+          id="user-full-name"
           class="control"
           type="text"
           formControlName="fullName"
           autofocus
           [class.control--invalid]="isInvalid('fullName')"
+          [attr.aria-invalid]="isInvalid('fullName')"
+          [attr.aria-describedby]="isInvalid('fullName') ? 'user-full-name-error' : null"
           placeholder="Yasmine Ben Salah"
         />
         @if (isInvalid('fullName')) {
-          <p class="field-error">A full name is required.</p>
+          <p class="field-error" id="user-full-name-error">A full name is required.</p>
         }
-      </label>
+      </div>
 
-      <label class="form-field">
-        <span class="field__label">Email</span>
+      <div class="form-field">
+        <label class="field__label" for="user-email">Email</label>
         <input
+          id="user-email"
           class="control"
           type="email"
           formControlName="email"
           [class.control--invalid]="isInvalid('email')"
+          [attr.aria-invalid]="isInvalid('email')"
+          [attr.aria-describedby]="isInvalid('email') ? 'user-email-error' : null"
           placeholder="name@campus.tn"
         />
         @if (isInvalid('email')) {
-          <p class="field-error">Enter a valid email address.</p>
+          <p class="field-error" id="user-email-error">Enter a valid email address.</p>
         }
-      </label>
+      </div>
 
       <label class="form-field">
         <span class="field__label">Role</span>
@@ -212,24 +220,29 @@
         </select>
       </label>
 
-      <label class="form-field">
-        <span class="field__label">
+      <div class="form-field">
+        <label class="field__label" for="user-password">
           {{ editingId() ? 'New password (optional)' : 'Temporary password' }}
-        </span>
+        </label>
         <input
+          id="user-password"
           class="control"
           type="password"
           formControlName="password"
           [class.control--invalid]="passwordError() !== null"
+          [attr.aria-invalid]="passwordError() !== null"
+          [attr.aria-describedby]="
+            passwordError() !== null || !editingId() ? 'user-password-hint' : null
+          "
           [placeholder]="editingId() ? 'Leave blank to keep current' : 'At least 8 characters'"
           (input)="passwordError.set(null)"
         />
         @if (passwordError()) {
-          <p class="field-error">{{ passwordError() }}</p>
+          <p class="field-error" id="user-password-hint">{{ passwordError() }}</p>
         } @else if (!editingId()) {
-          <p class="field-error">Must be at least 8 characters.</p>
+          <p class="field-error" id="user-password-hint">Must be at least 8 characters.</p>
         }
-      </label>
+      </div>
     </form>
   </app-form-dialog>
 
