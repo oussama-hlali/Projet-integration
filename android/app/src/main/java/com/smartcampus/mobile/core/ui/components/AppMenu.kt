@@ -41,6 +41,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.smartcampus.mobile.R
@@ -74,6 +77,7 @@ fun HomeTopBar(
     ) {
         Monogram(
             name = displayName.ifBlank { stringResource(R.string.app_name) },
+            label = stringResource(R.string.open_profile),
             onClick = onProfile,
         )
         Spacer(Modifier.width(14.dp))
@@ -194,14 +198,20 @@ fun RoundIconButton(
 
 /** Monogram avatar: night-jade disc with a champagne ring and initial. */
 @Composable
-fun Monogram(name: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun Monogram(
+    name: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    label: String = name,
+) {
     val initial = name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "•"
     Box(
         modifier = modifier
             .size(48.dp)
             .clip(CircleShape)
             .background(Brush.linearGradient(listOf(HeroNight, HeroJade)))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = label }
             .padding(2.dp),
         contentAlignment = Alignment.Center,
     ) {

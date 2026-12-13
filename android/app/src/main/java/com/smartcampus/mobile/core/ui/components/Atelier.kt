@@ -53,9 +53,11 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.smartcampus.mobile.R
 
 /* ------------------------------------------------------------------ */
 /*  Screen masthead                                                     */
@@ -308,7 +310,7 @@ fun AtelierSearchBar(
                     modifier = Modifier.size(36.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.clear_search), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.width(4.dp))

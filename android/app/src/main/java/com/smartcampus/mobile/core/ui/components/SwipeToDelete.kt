@@ -17,6 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.smartcampus.mobile.R
 import com.smartcampus.mobile.core.util.AppStrings
@@ -49,7 +52,14 @@ fun SwipeToDeleteItem(
 
     SwipeToDismissBox(
         state = dismissState,
-        modifier = modifier,
+        modifier = modifier.semantics {
+            customActions = listOf(
+                CustomAccessibilityAction(label = deleteLabel) {
+                    onDelete()
+                    true
+                },
+            )
+        },
         enableDismissFromStartToEnd = false,
         enableDismissFromEndToStart = true,
         backgroundContent = {
