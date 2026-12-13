@@ -77,12 +77,6 @@ const TONE_ICONS: Record<ToastTone, string> = {
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .toast {
-          animation: none;
-        }
-      }
-
       .toast--success {
         border-left-color: var(--color-success);
       }

@@ -119,6 +119,7 @@
                       <button
                         type="button"
                         class="button button--small button--primary"
+                        [attr.aria-label]="'Approve reservation for ' + reservation.room"
                         (click)="approve(reservation)"
                       >
                         Approve
@@ -128,6 +129,7 @@
                       <button
                         type="button"
                         class="button button--small"
+                        [attr.aria-label]="'Complete reservation for ' + reservation.room"
                         (click)="complete(reservation)"
                       >
                         Complete
@@ -137,6 +139,7 @@
                       <button
                         type="button"
                         class="button button--small button--danger"
+                        [attr.aria-label]="'Cancel reservation for ' + reservation.room"
                         (click)="cancel(reservation)"
                       >
                         Cancel

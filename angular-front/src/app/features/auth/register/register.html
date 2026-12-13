@@ -26,10 +26,12 @@
             formControlName="fullName"
             autocomplete="name"
             [class.login__input--invalid]="isInvalid('fullName')"
+            [attr.aria-invalid]="isInvalid('fullName')"
+            [attr.aria-describedby]="isInvalid('fullName') ? 'register-name-error' : null"
             placeholder="Your name"
           />
           @if (isInvalid('fullName')) {
-            <p class="login__field-error">
+            <p class="login__field-error" id="register-name-error">
               @if (form.controls.fullName.hasError('required')) {
                 Name is required.
               } @else {
@@ -48,10 +50,12 @@
             formControlName="email"
             autocomplete="email"
             [class.login__input--invalid]="isInvalid('email')"
+            [attr.aria-invalid]="isInvalid('email')"
+            [attr.aria-describedby]="isInvalid('email') ? 'register-email-error' : null"
             placeholder="you@campus.tn"
           />
           @if (isInvalid('email')) {
-            <p class="login__field-error">
+            <p class="login__field-error" id="register-email-error">
               @if (form.controls.email.hasError('required')) {
                 Email is required.
               } @else {
@@ -70,10 +74,12 @@
             formControlName="password"
             autocomplete="new-password"
             [class.login__input--invalid]="isInvalid('password')"
+            [attr.aria-invalid]="isInvalid('password')"
+            [attr.aria-describedby]="isInvalid('password') ? 'register-password-error' : null"
             placeholder="At least 8 characters"
           />
           @if (isInvalid('password')) {
-            <p class="login__field-error">
+            <p class="login__field-error" id="register-password-error">
               @if (form.controls.password.hasError('required')) {
                 Password is required.
               } @else {
@@ -92,10 +98,16 @@
             formControlName="confirmPassword"
             autocomplete="new-password"
             [class.login__input--invalid]="isInvalid('confirmPassword') || form.hasError('passwordMismatch')"
+            [attr.aria-invalid]="isInvalid('confirmPassword') || form.hasError('passwordMismatch')"
+            [attr.aria-describedby]="
+              isInvalid('confirmPassword') || form.hasError('passwordMismatch')
+                ? 'register-confirm-error'
+                : null
+            "
             placeholder="Repeat password"
           />
           @if (isInvalid('confirmPassword') || form.hasError('passwordMismatch')) {
-            <p class="login__field-error">
+            <p class="login__field-error" id="register-confirm-error">
               @if (form.hasError('passwordMismatch')) {
                 Passwords do not match.
               } @else {

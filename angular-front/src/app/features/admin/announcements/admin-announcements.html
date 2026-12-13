@@ -112,6 +112,7 @@
                       <button
                         type="button"
                         class="button button--small"
+                        [attr.aria-label]="'Edit announcement ' + announcement.title"
                         (click)="startEdit(announcement)"
                       >
                         Edit
@@ -119,6 +120,10 @@
                       <button
                         type="button"
                         class="button button--small"
+                        [attr.aria-label]="
+                          (announcement.pinned ? 'Unpin announcement ' : 'Pin announcement ') +
+                          announcement.title
+                        "
                         (click)="togglePinned(announcement)"
                       >
                         {{ announcement.pinned ? 'Unpin' : 'Pin' }}
@@ -126,6 +131,7 @@
                       <button
                         type="button"
                         class="button button--small button--danger"
+                        [attr.aria-label]="'Delete announcement ' + announcement.title"
                         (click)="requestDelete(announcement)"
                       >
                         Delete
@@ -156,34 +162,44 @@
     (cancelled)="closeForm()"
   >
     <form class="admin-form" [id]="formId" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <label class="form-field">
-        <span class="field__label">Title</span>
+      <div class="form-field">
+        <label class="field__label" for="announcement-title">Title</label>
         <input
+          id="announcement-title"
           class="control"
           type="text"
           formControlName="title"
           autofocus
           [class.control--invalid]="isInvalid('title')"
+          [attr.aria-invalid]="isInvalid('title')"
+          [attr.aria-describedby]="isInvalid('title') ? 'announcement-title-error' : null"
           placeholder="Exam schedule published"
         />
         @if (isInvalid('title')) {
-          <p class="field-error">An announcement title is required.</p>
+          <p class="field-error" id="announcement-title-error">
+            An announcement title is required.
+          </p>
         }
-      </label>
+      </div>
 
-      <label class="form-field">
-        <span class="field__label">Content</span>
+      <div class="form-field">
+        <label class="field__label" for="announcement-content">Content</label>
         <textarea
+          id="announcement-content"
           class="control"
           rows="4"
           formControlName="content"
           [class.control--invalid]="isInvalid('content')"
+          [attr.aria-invalid]="isInvalid('content')"
+          [attr.aria-describedby]="isInvalid('content') ? 'announcement-content-error' : null"
           placeholder="What do students need to know?"
         ></textarea>
         @if (isInvalid('content')) {
-          <p class="field-error">A message body is required.</p>
+          <p class="field-error" id="announcement-content-error">
+            A message body is required.
+          </p>
         }
-      </label>
+      </div>
 
       <label class="form-field">
         <span class="field__label">Category</span>

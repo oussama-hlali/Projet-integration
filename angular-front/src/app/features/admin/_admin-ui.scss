@@ -107,6 +107,11 @@
   outline: none;
 }
 
+.control:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .control--invalid {
   border-color: var(--color-danger);
 }
@@ -198,13 +203,10 @@
   gap: var(--space-1);
 }
 
-.form-field label {
-  color: var(--color-text-strong);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-}
-
-.form-field label span {
+/* Les libellés de champ utilisent l'eyebrow `.field__label` (même échelle que
+   les filtres). Les anciens libellés `<label>` nus n'existent plus ; seuls les
+   champs marqués obligatoires portent un astérisque. */
+.form-field label span[aria-hidden="true"] {
   color: var(--color-danger);
 }
 

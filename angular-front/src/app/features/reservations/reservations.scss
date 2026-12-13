@@ -275,6 +275,11 @@ fieldset {
   outline: none;
 }
 
+.control:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 textarea.control {
   resize: vertical;
 }
